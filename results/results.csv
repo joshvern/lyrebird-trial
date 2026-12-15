@@ -1,6 +1,6 @@
 ticket,round,id,status,reason,recorded_utc
 1,1,em4100,NOT ATTEMPTED,"audit failed: {'controls': True, 'isolation-scan-author': False, 'isolation': True, 'blindness': True, 'source': True}",2026-12-14T08:05:34Z
-2,1,am230x,,,
+2,1,am230x,FAIL,"best hand-in 1 (earliest breaks ties); cases {'A': 'FAIL', 'B': 'FAIL'}. The outside decoder read the expected payload and checksum in both cases; both failed the pin-ownership check: the chip released the data line for each high phase (pull-up) where the sealed plan required it to drive the line high. Source audit PASS. No regrade.",2026-12-15T05:09:00Z
 3,1,mcs48,,,
 4,1,sle44xx,,,
 5,1,xy2-100,,,
