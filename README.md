@@ -1,0 +1,38 @@
+# Lyrebird, a PinScript protocol emulator
+
+Author: Joshua Vernazza.
+
+This repository records the outside-judge trial's sealed draw and commitments.
+The NIST Randomness Beacon 2.0 pulse at **2026-12-14T00:00:00Z** fixes all
+21 tickets and their order. The full entry is planned for release around
+2027-01-08.
+
+`scripts/reproduce_draw.py` is a newly written reproduction script, not the
+original registration script, whose bytes are committed by hash in
+`commitments/registration.json`. `draw/DRAW.json` omits the original receipt's
+private location fields.
+
+Re-run the draw with Python 3.8 or newer, using only the saved files:
+
+```sh
+python3 scripts/reproduce_draw.py
+sha256sum -c SHA256SUMS
+```
+
+The script checks the original table bytes, pulse timestamp, and every recorded
+ranking key and ticket. It makes no network requests. [The draw rule](DRAW-RULE.md)
+specifies the byte encoding. The saved beacon record includes its signature;
+the script reproduces the draw but does not authenticate that signature.
+
+[Commitments](commitments/README.md) bind withheld files without revealing their
+contents. At disclosure, compare a file's SHA-256 with its ordinary commitment,
+or recompute its salted commitment using the disclosed nonce, label, and filename.
+For example, `sha256sum revealed-file` hashes the exact file bytes. Local
+timestamps and hashes alone do not establish when a file existed; chronology
+and isolation remain subject to audit.
+
+[The results table](results/results.csv) retains all 21 positions, including
+failures and NOT ATTEMPTED. It is an initial snapshot: ticket 1 is NOT ATTEMPTED
+because its isolation audit failed; later outcome cells are blank until recorded.
+Blank means pending, never PASS. Preserve earlier records when adding results;
+close every remaining row as NOT ATTEMPTED with a reason if the trial ends early.

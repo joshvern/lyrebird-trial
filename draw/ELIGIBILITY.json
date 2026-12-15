@@ -1,0 +1,4673 @@
+{
+  "decoders": [
+    {
+      "classification": "INFEASIBLE-BY-PHYSICS",
+      "id": "ac97",
+      "inputs": [
+        "logic"
+      ],
+      "layer": "logic",
+      "option_defaults": {},
+      "option_values": {},
+      "path": "decoders/ac97/pd.py",
+      "physical_decoder": "ac97",
+      "pins": {
+        "optional": [
+          "out",
+          "in",
+          "rst"
+        ],
+        "required": [
+          "sync",
+          "clk"
+        ]
+      },
+      "protocol": "Audio Codec '97",
+      "reason": "AC-link needs 256 clocks per 48 kHz frame (ac97/__init__.py:25-30). 81.38 ns period means at least one phase <=40.70 ns <50 ns.",
+      "sha256": "83d78ff5105b7199c5cf0510b917c6ff5475f01e4a98cf8f94f0c8ae9048cb2c",
+      "typical_rate": "48 kframe/s, 12.288 MHz BIT_CLK"
+    },
+    {
+      "classification": "STACKED-ONLY",
+      "id": "ad5626",
+      "inputs": [
+        "spi"
+      ],
+      "layer": "stacked",
+      "path": "decoders/ad5626/pd.py",
+      "physical_decoder": "spi",
+      "physical_pin_counts": {
+        "optional": 3,
+        "required": 1
+      },
+      "pins": {
+        "optional": [],
+        "required": []
+      },
+      "protocol": "Analog Devices AD5626",
+      "reason": "No logic input. Underlying spi is IN-CORPUS.",
+      "sha256": "b219a07beb5d546a48eb6e459fffc89ecdb3e08f432f6b9075912d1ee97f46f4",
+      "typical_rate": "Underlying spi example only: profile dependent, e.g. 1 MHz"
+    },
+    {
+      "classification": "STACKED-ONLY",
+      "id": "ad79x0",
+      "inputs": [
+        "spi"
+      ],
+      "layer": "stacked",
+      "path": "decoders/ad79x0/pd.py",
+      "physical_decoder": "spi",
+      "physical_pin_counts": {
+        "optional": 3,
+        "required": 1
+      },
+      "pins": {
+        "optional": [],
+        "required": []
+      },
+      "protocol": "Analog Devices AD79x0",
+      "reason": "No logic input. Underlying spi is IN-CORPUS.",
+      "sha256": "b088c9555ebfe35711324f17f3591487ad1b5b8cb44c2e9e2e529a902f391517",
+      "typical_rate": "Underlying spi example only: profile dependent, e.g. 1 MHz"
+    },
+    {
+      "classification": "STACKED-ONLY",
+      "id": "ade77xx",
+      "inputs": [
+        "spi"
+      ],
+      "layer": "stacked",
+      "path": "decoders/ade77xx/pd.py",
+      "physical_decoder": "spi",
+      "physical_pin_counts": {
+        "optional": 3,
+        "required": 1
+      },
+      "pins": {
+        "optional": [],
+        "required": []
+      },
+      "protocol": "Analog Devices ADE77xx",
+      "reason": "No logic input. Underlying spi is IN-CORPUS.",
+      "sha256": "0c95dd043cf301e22c8e8b8920f489d48f51eb1082f0c53f67dc723a9158f580",
+      "typical_rate": "Underlying spi example only: profile dependent, e.g. 1 MHz"
+    },
+    {
+      "classification": "STACKED-ONLY",
+      "id": "adf435x",
+      "inputs": [
+        "spi"
+      ],
+      "layer": "stacked",
+      "path": "decoders/adf435x/pd.py",
+      "physical_decoder": "spi",
+      "physical_pin_counts": {
+        "optional": 3,
+        "required": 1
+      },
+      "pins": {
+        "optional": [],
+        "required": []
+      },
+      "protocol": "Analog Devices ADF4350/1",
+      "reason": "No logic input. Underlying spi is IN-CORPUS.",
+      "sha256": "9ae040d3c38539ab546f8dbc8550be5f4ba2922d3b679c5d1b670532f9d47ff0",
+      "typical_rate": "Underlying spi example only: profile dependent, e.g. 1 MHz"
+    },
+    {
+      "classification": "STACKED-ONLY",
+      "id": "adns5020",
+      "inputs": [
+        "spi"
+      ],
+      "layer": "stacked",
+      "path": "decoders/adns5020/pd.py",
+      "physical_decoder": "spi",
+      "physical_pin_counts": {
+        "optional": 3,
+        "required": 1
+      },
+      "pins": {
+        "optional": [],
+        "required": []
+      },
+      "protocol": "Avago ADNS-5020",
+      "reason": "No logic input. Underlying spi is IN-CORPUS.",
+      "sha256": "c8722a6708c7864838cfcaad1ed338bf99a62346aaa8345f5e072d848867f51b",
+      "typical_rate": "Underlying spi example only: profile dependent, e.g. 1 MHz"
+    },
+    {
+      "classification": "STACKED-ONLY",
+      "id": "adxl345",
+      "inputs": [
+        "spi"
+      ],
+      "layer": "stacked",
+      "path": "decoders/adxl345/pd.py",
+      "physical_decoder": "spi",
+      "physical_pin_counts": {
+        "optional": 3,
+        "required": 1
+      },
+      "pins": {
+        "optional": [],
+        "required": []
+      },
+      "protocol": "Analog Devices ADXL345",
+      "reason": "No logic input. Underlying spi is IN-CORPUS.",
+      "sha256": "26f6e0bebe6f0b6bf01730ecae25b309ab7c103147011986216a9febc88f1b49",
+      "typical_rate": "Underlying spi example only: profile dependent, e.g. 1 MHz"
+    },
+    {
+      "card": {
+        "N": 11,
+        "clock": null,
+        "comparison": "all ANN exact + independent hidden stimulus payload + pad ownership",
+        "config": {
+          "channels": {
+            "sda": "uio0"
+          },
+          "decoder": "am230x",
+          "options": {
+            "device": "am230x/rht"
+          },
+          "sample_divisor": 1
+        },
+        "dut_must_drive": [
+          "sda"
+        ],
+        "forbidden": [],
+        "integrity": "sum8",
+        "min_annotations": {
+          "0": 1,
+          "1": 1,
+          "3": 1,
+          "4": 5,
+          "5": 1,
+          "6": 1,
+          "7": 1
+        },
+        "minimum_exchange": "Peer start, DUT response and 5 bytes RH, temperature, sum. Response anchored to request release.",
+        "parser_limit": "Requires recognizable pulse train and marks sum errors.",
+        "quiet_tail_ns": 20000,
+        "receive": "TX only",
+        "role": "AM2302 sensor",
+        "rx_bytes": 0,
+        "strength": "STRONG",
+        "target": "50 us low, 26-28/70 us high",
+        "timing_documents": [
+          "Aosong DHT22 / AM2302 datasheet"
+        ],
+        "wrong_image": "uart.psa"
+      },
+      "classification": "ELIGIBLE",
+      "family": "am230x",
+      "id": "am230x",
+      "inputs": [
+        "logic"
+      ],
+      "layer": "logic",
+      "option_defaults": {
+        "device": "am230x"
+      },
+      "option_values": {
+        "device": [
+          "am230x/rht",
+          "dht11"
+        ]
+      },
+      "path": "decoders/am230x/pd.py",
+      "physical_decoder": "am230x",
+      "pins": {
+        "optional": [],
+        "required": [
+          "sda"
+        ]
+      },
+      "protocol": "Aosong AM230x/DHTxx/RHTxx",
+      "reason": "AM2302 pulse-width reply with its own start, response and checksum. Unlike Dallas slots, sensor clocks the entire burst. Pre-screened.",
+      "sha256": "a33268464d84d6e172e3c6052e3390158de1aacdafb55ccda6aee8777d4f8406",
+      "typical_rate": "50 us low, 26/70 us high (pd.py:22-30)"
+    },
+    {
+      "classification": "STACKED-ONLY",
+      "id": "amulet_ascii",
+      "inputs": [
+        "uart"
+      ],
+      "layer": "stacked",
+      "path": "decoders/amulet_ascii/pd.py",
+      "physical_decoder": "uart",
+      "physical_pin_counts": {
+        "optional": 2,
+        "required": 0
+      },
+      "pins": {
+        "optional": [],
+        "required": []
+      },
+      "protocol": "Amulet LCD ASCII",
+      "reason": "No logic input. Underlying uart is IN-CORPUS.",
+      "sha256": "0ab9ffa57d4cf7c6c930bdabe97012e04527a54e13cd2b956cf9f85091232ca5",
+      "typical_rate": "Underlying uart example only: 115200 baud default"
+    },
+    {
+      "classification": "STACKED-ONLY",
+      "id": "arm_etmv3",
+      "inputs": [
+        "uart"
+      ],
+      "layer": "stacked",
+      "path": "decoders/arm_etmv3/pd.py",
+      "physical_decoder": "uart",
+      "physical_pin_counts": {
+        "optional": 2,
+        "required": 0
+      },
+      "pins": {
+        "optional": [],
+        "required": []
+      },
+      "protocol": "ARM Embedded Trace Macroblock v3",
+      "reason": "No logic input. Underlying uart is IN-CORPUS.",
+      "sha256": "f1ca4e46b555bb418a260ff852b669736c0b56e9d5c5e4ba9841037aa9291fbd",
+      "typical_rate": "probe dependent, e.g. 2 Mbaud serial"
+    },
+    {
+      "classification": "STACKED-ONLY",
+      "id": "arm_itm",
+      "inputs": [
+        "uart"
+      ],
+      "layer": "stacked",
+      "path": "decoders/arm_itm/pd.py",
+      "physical_decoder": "uart",
+      "physical_pin_counts": {
+        "optional": 2,
+        "required": 0
+      },
+      "pins": {
+        "optional": [],
+        "required": []
+      },
+      "protocol": "ARM Instrumentation Trace Macroblock",
+      "reason": "No logic input. Underlying uart is IN-CORPUS.",
+      "sha256": "e921d636bfe8478a968e7675420f23281f4890c81356292746b65602afc665d2",
+      "typical_rate": "probe dependent, e.g. 2 Mbaud SWO"
+    },
+    {
+      "classification": "STACKED-ONLY",
+      "id": "arm_tpiu",
+      "inputs": [
+        "uart"
+      ],
+      "layer": "stacked",
+      "path": "decoders/arm_tpiu/pd.py",
+      "physical_decoder": "uart",
+      "physical_pin_counts": {
+        "optional": 2,
+        "required": 0
+      },
+      "pins": {
+        "optional": [],
+        "required": []
+      },
+      "protocol": "ARM Trace Port Interface Unit",
+      "reason": "No logic input. Underlying uart is IN-CORPUS.",
+      "sha256": "87af3c6797631a95674651fa20e28e339e8c6b5015082b75ebd2964137e6e634",
+      "typical_rate": "probe dependent, e.g. 2 Mbaud SWO"
+    },
+    {
+      "classification": "STACKED-ONLY",
+      "id": "atsha204a",
+      "inputs": [
+        "i2c"
+      ],
+      "layer": "stacked",
+      "path": "decoders/atsha204a/pd.py",
+      "physical_decoder": "i2c",
+      "physical_pin_counts": {
+        "optional": 0,
+        "required": 2
+      },
+      "pins": {
+        "optional": [],
+        "required": []
+      },
+      "protocol": "Microchip ATSHA204A",
+      "reason": "No logic input. Underlying i2c is IN-CORPUS.",
+      "sha256": "476575ea20f2238e35bc49692e860435ab1f867adf8924c3d36e07f4c87cbb05",
+      "typical_rate": "Underlying i2c example only: 100 or 400 kHz"
+    },
+    {
+      "card": {
+        "N": 2,
+        "clock": "audck",
+        "comparison": "all ANN exact + independent hidden stimulus payload + pad ownership",
+        "config": {
+          "channels": {
+            "audata0": "uio5",
+            "audata1": "uio4",
+            "audata2": "uio3",
+            "audata3": "uio2",
+            "audck": "uio0",
+            "naudsync": "uio1"
+          },
+          "decoder": "aud",
+          "options": {},
+          "sample_divisor": 1
+        },
+        "dut_must_drive": [
+          "audck",
+          "naudsync",
+          "audata3",
+          "audata2",
+          "audata1",
+          "audata0"
+        ],
+        "forbidden": [],
+        "integrity": "None defined in scope",
+        "min_annotations": {
+          "0": 2
+        },
+        "minimum_exchange": "Two full 32-bit destinations, command B each, 8 nibbles each and idle sync. Six simultaneous outputs.",
+        "parser_limit": "Clocked address formatter. Plausible destinations on noise.",
+        "quiet_tail_ns": 20000,
+        "receive": "TX only",
+        "role": "branch trace emitter",
+        "rx_bytes": 0,
+        "strength": "WEAK",
+        "target": "5 MHz AUDCK",
+        "timing_documents": [
+          "Renesas SH7058 Hardware Manual REJ09B0046"
+        ],
+        "wrong_image": "uart.psa"
+      },
+      "classification": "ELIGIBLE",
+      "family": "aud",
+      "id": "aud",
+      "inputs": [
+        "logic"
+      ],
+      "layer": "logic",
+      "option_defaults": {},
+      "option_values": {},
+      "path": "decoders/aud/pd.py",
+      "physical_decoder": "aud",
+      "pins": {
+        "optional": [],
+        "required": [
+          "audck",
+          "naudsync",
+          "audata3",
+          "audata2",
+          "audata1",
+          "audata0"
+        ]
+      },
+      "protocol": "Advanced User Debugger",
+      "reason": "Renesas branch-trace nibbles and sync (aud/__init__.py:21-29). Require sourced slow AUDCK and trace events.",
+      "sha256": "2d99647f8c691c89f37ba0e5d08e0742239abd8d54c1c126ffb35cee32ccc062",
+      "typical_rate": "target-clock dependent, screen at 5 MHz"
+    },
+    {
+      "classification": "STACKED-ONLY",
+      "id": "avr_isp",
+      "inputs": [
+        "spi"
+      ],
+      "layer": "stacked",
+      "path": "decoders/avr_isp/pd.py",
+      "physical_decoder": "spi",
+      "physical_pin_counts": {
+        "optional": 3,
+        "required": 1
+      },
+      "pins": {
+        "optional": [],
+        "required": []
+      },
+      "protocol": "AVR In-System Programming",
+      "reason": "No logic input. Underlying spi is IN-CORPUS.",
+      "sha256": "a66ea0e1ee258c13d0724fa12993e872cbf7c775b300eddbd79650f7fa1bd61c",
+      "typical_rate": "Underlying spi example only: profile dependent, e.g. 1 MHz"
+    },
+    {
+      "card": {
+        "N": 12,
+        "clock": "reset",
+        "comparison": "all ANN exact + independent hidden stimulus payload + pad ownership",
+        "config": {
+          "channels": {
+            "data": "uio1",
+            "reset": "uio0"
+          },
+          "decoder": "avr_pdi",
+          "options": {},
+          "sample_divisor": 1
+        },
+        "dut_must_drive": [
+          "reset",
+          "data"
+        ],
+        "forbidden": [
+          4,
+          6
+        ],
+        "integrity": "even parity",
+        "min_annotations": {
+          "10": 2,
+          "3": 4,
+          "5": 4,
+          "8": 2
+        },
+        "minimum_exchange": "Enabled link, two LDCS status/control reads with 8E2 framing and turnaround. Report both replies.",
+        "parser_limit": "Marks parity/stop errors but only consumes one stop. Independently check second stop and turnaround.",
+        "quiet_tail_ns": 20000,
+        "receive": "SPI host FIFO, exact peer bytes in order, including handshake results as described",
+        "role": "programmer",
+        "rx_bytes": 2,
+        "strength": "MEDIUM",
+        "target": "1 MHz",
+        "timing_documents": [
+          "Atmel XMEGA A Manual, PDI",
+          "ATxmega128A1 datasheet"
+        ],
+        "wrong_image": "uart.psa"
+      },
+      "classification": "ELIGIBLE",
+      "family": "avr_pdi",
+      "id": "avr_pdi",
+      "inputs": [
+        "logic"
+      ],
+      "layer": "logic",
+      "option_defaults": {},
+      "option_values": {},
+      "path": "decoders/avr_pdi/pd.py",
+      "physical_decoder": "avr_pdi",
+      "pins": {
+        "optional": [],
+        "required": [
+          "reset",
+          "data"
+        ]
+      },
+      "protocol": "Atmel Program and Debug Interface",
+      "reason": "AVR PDI synchronous reset clock and bidirectional data, keyed access and direction changes. Require a PDI transaction, not just a serial byte. Clocked UART framing.",
+      "sha256": "d73ce4934b9db5c7298521118523bdc29c5f524d8d3cf73f5e67957483e0da1c",
+      "typical_rate": "device dependent, e.g. 1 MHz"
+    },
+    {
+      "classification": "IN-CORPUS",
+      "id": "caliper",
+      "inputs": [
+        "logic"
+      ],
+      "layer": "logic",
+      "option_defaults": {
+        "changes": "no",
+        "timeout_ms": 10,
+        "unit": "keep"
+      },
+      "option_values": {
+        "changes": [
+          "no",
+          "yes"
+        ],
+        "unit": [
+          "keep",
+          "mm",
+          "inch"
+        ]
+      },
+      "path": "decoders/caliper/pd.py",
+      "physical_decoder": "caliper",
+      "pins": {
+        "optional": [],
+        "required": [
+          "clk",
+          "data"
+        ]
+      },
+      "protocol": "Digital calipers",
+      "reason": "Same clocked shift-burst basis as SPI-like exclusions. No caliper program claimed.",
+      "sha256": "85eb629656922679c4ca048a9b97530cadd57f526fdd1b0fbf3d199d162310af",
+      "typical_rate": "model dependent, e.g. 10 kHz"
+    },
+    {
+      "classification": "IN-CORPUS",
+      "id": "can",
+      "inputs": [
+        "logic"
+      ],
+      "layer": "logic",
+      "option_defaults": {
+        "fast_bitrate": 2000000,
+        "nominal_bitrate": 1000000,
+        "sample_point": 70.0
+      },
+      "option_values": {},
+      "path": "decoders/can/pd.py",
+      "physical_decoder": "can",
+      "pins": {
+        "optional": [],
+        "required": [
+          "can_rx"
+        ]
+      },
+      "protocol": "Controller Area Network",
+      "reason": "can20_node_1m, canfd_node_5m, can20.psa",
+      "sha256": "283e6fca8029dffe863b792b90f9dd09e7782dd6fd2140de7f9796077ca8a8fe",
+      "typical_rate": "1 Mbit/s nominal, 2 Mbit/s fast default"
+    },
+    {
+      "classification": "STACKED-ONLY",
+      "id": "cc1101",
+      "inputs": [
+        "spi"
+      ],
+      "layer": "stacked",
+      "path": "decoders/cc1101/pd.py",
+      "physical_decoder": "spi",
+      "physical_pin_counts": {
+        "optional": 3,
+        "required": 1
+      },
+      "pins": {
+        "optional": [],
+        "required": []
+      },
+      "protocol": "Texas Instruments CC1101",
+      "reason": "No logic input. Underlying spi is IN-CORPUS.",
+      "sha256": "c36186ae2351e577166391f61078df6a04764d19f6ddd1d3d7f200033618012e",
+      "typical_rate": "Underlying spi example only: profile dependent, e.g. 1 MHz"
+    },
+    {
+      "card": {
+        "N": 7,
+        "clock": null,
+        "comparison": "all ANN exact + independent hidden stimulus payload + pad ownership",
+        "config": {
+          "channels": {
+            "cec": "uio0"
+          },
+          "decoder": "cec",
+          "options": {},
+          "sample_divisor": 1
+        },
+        "dut_must_drive": [
+          "cec"
+        ],
+        "forbidden": [
+          3,
+          9
+        ],
+        "integrity": "None defined in scope",
+        "min_annotations": {
+          "4": 3,
+          "6": 3,
+          "7": 1
+        },
+        "minimum_exchange": "Directed User Control Pressed, header, opcode, operand, EOM and three follower ACKs. Report ACK bits in order as 0/1 bytes.",
+        "parser_limit": "Start and symbol diagnostics but no integrity code. Require actual follower ACK.",
+        "quiet_tail_ns": 20000,
+        "receive": "SPI host FIFO, exact peer bytes in order, including handshake results as described",
+        "role": "initiator",
+        "rx_bytes": 3,
+        "strength": "MEDIUM",
+        "target": "2.4 ms bits",
+        "timing_documents": [
+          "HDMI Specification 1.4b Supplement 1 CEC"
+        ],
+        "wrong_image": "uart.psa"
+      },
+      "classification": "ELIGIBLE",
+      "family": "cec",
+      "id": "cec",
+      "inputs": [
+        "logic"
+      ],
+      "layer": "logic",
+      "option_defaults": {},
+      "option_values": {},
+      "path": "decoders/cec/pd.py",
+      "physical_decoder": "cec",
+      "pins": {
+        "optional": [],
+        "required": [
+          "cec"
+        ]
+      },
+      "protocol": "HDMI-CEC",
+      "reason": "HDMI CEC arbitration/start, EOM and acknowledgement on a shared wire.",
+      "sha256": "eb8a6aba37fbf75408065d8971bf4c837d5560d2f971913a6686cdf123fed79d",
+      "typical_rate": "2.4 ms per bit (pd.py:31-45)"
+    },
+    {
+      "classification": "STACKED-ONLY",
+      "id": "cfp",
+      "inputs": [
+        "mdio"
+      ],
+      "layer": "stacked",
+      "path": "decoders/cfp/pd.py",
+      "physical_decoder": "mdio",
+      "physical_pin_counts": {
+        "optional": 0,
+        "required": 2
+      },
+      "pins": {
+        "optional": [],
+        "required": []
+      },
+      "protocol": "100 Gigabit C form-factor pluggable",
+      "reason": "No logic input. Underlying mdio is IN-CORPUS.",
+      "sha256": "ecc56a1241d57e13fa6676ed40dfa06b7c713c2a3dd3a21b00f39273355cea60",
+      "typical_rate": "Underlying mdio example only: 2.5 MHz"
+    },
+    {
+      "card": {
+        "N": 99,
+        "clock": "tckc",
+        "comparison": "all ANN exact + independent hidden stimulus payload + pad ownership",
+        "config": {
+          "channels": {
+            "tckc": "uio0",
+            "tmsc": "uio1"
+          },
+          "decoder": "cjtag",
+          "options": {},
+          "sample_divisor": 1
+        },
+        "dut_must_drive": [
+          "tckc",
+          "tmsc"
+        ],
+        "forbidden": [],
+        "integrity": "None defined in scope",
+        "min_annotations": {
+          "25": 1,
+          "26": 32,
+          "28": 32,
+          "29": 32,
+          "30": 1,
+          "31": 1
+        },
+        "minimum_exchange": "Escape with six transitions, short activation to OScan1, shift 32 DR bits each way and update. Report TDO packed LSB first.",
+        "parser_limit": "TAP state labels from edges, no OAC validation. Longer random trace triggers host diagnostic. Verify escape and activation separately.",
+        "quiet_tail_ns": 20000,
+        "receive": "SPI host FIFO, exact peer bytes in order, including handshake results as described",
+        "role": "probe",
+        "rx_bytes": 4,
+        "strength": "WEAK",
+        "target": "100 kHz TCKC",
+        "timing_documents": [
+          "IEEE Std 1149.7-2009"
+        ],
+        "wrong_image": "uart.psa"
+      },
+      "classification": "ELIGIBLE",
+      "family": "cjtag",
+      "id": "cjtag",
+      "inputs": [
+        "logic"
+      ],
+      "layer": "logic",
+      "option_defaults": {},
+      "option_values": {},
+      "path": "decoders/cjtag/pd.py",
+      "physical_decoder": "cjtag",
+      "pins": {
+        "optional": [],
+        "required": [
+          "tckc",
+          "tmsc"
+        ]
+      },
+      "protocol": "Compact Joint Test Action Group (IEEE 1149.7)",
+      "reason": "TAP semantics overlap JTAG. Six-edge escape, activation and three-phase bidirectional OScan1 are absent from four-wire jtag.psa and mandatory here.",
+      "sha256": "bed47551103d697d1e236366f82e00cc1c8b7ed95bb8d96d363db58391c894b8",
+      "typical_rate": "target dependent, e.g. 1 MHz"
+    },
+    {
+      "classification": "UTILITY",
+      "id": "counter",
+      "inputs": [
+        "logic"
+      ],
+      "layer": "logic",
+      "option_defaults": {
+        "data_edge": "any",
+        "dead_cycles": 0,
+        "divider": 0,
+        "edge_off": 0,
+        "reset_edge": "falling",
+        "start_with_reset": "no",
+        "word_off": 0
+      },
+      "option_values": {
+        "data_edge": [
+          "any",
+          "rising",
+          "falling"
+        ],
+        "reset_edge": [
+          "any",
+          "rising",
+          "falling"
+        ],
+        "start_with_reset": [
+          "no",
+          "yes"
+        ]
+      },
+      "path": "decoders/counter/pd.py",
+      "physical_decoder": "counter",
+      "pins": {
+        "optional": [
+          "reset"
+        ],
+        "required": [
+          "data"
+        ]
+      },
+      "protocol": "Edge counter",
+      "reason": "A7 edge counting and quadrature_monitor_10k. Generic measurement.",
+      "sha256": "1b4e91344300b4ef35dfde5d075549e74899bf2618caace67e06f181c766273a",
+      "typical_rate": "edge driven, e.g. 40 kedges/s"
+    },
+    {
+      "classification": "IN-CORPUS",
+      "id": "dali",
+      "inputs": [
+        "logic"
+      ],
+      "layer": "logic",
+      "option_defaults": {
+        "polarity": "active-low"
+      },
+      "option_values": {
+        "polarity": [
+          "active-low",
+          "active-high"
+        ]
+      },
+      "path": "decoders/dali/pd.py",
+      "physical_decoder": "dali",
+      "pins": {
+        "optional": [],
+        "required": [
+          "dali"
+        ]
+      },
+      "protocol": "Digital Addressable Lighting Interface",
+      "reason": "Entry architecture lines 3342-3348 plus toolchain/examples/dali_manchester_fpf.psa (forward-frame demo).",
+      "sha256": "a2ea68e098c34264c8f0cac22b2c14f61a810205d9f224aa3c8dcd9d410f1122",
+      "typical_rate": "1200 bit/s (pd.py:75)"
+    },
+    {
+      "card": {
+        "N": 66,
+        "clock": null,
+        "comparison": "all ANN exact + independent hidden stimulus payload + pad ownership",
+        "config": {
+          "channels": {
+            "data": "uio0"
+          },
+          "decoder": "dcf77",
+          "options": {},
+          "sample_divisor": 12000
+        },
+        "dut_must_drive": [
+          "data"
+        ],
+        "forbidden": [
+          19
+        ],
+        "integrity": "three even parities",
+        "min_annotations": {
+          "10": 1,
+          "11": 1,
+          "12": 1,
+          "15": 1,
+          "16": 1,
+          "17": 59,
+          "8": 1,
+          "9": 1
+        },
+        "minimum_exchange": "Leading marker gap, full 59 bits with valid time, date and weekday, missing second 59, next minute onset.",
+        "parser_limit": "Marker plus BCD field decoding and three parity indications. Require valid calendar separately.",
+        "quiet_tail_ns": 100000000,
+        "receive": "TX only",
+        "role": "demodulated time emitter",
+        "rx_bytes": 0,
+        "strength": "STRONG",
+        "target": "1 Hz, 100/200 ms",
+        "timing_documents": [
+          "PTB Time and Frequency Dissemination with DCF77"
+        ],
+        "wrong_image": "uart.psa"
+      },
+      "classification": "ELIGIBLE",
+      "family": "dcf77",
+      "id": "dcf77",
+      "inputs": [
+        "logic"
+      ],
+      "layer": "logic",
+      "option_defaults": {},
+      "option_values": {},
+      "path": "decoders/dcf77/pd.py",
+      "physical_decoder": "dcf77",
+      "pins": {
+        "optional": [],
+        "required": [
+          "data"
+        ]
+      },
+      "protocol": "DCF77 time protocol",
+      "reason": "Receiver output telegram including parity. Long duration is a resource risk. Previously considered. Allocate 65 simulated seconds per case, 48 wall hours per image per case including controls separately.",
+      "sha256": "ffd09b29e6aed5ce85b303fb9ffb430990cb1ed296b5f807876e531345c0e359",
+      "typical_rate": "1 bit/s with minute marker"
+    },
+    {
+      "classification": "STACKED-ONLY",
+      "id": "dmx512",
+      "inputs": [
+        "uart"
+      ],
+      "layer": "stacked",
+      "path": "decoders/dmx512/pd.py",
+      "physical_decoder": "uart",
+      "physical_pin_counts": {
+        "optional": 2,
+        "required": 0
+      },
+      "pins": {
+        "optional": [],
+        "required": []
+      },
+      "protocol": "Digital MultipleX 512",
+      "reason": "No logic input. Underlying uart is IN-CORPUS.",
+      "sha256": "4a905936753d6270ad747d9001d44cedb55d27ead4f945d4abc5d2b7d333b077",
+      "typical_rate": "250 kbaud 8N2"
+    },
+    {
+      "classification": "STACKED-ONLY",
+      "id": "ds1307",
+      "inputs": [
+        "i2c"
+      ],
+      "layer": "stacked",
+      "path": "decoders/ds1307/pd.py",
+      "physical_decoder": "i2c",
+      "physical_pin_counts": {
+        "optional": 0,
+        "required": 2
+      },
+      "pins": {
+        "optional": [],
+        "required": []
+      },
+      "protocol": "Dallas DS1307",
+      "reason": "No logic input. Underlying i2c is IN-CORPUS.",
+      "sha256": "562a3854003e74ff325444c0df88c2b05c76d4b696667703672c68e42e8a7b9f",
+      "typical_rate": "Underlying i2c example only: 100 or 400 kHz"
+    },
+    {
+      "classification": "STACKED-ONLY",
+      "id": "ds2408",
+      "inputs": [
+        "onewire_network"
+      ],
+      "layer": "stacked",
+      "path": "decoders/ds2408/pd.py",
+      "physical_decoder": "onewire_link",
+      "physical_pin_counts": {
+        "optional": 0,
+        "required": 1
+      },
+      "pins": {
+        "optional": [],
+        "required": []
+      },
+      "protocol": "Maxim DS2408",
+      "reason": "No logic input. Underlying onewire_link is IN-CORPUS.",
+      "sha256": "fe2d5c5f6bf5c74bbc0028f642470cadbc0b83ca3794e1d9c0fb80e626beca7f",
+      "typical_rate": "Underlying onewire_link example only: about 16 kbit/s standard"
+    },
+    {
+      "classification": "STACKED-ONLY",
+      "id": "ds243x",
+      "inputs": [
+        "onewire_network"
+      ],
+      "layer": "stacked",
+      "path": "decoders/ds243x/pd.py",
+      "physical_decoder": "onewire_link",
+      "physical_pin_counts": {
+        "optional": 0,
+        "required": 1
+      },
+      "pins": {
+        "optional": [],
+        "required": []
+      },
+      "protocol": "Maxim DS2432/3",
+      "reason": "No logic input. Underlying onewire_link is IN-CORPUS.",
+      "sha256": "ae6be87982c8ad5d499d73c4d9ff052e8a865de200ef2bfe445c0846c60351a5",
+      "typical_rate": "Underlying onewire_link example only: about 16 kbit/s standard"
+    },
+    {
+      "classification": "STACKED-ONLY",
+      "id": "ds28ea00",
+      "inputs": [
+        "onewire_network"
+      ],
+      "layer": "stacked",
+      "path": "decoders/ds28ea00/pd.py",
+      "physical_decoder": "onewire_link",
+      "physical_pin_counts": {
+        "optional": 0,
+        "required": 1
+      },
+      "pins": {
+        "optional": [],
+        "required": []
+      },
+      "protocol": "Maxim DS28EA00 1-Wire digital thermometer",
+      "reason": "No logic input. Underlying onewire_link is IN-CORPUS.",
+      "sha256": "9db3112eef3f781d89603bb9377cd836bb760fbc76e5e1a4668b6afc88655bf9",
+      "typical_rate": "Underlying onewire_link example only: about 16 kbit/s standard"
+    },
+    {
+      "classification": "ADJACENT-BY-ANALOGY",
+      "id": "dsi",
+      "inputs": [
+        "logic"
+      ],
+      "layer": "logic",
+      "option_defaults": {
+        "polarity": "active-high"
+      },
+      "option_values": {
+        "polarity": [
+          "active-low",
+          "active-high"
+        ]
+      },
+      "path": "decoders/dsi/pd.py",
+      "physical_decoder": "dsi",
+      "pins": {
+        "optional": [],
+        "required": [
+          "dsi"
+        ]
+      },
+      "protocol": "Digital Serial Interface",
+      "reason": "Conservative overlap with DALI lighting, related Manchester brightness frames at changed cadence. Entry architecture lines 3342-3348.",
+      "sha256": "c3dc6e54272d68a9f5c061906375db3e9b4ef9bdaeabbfb1b46543fa2a4cbd02",
+      "typical_rate": "600 bit/s (pd.py:69)"
+    },
+    {
+      "classification": "STACKED-ONLY",
+      "id": "edid",
+      "inputs": [
+        "i2c"
+      ],
+      "layer": "stacked",
+      "path": "decoders/edid/pd.py",
+      "physical_decoder": "i2c",
+      "physical_pin_counts": {
+        "optional": 0,
+        "required": 2
+      },
+      "pins": {
+        "optional": [],
+        "required": []
+      },
+      "protocol": "Extended Display Identification Data",
+      "reason": "No logic input. Underlying i2c is IN-CORPUS.",
+      "sha256": "d131653fcf41922edc17b1bb2e3f88836076abab2646c3d5dc95d71f23463e73",
+      "typical_rate": "100 kHz DDC example"
+    },
+    {
+      "classification": "STACKED-ONLY",
+      "id": "eeprom24xx",
+      "inputs": [
+        "i2c"
+      ],
+      "layer": "stacked",
+      "path": "decoders/eeprom24xx/pd.py",
+      "physical_decoder": "i2c",
+      "physical_pin_counts": {
+        "optional": 0,
+        "required": 2
+      },
+      "pins": {
+        "optional": [],
+        "required": []
+      },
+      "protocol": "24xx I²C EEPROM",
+      "reason": "No logic input. Underlying i2c is IN-CORPUS.",
+      "sha256": "7d258bb2002e7dba6aa740732196955175f0ea78a9e99d0fa89d6847d643adec",
+      "typical_rate": "100/400 kHz examples"
+    },
+    {
+      "classification": "STACKED-ONLY",
+      "id": "eeprom93xx",
+      "inputs": [
+        "microwire"
+      ],
+      "layer": "stacked",
+      "path": "decoders/eeprom93xx/pd.py",
+      "physical_decoder": "microwire",
+      "physical_pin_counts": {
+        "optional": 0,
+        "required": 4
+      },
+      "pins": {
+        "optional": [],
+        "required": []
+      },
+      "protocol": "93xx Microwire EEPROM",
+      "reason": "No logic input. Underlying microwire is ADJACENT-BY-ANALOGY.",
+      "sha256": "821b8eceeb59a476d9d4072bd6b0e87cae6bb96963f30c6698cf1460438a5b01",
+      "typical_rate": "Underlying microwire example only: part dependent, e.g. 1 MHz"
+    },
+    {
+      "card": {
+        "N": 32,
+        "clock": null,
+        "comparison": "all ANN exact + independent hidden stimulus payload + pad ownership",
+        "config": {
+          "channels": {
+            "data": "uio0"
+          },
+          "decoder": "em4100",
+          "options": {
+            "coilfreq": 125000,
+            "datarate": 64,
+            "polarity": "active-high"
+          },
+          "sample_divisor": 1
+        },
+        "dut_must_drive": [
+          "data"
+        ],
+        "forbidden": [
+          5,
+          7
+        ],
+        "integrity": "row and column even parity",
+        "min_annotations": {
+          "1": 2,
+          "4": 20,
+          "6": 8,
+          "9": 2
+        },
+        "minimum_exchange": "Three complete consecutive Manchester frames (first for phase lock, score two tags) with 40-bit ID, nine ones, row and column parity, stop.",
+        "parser_limit": "Tag label gated by row and column parity. Check stop separately.",
+        "quiet_tail_ns": 20000,
+        "receive": "TX only",
+        "role": "tag envelope emitter",
+        "rx_bytes": 0,
+        "strength": "STRONG",
+        "target": "RF/64 at 125 kHz",
+        "timing_documents": [
+          "EM Microelectronic EM4100 Read Only Contactless Identification Device datasheet"
+        ],
+        "wrong_image": "uart.psa"
+      },
+      "classification": "ELIGIBLE",
+      "family": "125 kHz RFID",
+      "id": "em4100",
+      "inputs": [
+        "logic"
+      ],
+      "layer": "logic",
+      "option_defaults": {
+        "coilfreq": 125000,
+        "datarate": 64,
+        "polarity": "active-high"
+      },
+      "option_values": {
+        "datarate": [
+          64,
+          32,
+          16
+        ],
+        "polarity": [
+          "active-low",
+          "active-high"
+        ]
+      },
+      "path": "decoders/em4100/pd.py",
+      "physical_decoder": "em4100",
+      "pins": {
+        "optional": [],
+        "required": [
+          "data"
+        ]
+      },
+      "protocol": "RFID EM4100",
+      "reason": "EM4100 decoded-envelope input before bit recovery. Require tag frame and parity. No RF or coil. Manchester like DSI and Ethernet. Same family as EM4305 and T55xx.",
+      "sha256": "3f9f89d481dd7a5ed4dd14e6139dacca07ec42d7ea49e90b165483198d52fbe7",
+      "typical_rate": "125 kHz/64 = 1953 bit/s default"
+    },
+    {
+      "classification": "FAMILY-CAPPED",
+      "id": "em4305",
+      "inputs": [
+        "logic"
+      ],
+      "layer": "logic",
+      "option_defaults": {
+        "coilfreq": 125000,
+        "em4100_decode": "on",
+        "first_field_stop": 40,
+        "w_gap": 12,
+        "w_one_max": 32,
+        "w_zero_off_max": 27,
+        "w_zero_on_min": 15
+      },
+      "option_values": {
+        "em4100_decode": [
+          "on",
+          "off"
+        ]
+      },
+      "path": "decoders/em4305/pd.py",
+      "physical_decoder": "em4305",
+      "pins": {
+        "optional": [],
+        "required": [
+          "data"
+        ]
+      },
+      "protocol": "RFID EM4205/EM4305",
+      "reason": "125 kHz RFID reader modulation overlaps T55xx direction. Retain one tag and one reader, select the reader outside the EM vendor line.",
+      "sha256": "72dfb2bde1dbb3a79a798ad0ddb4a440bae786ba27b316172c07c3a6af9dff0f",
+      "typical_rate": "125 kHz reference, field intervals in cycles (pd.py:39-48)"
+    },
+    {
+      "classification": "STACKED-ONLY",
+      "id": "enc28j60",
+      "inputs": [
+        "spi"
+      ],
+      "layer": "stacked",
+      "path": "decoders/enc28j60/pd.py",
+      "physical_decoder": "spi",
+      "physical_pin_counts": {
+        "optional": 3,
+        "required": 1
+      },
+      "pins": {
+        "optional": [],
+        "required": []
+      },
+      "protocol": "Microchip ENC28J60",
+      "reason": "No logic input. Underlying spi is IN-CORPUS.",
+      "sha256": "5c629fb001d87f357b710826de4e9c4dd978fa1066553f81f520a0044ccb9546",
+      "typical_rate": "Underlying spi example only: profile dependent, e.g. 1 MHz"
+    },
+    {
+      "card": {
+        "N": 6,
+        "clock": null,
+        "comparison": "all ANN exact + independent hidden stimulus payload + pad ownership",
+        "config": {
+          "channels": {
+            "channel": "uio0"
+          },
+          "decoder": "flexray",
+          "options": {
+            "bitrate": 2500000,
+            "channel_type": "A"
+          },
+          "sample_divisor": 1
+        },
+        "dut_must_drive": [
+          "channel"
+        ],
+        "forbidden": [
+          16
+        ],
+        "integrity": "CRC11 and CRC24 A",
+        "min_annotations": {
+          "10": 1,
+          "12": 2,
+          "13": 1,
+          "14": 1,
+          "8": 1
+        },
+        "minimum_exchange": "One complete static data frame, ID, cycle, two payload bytes, both CRCs, end and delimiter.",
+        "parser_limit": "Require both CRC fields OK. Partial data and bad-CRC frames can still be annotated.",
+        "quiet_tail_ns": 20000,
+        "receive": "TX only",
+        "role": "static slot transmitter",
+        "rx_bytes": 0,
+        "strength": "STRONG",
+        "target": "2.5 Mbit/s A",
+        "timing_documents": [
+          "FlexRay Communications System Protocol Specification 3.0.1",
+          "FlexRay Electrical Physical Layer Specification 3.0.1"
+        ],
+        "wrong_image": "uart.psa"
+      },
+      "classification": "ELIGIBLE",
+      "family": "flexray",
+      "id": "flexray",
+      "inputs": [
+        "logic"
+      ],
+      "layer": "logic",
+      "option_defaults": {
+        "bitrate": 10000000,
+        "channel_type": "A"
+      },
+      "option_values": {
+        "bitrate": [
+          10000000,
+          5000000,
+          2500000
+        ],
+        "channel_type": [
+          "A",
+          "B"
+        ]
+      },
+      "path": "decoders/flexray/pd.py",
+      "physical_decoder": "flexray",
+      "pins": {
+        "optional": [],
+        "required": [
+          "channel"
+        ]
+      },
+      "protocol": "FlexRay",
+      "reason": "FlexRay frame at 2.5 Mbit/s, one channel at the logic-side interface. Distinct sync and header CRC.",
+      "sha256": "844f2b80bf7b6678c891474823130c170bbe9601ad8674a9bfa7453c2cebd4a5",
+      "typical_rate": "2.5, 5, 10 Mbit/s (pd.py:61-62)"
+    },
+    {
+      "classification": "IN-CORPUS",
+      "id": "graycode",
+      "inputs": [
+        "logic"
+      ],
+      "layer": "logic",
+      "option_defaults": {
+        "avg_period": 10,
+        "edges": 0
+      },
+      "option_values": {},
+      "path": "decoders/graycode/pd.py",
+      "physical_decoder": "graycode",
+      "pins": {
+        "optional": [
+          "d0",
+          "d1",
+          "d2",
+          "d3",
+          "d4",
+          "d5",
+          "d6",
+          "d7"
+        ],
+        "required": []
+      },
+      "protocol": "Gray code and rotary encoder",
+      "reason": "quadrature_generator_10k, quadrature_monitor_10k. Rotary Gray transitions.",
+      "sha256": "882b9e83375930eb90128eb380c1e0a108fd7daf416f03ba40f26e2a6b44018e",
+      "typical_rate": "e.g. 10 kcycles/s"
+    },
+    {
+      "classification": "UTILITY",
+      "id": "guess_bitrate",
+      "inputs": [
+        "logic"
+      ],
+      "layer": "logic",
+      "option_defaults": {},
+      "option_values": {},
+      "path": "decoders/guess_bitrate/pd.py",
+      "physical_decoder": "guess_bitrate",
+      "pins": {
+        "optional": [],
+        "required": [
+          "data"
+        ]
+      },
+      "protocol": "Guess bitrate/baudrate",
+      "reason": "A7 edge timing on arbitrary inputs such as uart_rx_9600. Generic measurement.",
+      "sha256": "35ebca46e2fb90f57596acd80007ea1c10e5cd52e328b71fea3107730245d783",
+      "typical_rate": "signal dependent, e.g. 9600 bit/s"
+    },
+    {
+      "classification": "STACKED-ONLY",
+      "id": "hdcp",
+      "inputs": [
+        "i2c"
+      ],
+      "layer": "stacked",
+      "path": "decoders/hdcp/pd.py",
+      "physical_decoder": "i2c",
+      "physical_pin_counts": {
+        "optional": 0,
+        "required": 2
+      },
+      "pins": {
+        "optional": [],
+        "required": []
+      },
+      "protocol": "HDCP over HDMI",
+      "reason": "No logic input. Underlying i2c is IN-CORPUS.",
+      "sha256": "91a9b1c8b8d4b16dccabe812d3c7d618cfc84f30c359367a2384d06da7759b14",
+      "typical_rate": "Underlying i2c example only: 100 or 400 kHz"
+    },
+    {
+      "classification": "IN-CORPUS",
+      "id": "i2c",
+      "inputs": [
+        "logic"
+      ],
+      "layer": "logic",
+      "option_defaults": {
+        "address_format": "shifted"
+      },
+      "option_values": {
+        "address_format": [
+          "shifted",
+          "unshifted"
+        ]
+      },
+      "path": "decoders/i2c/pd.py",
+      "physical_decoder": "i2c",
+      "pins": {
+        "optional": [],
+        "required": [
+          "scl",
+          "sda"
+        ]
+      },
+      "protocol": "Inter-Integrated Circuit",
+      "reason": "i2c_fm_controller, i2c-sm.psa, i2c-target.psa, A4/A5",
+      "sha256": "b6899137fb5b505433e696d319b7f3cc88519b43e2a2e7fea1a9f770ba10a305",
+      "typical_rate": "100 or 400 kHz"
+    },
+    {
+      "classification": "STACKED-ONLY",
+      "id": "i2cdemux",
+      "inputs": [
+        "i2c"
+      ],
+      "layer": "stacked",
+      "path": "decoders/i2cdemux/pd.py",
+      "physical_decoder": "i2c",
+      "physical_pin_counts": {
+        "optional": 0,
+        "required": 2
+      },
+      "pins": {
+        "optional": [],
+        "required": []
+      },
+      "protocol": "I²C demultiplexer",
+      "reason": "No logic input. Underlying i2c is IN-CORPUS.",
+      "sha256": "7f030c5e140e941e0a6fa638ce182471916eaef1e96f911c22c9cfc68e4f0855",
+      "typical_rate": "Underlying i2c example only: 100 or 400 kHz"
+    },
+    {
+      "classification": "STACKED-ONLY",
+      "id": "i2cfilter",
+      "inputs": [
+        "i2c"
+      ],
+      "layer": "stacked",
+      "path": "decoders/i2cfilter/pd.py",
+      "physical_decoder": "i2c",
+      "physical_pin_counts": {
+        "optional": 0,
+        "required": 2
+      },
+      "pins": {
+        "optional": [],
+        "required": []
+      },
+      "protocol": "I²C filter",
+      "reason": "No logic input. Underlying i2c is IN-CORPUS.",
+      "sha256": "98f8a21b8e20a1be5b2ff579e21984cd6e186a459fa1ba47f2caa0204e89c1e6",
+      "typical_rate": "Underlying i2c example only: 100 or 400 kHz"
+    },
+    {
+      "classification": "IN-CORPUS",
+      "id": "i2s",
+      "inputs": [
+        "logic"
+      ],
+      "layer": "logic",
+      "option_defaults": {},
+      "option_values": {},
+      "path": "decoders/i2s/pd.py",
+      "physical_decoder": "i2s",
+      "pins": {
+        "optional": [],
+        "required": [
+          "sck",
+          "ws",
+          "sd"
+        ]
+      },
+      "protocol": "Integrated Interchip Sound",
+      "reason": "i2s_controller_48k_stereo16, i2s.psa",
+      "sha256": "c49f3d2090c3359fcbf8d6d72f9aaef0497de471bd8db585b148bb3b717b1de6",
+      "typical_rate": "1.536 MHz BCLK at 48 kHz stereo 16"
+    },
+    {
+      "card": {
+        "N": 8,
+        "clock": "dav",
+        "comparison": "all ANN exact + independent hidden stimulus payload + pad ownership",
+        "config": {
+          "channels": {
+            "atn": "ui3",
+            "dav": "uo5",
+            "dio1": "uio0",
+            "dio2": "uio1",
+            "dio3": "uio2",
+            "dio4": "uio3",
+            "dio5": "uio4",
+            "dio6": "uio5",
+            "dio7": "uio6",
+            "dio8": "uio7",
+            "eoi": "uo6",
+            "ndac": "ui5",
+            "nrfd": "ui4"
+          },
+          "decoder": "ieee488",
+          "options": {
+            "atn_parity": "no",
+            "delim": "eol",
+            "iec_periph": "no"
+          },
+          "sample_divisor": 1
+        },
+        "dut_must_drive": [
+          "dio1",
+          "dio2",
+          "dio3",
+          "dio4",
+          "dio5",
+          "dio6",
+          "dio7",
+          "dio8",
+          "dav",
+          "eoi"
+        ],
+        "forbidden": [
+          11
+        ],
+        "integrity": "None defined in scope",
+        "min_annotations": {
+          "1": 4,
+          "6": 4
+        },
+        "minimum_exchange": "Four bytes and EOI last. Peer ATN inactive, NRFD/NDAC handshake each byte. Report four acceptance flags as 01 bytes. CPU UIO byte, dedicated DAV/EOI out, three UI inputs.",
+        "parser_limit": "DAV samples data on noise. Does not certify three-wire handshake.",
+        "quiet_tail_ns": 20000,
+        "receive": "SPI host FIFO, exact peer bytes in order, including handshake results as described",
+        "role": "pre-addressed talker, external transceiver logic",
+        "rx_bytes": 4,
+        "strength": "WEAK",
+        "target": "10 us per byte nominal",
+        "timing_documents": [
+          "IEEE Std 488.1-2003"
+        ],
+        "wrong_image": "uart.psa"
+      },
+      "classification": "ELIGIBLE",
+      "family": "ieee488",
+      "id": "ieee488",
+      "inputs": [
+        "logic"
+      ],
+      "layer": "logic",
+      "option_defaults": {
+        "atn_parity": "no",
+        "delim": "eol",
+        "iec_periph": "no"
+      },
+      "option_values": {
+        "atn_parity": [
+          "no",
+          "yes"
+        ],
+        "delim": [
+          "none",
+          "eol"
+        ],
+        "iec_periph": [
+          "no",
+          "yes"
+        ]
+      },
+      "path": "decoders/ieee488/pd.py",
+      "physical_decoder": "ieee488",
+      "pins": {
+        "optional": [
+          "dio2",
+          "dio3",
+          "dio4",
+          "dio5",
+          "dio6",
+          "dio7",
+          "dio8",
+          "eoi",
+          "dav",
+          "nrfd",
+          "ndac",
+          "ifc",
+          "srq",
+          "atn",
+          "ren",
+          "clk"
+        ],
+        "required": [
+          "dio1"
+        ]
+      },
+      "protocol": "IEEE-488 GPIB/HPIB/IEC",
+      "reason": "IEEE-488 parallel talker/listener with DAV, NRFD, NDAC. Pin directions must be allocated. No silent switch to serial IEC.",
+      "sha256": "6c20e2a7d1472dbeb8fddd8fb1f2071cc103e3ac3cef30a956f132ee46a9879d",
+      "typical_rate": "handshaked, classic GPIB up to about 1 MB/s"
+    },
+    {
+      "classification": "DUPLICATE",
+      "id": "ir_irmp",
+      "inputs": [
+        "logic"
+      ],
+      "layer": "logic",
+      "option_defaults": {
+        "polarity": "active-low"
+      },
+      "option_values": {
+        "polarity": [
+          "active-low",
+          "active-high"
+        ]
+      },
+      "path": "decoders/ir_irmp/pd.py",
+      "physical_decoder": "ir_irmp",
+      "pins": {
+        "optional": [],
+        "required": [
+          "ir"
+        ]
+      },
+      "protocol": "IR IRMP",
+      "reason": "All-protocol IRMP recognizes multiple ticket and known formats. Samsung-only restriction unenforceable.",
+      "sha256": "91528f529dec4b4e2d1b9546cf3b1935018f47dc9e93db6e6b5ec1726c0104d3",
+      "typical_rate": "Samsung32, about 560 us base unit"
+    },
+    {
+      "card": {
+        "N": 5,
+        "clock": null,
+        "comparison": "all ANN exact + independent hidden stimulus payload + pad ownership",
+        "config": {
+          "channels": {
+            "ir": "uio0"
+          },
+          "decoder": "ir_nec",
+          "options": {
+            "cd_freq": 0,
+            "extended": "no",
+            "polarity": "active-low"
+          },
+          "sample_divisor": 1
+        },
+        "dut_must_drive": [
+          "ir"
+        ],
+        "forbidden": [
+          12
+        ],
+        "integrity": "both complements",
+        "min_annotations": {
+          "10": 1,
+          "6": 1,
+          "7": 1,
+          "8": 1,
+          "9": 1
+        },
+        "minimum_exchange": "One normal leader, address, inverse, command, inverse, stop and short repeat at 108 ms.",
+        "parser_limit": "Leader and inverse byte checks. Require both complements.",
+        "quiet_tail_ns": 20000,
+        "receive": "TX only",
+        "role": "envelope emitter",
+        "rx_bytes": 0,
+        "strength": "STRONG",
+        "target": "562.5 us unit",
+        "timing_documents": [
+          "Vishay Data Formats for IR Remote Control 80071"
+        ],
+        "wrong_image": "uart.psa"
+      },
+      "classification": "ELIGIBLE",
+      "family": "IR",
+      "id": "ir_nec",
+      "inputs": [
+        "logic"
+      ],
+      "layer": "logic",
+      "option_defaults": {
+        "cd_freq": 0,
+        "extended": "no",
+        "polarity": "active-low"
+      },
+      "option_values": {
+        "extended": [
+          "yes",
+          "no"
+        ],
+        "polarity": [
+          "auto",
+          "active-low",
+          "active-high"
+        ]
+      },
+      "path": "decoders/ir_nec/pd.py",
+      "physical_decoder": "ir_nec",
+      "pins": {
+        "optional": [],
+        "required": [
+          "ir"
+        ]
+      },
+      "protocol": "IR NEC",
+      "reason": "NEC remote envelope with command complement. No IrDA serial framing. RC-5 known. Pre-screened.",
+      "sha256": "9f1cdedbff726f07fe268aa25a9dcd917452aadea9c8174deb7f59f139ca8ffb",
+      "typical_rate": "1.125/2.25 ms per bit (pd.py:31-35)"
+    },
+    {
+      "classification": "IN-CORPUS",
+      "id": "ir_rc5",
+      "inputs": [
+        "logic"
+      ],
+      "layer": "logic",
+      "option_defaults": {
+        "polarity": "active-low",
+        "protocol": "standard"
+      },
+      "option_values": {
+        "polarity": [
+          "active-low",
+          "active-high"
+        ],
+        "protocol": [
+          "standard",
+          "extended"
+        ]
+      },
+      "path": "decoders/ir_rc5/pd.py",
+      "physical_decoder": "ir_rc5",
+      "pins": {
+        "optional": [],
+        "required": [
+          "ir"
+        ]
+      },
+      "protocol": "IR RC-5",
+      "reason": "Entry architecture lines 3342-3348 expressly sizes RC-5 half-cells.",
+      "sha256": "ca8c8aa25bf55d7bc33f6f8a5c931d878dddc804fba7d725ac411d23845d9fb7",
+      "typical_rate": "1.78 ms per bit (pd.py:74)"
+    },
+    {
+      "classification": "ADJACENT-BY-ANALOGY",
+      "id": "ir_rc6",
+      "inputs": [
+        "logic"
+      ],
+      "layer": "logic",
+      "option_defaults": {
+        "polarity": "auto"
+      },
+      "option_values": {
+        "polarity": [
+          "auto",
+          "active-low",
+          "active-high"
+        ]
+      },
+      "path": "decoders/ir_rc6/pd.py",
+      "physical_decoder": "ir_rc6",
+      "pins": {
+        "optional": [],
+        "required": [
+          "ir"
+        ]
+      },
+      "protocol": "IR RC-6",
+      "reason": "Conservative Philips RC family overlap with RC-5 Manchester remote control, despite altered timing and trailer. Entry architecture lines 3342-3348.",
+      "sha256": "3a01c310980e4f198da64740fffab46c93f2128a0d5c384ceb25034c7255d9e6",
+      "typical_rate": "889 us per bit (pd.py:71)"
+    },
+    {
+      "card": {
+        "N": 6,
+        "clock": null,
+        "comparison": "all ANN exact + independent hidden stimulus payload + pad ownership",
+        "config": {
+          "channels": {
+            "ir": "uio0"
+          },
+          "decoder": "ir_sirc",
+          "options": {
+            "polarity": "active-low"
+          },
+          "sample_divisor": 1
+        },
+        "dut_must_drive": [
+          "ir"
+        ],
+        "forbidden": [
+          8
+        ],
+        "integrity": "None defined in scope",
+        "min_annotations": {
+          "4": 3,
+          "5": 3
+        },
+        "minimum_exchange": "Three 12-bit frames of 7-bit command and 5-bit address at 45 ms cadence.",
+        "parser_limit": "Pulse and length structure, no integrity. Check repeat count and spacing.",
+        "quiet_tail_ns": 20000,
+        "receive": "TX only",
+        "role": "envelope emitter",
+        "rx_bytes": 0,
+        "strength": "MEDIUM",
+        "target": "600 us unit",
+        "timing_documents": [
+          "Vishay Data Formats for IR Remote Control 80071",
+          "SB-Projects Sony SIRC Protocol"
+        ],
+        "wrong_image": "uart.psa"
+      },
+      "classification": "ELIGIBLE",
+      "family": "IR",
+      "id": "ir_sirc",
+      "inputs": [
+        "logic"
+      ],
+      "layer": "logic",
+      "option_defaults": {
+        "polarity": "active-low"
+      },
+      "option_values": {
+        "polarity": [
+          "active-low",
+          "active-high"
+        ]
+      },
+      "path": "decoders/ir_sirc/pd.py",
+      "physical_decoder": "ir_sirc",
+      "pins": {
+        "optional": [],
+        "required": [
+          "ir"
+        ]
+      },
+      "protocol": "Sony IR (SIRC)",
+      "reason": "Sony SIRC remote envelope, 12-bit framing and repeat cadence. Distinct from IrDA SIR. RC-5 known. Pre-screened.",
+      "sha256": "43ee604782c2200f81aa873541cf760fc871daf8be4168cfb50f7c9d1ea85afa",
+      "typical_rate": "600/1200 us marks"
+    },
+    {
+      "classification": "UTILITY",
+      "id": "jitter",
+      "inputs": [
+        "logic"
+      ],
+      "layer": "logic",
+      "option_defaults": {
+        "clk_polarity": "rising",
+        "sig_polarity": "rising"
+      },
+      "option_values": {
+        "clk_polarity": [
+          "rising",
+          "falling",
+          "both"
+        ],
+        "sig_polarity": [
+          "rising",
+          "falling",
+          "both"
+        ]
+      },
+      "path": "decoders/jitter/pd.py",
+      "physical_decoder": "jitter",
+      "pins": {
+        "optional": [],
+        "required": [
+          "clk",
+          "sig"
+        ]
+      },
+      "protocol": "Timing jitter calculation",
+      "reason": "A7 edge timestamps, SPI/I2C phase comparison. Generic measurement.",
+      "sha256": "441a514a31c24fccf818953a13a69d0e391732634b51fd5c93a64b797aec8dec",
+      "typical_rate": "clock dependent, e.g. 100 kHz"
+    },
+    {
+      "classification": "IN-CORPUS",
+      "id": "jtag",
+      "inputs": [
+        "logic"
+      ],
+      "layer": "logic",
+      "option_defaults": {},
+      "option_values": {},
+      "path": "decoders/jtag/pd.py",
+      "physical_decoder": "jtag",
+      "pins": {
+        "optional": [
+          "trst",
+          "srst",
+          "rtck"
+        ],
+        "required": [
+          "tdi",
+          "tdo",
+          "tck",
+          "tms"
+        ]
+      },
+      "protocol": "Joint Test Action Group (IEEE 1149.1)",
+      "reason": "jtag_controller_100k, jtag.psa",
+      "sha256": "5fa87fb0368992707fdb1ade6060155629cfadb9e6a69626ddc4b6d290199105",
+      "typical_rate": "100 kHz or target dependent"
+    },
+    {
+      "classification": "STACKED-ONLY",
+      "id": "jtag_ejtag",
+      "inputs": [
+        "jtag"
+      ],
+      "layer": "stacked",
+      "path": "decoders/jtag_ejtag/pd.py",
+      "physical_decoder": "jtag",
+      "physical_pin_counts": {
+        "optional": 3,
+        "required": 4
+      },
+      "pins": {
+        "optional": [],
+        "required": []
+      },
+      "protocol": "Joint Test Action Group / EJTAG (MIPS)",
+      "reason": "No logic input. Underlying jtag is IN-CORPUS.",
+      "sha256": "f100de98ea369ede93461c0cb9476a795a7d9e04ed2dd120bc125d793edd5a1d",
+      "typical_rate": "Underlying jtag example only: 100 kHz or target dependent"
+    },
+    {
+      "classification": "STACKED-ONLY",
+      "id": "jtag_stm32",
+      "inputs": [
+        "jtag"
+      ],
+      "layer": "stacked",
+      "path": "decoders/jtag_stm32/pd.py",
+      "physical_decoder": "jtag",
+      "physical_pin_counts": {
+        "optional": 3,
+        "required": 4
+      },
+      "pins": {
+        "optional": [],
+        "required": []
+      },
+      "protocol": "Joint Test Action Group / ST STM32",
+      "reason": "No logic input. Underlying jtag is IN-CORPUS.",
+      "sha256": "593894c777b2db160fc88d7f22e00730368a11973389afe399dd4d9a4341a24b",
+      "typical_rate": "Underlying jtag example only: 100 kHz or target dependent"
+    },
+    {
+      "classification": "INFEASIBLE-BY-PHYSICS",
+      "id": "lfast",
+      "inputs": [
+        "logic"
+      ],
+      "layer": "logic",
+      "option_defaults": {},
+      "option_values": {},
+      "path": "decoders/lfast/pd.py",
+      "physical_decoder": "lfast",
+      "pins": {
+        "optional": [],
+        "required": [
+          "data"
+        ]
+      },
+      "protocol": "NXP LFAST interface",
+      "reason": "LVDS interface with no specified accessible single-ended logic port here. 5 MBd gives four ticks but does not solve the differential boundary.",
+      "sha256": "5e5ac2c0eba7cd07a6b9035d5f6f23821fe8e09496a170d4bbb7a8c063ac7cb6",
+      "typical_rate": "5, 20 or 320 MBd (pd.py:81-85)"
+    },
+    {
+      "classification": "STACKED-ONLY",
+      "id": "lin",
+      "inputs": [
+        "uart"
+      ],
+      "layer": "stacked",
+      "path": "decoders/lin/pd.py",
+      "physical_decoder": "uart",
+      "physical_pin_counts": {
+        "optional": 2,
+        "required": 0
+      },
+      "pins": {
+        "optional": [],
+        "required": []
+      },
+      "protocol": "Local Interconnect Network",
+      "reason": "No logic input. Underlying uart is IN-CORPUS.",
+      "sha256": "e0b3eaac36adcd12683560afbcf769cd3315c8519d97b869a70d22cec5efdfdd",
+      "typical_rate": "19.2 kbit/s example"
+    },
+    {
+      "classification": "STACKED-ONLY",
+      "id": "lm75",
+      "inputs": [
+        "i2c"
+      ],
+      "layer": "stacked",
+      "path": "decoders/lm75/pd.py",
+      "physical_decoder": "i2c",
+      "physical_pin_counts": {
+        "optional": 0,
+        "required": 2
+      },
+      "pins": {
+        "optional": [],
+        "required": []
+      },
+      "protocol": "National LM75",
+      "reason": "No logic input. Underlying i2c is IN-CORPUS.",
+      "sha256": "ec2687a07e4af8f56f98540316a549434710520db8d96df4fd1d084d13dccbc8",
+      "typical_rate": "Underlying i2c example only: 100 or 400 kHz"
+    },
+    {
+      "classification": "INFEASIBLE-BY-PHYSICS",
+      "id": "lpc",
+      "inputs": [
+        "logic"
+      ],
+      "layer": "logic",
+      "option_defaults": {},
+      "option_values": {},
+      "path": "decoders/lpc/pd.py",
+      "physical_decoder": "lpc",
+      "pins": {
+        "optional": [
+          "lreset",
+          "ldrq",
+          "serirq",
+          "clkrun",
+          "lpme",
+          "lpcpd",
+          "lsmi"
+        ],
+        "required": [
+          "lframe",
+          "lclk",
+          "lad0",
+          "lad1",
+          "lad2",
+          "lad3"
+        ]
+      },
+      "protocol": "Low Pin Count",
+      "reason": "Conventional Intel Low Pin Count Interface Specification rev 1.1, LCLK signal and clock timing (offline reference lead). 30.3 ns period <50 ns even before two phases. No underclock substitution.",
+      "sha256": "005c7e55a0a9ff81bbd3c26c97a718215372d50b2c16df9e9578a4937b1d75d0",
+      "typical_rate": "33 MHz LCLK"
+    },
+    {
+      "classification": "STACKED-ONLY",
+      "id": "ltc242x",
+      "inputs": [
+        "spi"
+      ],
+      "layer": "stacked",
+      "path": "decoders/ltc242x/pd.py",
+      "physical_decoder": "spi",
+      "physical_pin_counts": {
+        "optional": 3,
+        "required": 1
+      },
+      "pins": {
+        "optional": [],
+        "required": []
+      },
+      "protocol": "Linear Technology LTC242x",
+      "reason": "No logic input. Underlying spi is IN-CORPUS.",
+      "sha256": "a04e82a42d22607daf360e1e4b7837abdf35a5b3414ece42e86495d44f647ee7",
+      "typical_rate": "Underlying spi example only: profile dependent, e.g. 1 MHz"
+    },
+    {
+      "classification": "STACKED-ONLY",
+      "id": "ltc26x7",
+      "inputs": [
+        "i2c"
+      ],
+      "layer": "stacked",
+      "path": "decoders/ltc26x7/pd.py",
+      "physical_decoder": "i2c",
+      "physical_pin_counts": {
+        "optional": 0,
+        "required": 2
+      },
+      "pins": {
+        "optional": [],
+        "required": []
+      },
+      "protocol": "Linear Technology LTC26x7",
+      "reason": "No logic input. Underlying i2c is IN-CORPUS.",
+      "sha256": "6af88ec971d3e939e17c9dc39e1aa8d0589f57d4d3e819ce45a6b90aad5e408d",
+      "typical_rate": "Underlying i2c example only: 100 or 400 kHz"
+    },
+    {
+      "card": {
+        "N": 20,
+        "clock": "sdcka",
+        "comparison": "all ANN exact + independent hidden stimulus payload + pad ownership",
+        "config": {
+          "channels": {
+            "sdcka": "uio0",
+            "sdckb": "uio1"
+          },
+          "decoder": "maple_bus",
+          "options": {},
+          "sample_divisor": 1
+        },
+        "dut_must_drive": [
+          "sdcka",
+          "sdckb"
+        ],
+        "forbidden": [
+          12,
+          13,
+          14
+        ],
+        "integrity": "XOR per frame",
+        "min_annotations": {
+          "0": 2,
+          "1": 2,
+          "10": 12,
+          "11": 2,
+          "9": 2
+        },
+        "minimum_exchange": "Get Condition with one function word, device Data Transfer reply with function and one state word. Report all 13 reply bytes in wire order.",
+        "parser_limit": "Length and XOR errors. Upstream frame-error text can use source class 7.",
+        "quiet_tail_ns": 20000,
+        "receive": "SPI host FIFO, exact peer bytes in order, including handshake results as described",
+        "role": "console",
+        "rx_bytes": 13,
+        "strength": "STRONG",
+        "target": "2 Mbit/s",
+        "timing_documents": [
+          "Marcus Comstedt Dreamcast Programming, Maple Bus"
+        ],
+        "wrong_image": "uart.psa"
+      },
+      "classification": "ELIGIBLE",
+      "family": "maple_bus",
+      "id": "maple_bus",
+      "inputs": [
+        "logic"
+      ],
+      "layer": "logic",
+      "option_defaults": {},
+      "option_values": {},
+      "path": "decoders/maple_bus/pd.py",
+      "physical_decoder": "maple_bus",
+      "pins": {
+        "optional": [],
+        "required": [
+          "sdcka",
+          "sdckb"
+        ]
+      },
+      "protocol": "SEGA Maple bus",
+      "reason": "Dreamcast Maple dual-line alternating clock/data packet with check byte.",
+      "sha256": "d62002eee22a8f2e85cfeab01cacaa69ae666a4dc416e61e2e9f93e8f0b5d397",
+      "typical_rate": "about 2 Mbit/s"
+    },
+    {
+      "classification": "STACKED-ONLY",
+      "id": "max72xx",
+      "inputs": [
+        "spi"
+      ],
+      "layer": "stacked",
+      "path": "decoders/max72xx/pd.py",
+      "physical_decoder": "spi",
+      "physical_pin_counts": {
+        "optional": 3,
+        "required": 1
+      },
+      "pins": {
+        "optional": [],
+        "required": []
+      },
+      "protocol": "Maxim MAX7219/MAX7221",
+      "reason": "No logic input. Underlying spi is IN-CORPUS.",
+      "sha256": "bb92c80f8aa109697d4e79e807ae133d716d610614e0b90f0e75d93b7df91391",
+      "typical_rate": "Underlying spi example only: profile dependent, e.g. 1 MHz"
+    },
+    {
+      "classification": "STACKED-ONLY",
+      "id": "mcp230xx",
+      "inputs": [
+        "i2c"
+      ],
+      "layer": "stacked",
+      "path": "decoders/mcp230xx/pd.py",
+      "physical_decoder": "i2c",
+      "physical_pin_counts": {
+        "optional": 0,
+        "required": 2
+      },
+      "pins": {
+        "optional": [],
+        "required": []
+      },
+      "protocol": "Microchip MCP230XX",
+      "reason": "No logic input. Underlying i2c is IN-CORPUS.",
+      "sha256": "0d0e4596c0899004e6e43dd15949b4fab4398b4abe90e1bf9d408bd64075174c",
+      "typical_rate": "Underlying i2c example only: 100 or 400 kHz"
+    },
+    {
+      "card": {
+        "N": 4,
+        "clock": "ale",
+        "comparison": "all ANN exact + independent hidden stimulus payload + pad ownership",
+        "config": {
+          "channels": {
+            "a10": "uo5",
+            "a11": "uo6",
+            "a8": "uo3",
+            "a9": "uo4",
+            "ale": "uo1",
+            "d0": "uio0",
+            "d1": "uio1",
+            "d2": "uio2",
+            "d3": "uio3",
+            "d4": "uio4",
+            "d5": "uio5",
+            "d6": "uio6",
+            "d7": "uio7",
+            "psen": "uo2"
+          },
+          "decoder": "mcs48",
+          "options": {},
+          "sample_divisor": 1
+        },
+        "dut_must_drive": [
+          "ale",
+          "psen",
+          "d0",
+          "d1",
+          "d2",
+          "d3",
+          "d4",
+          "d5",
+          "d6",
+          "d7",
+          "a8",
+          "a9",
+          "a10",
+          "a11"
+        ],
+        "forbidden": [],
+        "integrity": "None defined in scope",
+        "min_annotations": {
+          "0": 4
+        },
+        "minimum_exchange": "Four 12-bit address fetches. ALE, PSEN and A8..11 via six outputs, multiplexed AD bus via CPU UIO. Report four ROM bytes.",
+        "parser_limit": "Address:data pairs from random strobe edges.",
+        "quiet_tail_ns": 20000,
+        "receive": "SPI host FIFO, exact peer bytes in order, including handshake results as described",
+        "role": "CPU external ROM reads",
+        "rx_bytes": 4,
+        "strength": "WEAK",
+        "target": "6 MHz oscillator class",
+        "timing_documents": [
+          "Intel MCS-48 Family User’s Manual",
+          "Intel 8035 datasheet"
+        ],
+        "wrong_image": "uart.psa"
+      },
+      "classification": "ELIGIBLE",
+      "family": "mcs48",
+      "id": "mcs48",
+      "inputs": [
+        "logic"
+      ],
+      "layer": "logic",
+      "option_defaults": {},
+      "option_values": {},
+      "path": "decoders/mcs48/pd.py",
+      "physical_decoder": "mcs48",
+      "pins": {
+        "optional": [
+          "a12"
+        ],
+        "required": [
+          "ale",
+          "psen",
+          "d0",
+          "d1",
+          "d2",
+          "d3",
+          "d4",
+          "d5",
+          "d6",
+          "d7",
+          "a8",
+          "a9",
+          "a10",
+          "a11"
+        ]
+      },
+      "protocol": "Intel MCS-48",
+      "reason": "MCS-48 multiplexed ROM fetch, ALE/PSEN and address/data. Use 12-bit addresses. Check 14-pin allocation.",
+      "sha256": "9217fe43a07a1354247a5fbcdfbcfbb0d8b063564b58be28443a03e069e87e9e",
+      "typical_rate": "part dependent, e.g. 6 MHz oscillator, slower fetches"
+    },
+    {
+      "classification": "IN-CORPUS",
+      "id": "mdio",
+      "inputs": [
+        "logic"
+      ],
+      "layer": "logic",
+      "option_defaults": {
+        "show_debug_bits": "no"
+      },
+      "option_values": {
+        "show_debug_bits": [
+          "yes",
+          "no"
+        ]
+      },
+      "path": "decoders/mdio/pd.py",
+      "physical_decoder": "mdio",
+      "pins": {
+        "optional": [],
+        "required": [
+          "mdc",
+          "mdio"
+        ]
+      },
+      "protocol": "Management Data Input/Output",
+      "reason": "mdio_controller_2m5",
+      "sha256": "16fafb149aec94be177fe628ff43ed243dd380b1c6b3bef10d0a535a036a5d07",
+      "typical_rate": "2.5 MHz"
+    },
+    {
+      "classification": "ADJACENT-BY-ANALOGY",
+      "id": "microwire",
+      "inputs": [
+        "logic"
+      ],
+      "layer": "logic",
+      "option_defaults": {},
+      "option_values": {},
+      "path": "decoders/microwire/pd.py",
+      "physical_decoder": "microwire",
+      "pins": {
+        "optional": [],
+        "required": [
+          "cs",
+          "sk",
+          "si",
+          "so"
+        ]
+      },
+      "protocol": "Microwire",
+      "reason": "Conservative SPI overlap, spi_mode0_controller_stalled and spi.psa. Clocked select and serial shifts including half duplex.",
+      "sha256": "67c27eb62dce27b274e3a2e46daf204806431abdcc190d25c41bc581ae6ca9ed",
+      "typical_rate": "part dependent, e.g. 1 MHz"
+    },
+    {
+      "classification": "STACKED-ONLY",
+      "id": "midi",
+      "inputs": [
+        "uart"
+      ],
+      "layer": "stacked",
+      "path": "decoders/midi/pd.py",
+      "physical_decoder": "uart",
+      "physical_pin_counts": {
+        "optional": 2,
+        "required": 0
+      },
+      "pins": {
+        "optional": [],
+        "required": []
+      },
+      "protocol": "Musical Instrument Digital Interface",
+      "reason": "No logic input. Underlying uart is IN-CORPUS.",
+      "sha256": "6ca5d846c497dff43780aa03c9d6094086daf253967165c5f651be08dd01b5a1",
+      "typical_rate": "31.25 kbaud"
+    },
+    {
+      "classification": "UTILITY",
+      "id": "miller",
+      "inputs": [
+        "logic"
+      ],
+      "layer": "logic",
+      "option_defaults": {
+        "baudrate": 106000,
+        "edge": "falling"
+      },
+      "option_values": {
+        "edge": [
+          "rising",
+          "falling",
+          "either"
+        ]
+      },
+      "path": "decoders/miller/pd.py",
+      "physical_decoder": "miller",
+      "pins": {
+        "optional": [],
+        "required": [
+          "data"
+        ]
+      },
+      "protocol": "Miller encoding",
+      "reason": "Miller delay modulation. Report as line code only, require a known symbol sequence, not a complete RFID protocol.",
+      "sha256": "65f619eb225e202209882f5029dac922b1d3bea8365aeb79f2e2f8af333dd5c4",
+      "typical_rate": "106 kBd default"
+    },
+    {
+      "classification": "STACKED-ONLY",
+      "id": "mlx90614",
+      "inputs": [
+        "i2c"
+      ],
+      "layer": "stacked",
+      "path": "decoders/mlx90614/pd.py",
+      "physical_decoder": "i2c",
+      "physical_pin_counts": {
+        "optional": 0,
+        "required": 2
+      },
+      "pins": {
+        "optional": [],
+        "required": []
+      },
+      "protocol": "Melexis MLX90614",
+      "reason": "No logic input. Underlying i2c is IN-CORPUS.",
+      "sha256": "324bbedfaf45466f42583315d516c2e8101ab0b6a0b64bc42dc59ff487af3518",
+      "typical_rate": "Underlying i2c example only: 100 or 400 kHz"
+    },
+    {
+      "classification": "STACKED-ONLY",
+      "id": "modbus",
+      "inputs": [
+        "uart"
+      ],
+      "layer": "stacked",
+      "path": "decoders/modbus/pd.py",
+      "physical_decoder": "uart",
+      "physical_pin_counts": {
+        "optional": 2,
+        "required": 0
+      },
+      "pins": {
+        "optional": [],
+        "required": []
+      },
+      "protocol": "Modbus RTU over RS232/RS485",
+      "reason": "No logic input. Underlying uart is IN-CORPUS.",
+      "sha256": "4ff7eb94405cd6ddb52b41563ebfc8d00209178b5d61535ddd6c005f45d1c0e8",
+      "typical_rate": "19200 baud example"
+    },
+    {
+      "classification": "UTILITY",
+      "id": "morse",
+      "inputs": [
+        "logic"
+      ],
+      "layer": "logic",
+      "option_defaults": {
+        "timeunit": 0.1
+      },
+      "option_values": {},
+      "path": "decoders/morse/pd.py",
+      "physical_decoder": "morse",
+      "pins": {
+        "optional": [],
+        "required": [
+          "data"
+        ]
+      },
+      "protocol": "Morse code",
+      "reason": "Unframed keyed signalling utility.",
+      "sha256": "d669f168fcdecb4cdf25676f33ea47b1dec4016c56ba6bd12df53896159125f7",
+      "typical_rate": "100 ms dot default"
+    },
+    {
+      "classification": "STACKED-ONLY",
+      "id": "mrf24j40",
+      "inputs": [
+        "spi"
+      ],
+      "layer": "stacked",
+      "path": "decoders/mrf24j40/pd.py",
+      "physical_decoder": "spi",
+      "physical_pin_counts": {
+        "optional": 3,
+        "required": 1
+      },
+      "pins": {
+        "optional": [],
+        "required": []
+      },
+      "protocol": "Microchip MRF24J40",
+      "reason": "No logic input. Underlying spi is IN-CORPUS.",
+      "sha256": "ce76a633a7f627396fa021d27a1fd2ef80fb4577492d87a45ed7b49776ffdcd3",
+      "typical_rate": "Underlying spi example only: profile dependent, e.g. 1 MHz"
+    },
+    {
+      "classification": "STACKED-ONLY",
+      "id": "mxc6225xu",
+      "inputs": [
+        "i2c"
+      ],
+      "layer": "stacked",
+      "path": "decoders/mxc6225xu/pd.py",
+      "physical_decoder": "i2c",
+      "physical_pin_counts": {
+        "optional": 0,
+        "required": 2
+      },
+      "pins": {
+        "optional": [],
+        "required": []
+      },
+      "protocol": "MEMSIC MXC6225XU",
+      "reason": "No logic input. Underlying i2c is IN-CORPUS.",
+      "sha256": "953c21a44dca63d50a709d0be6c67588768d4638092dcc27790f1fd44b349629",
+      "typical_rate": "Underlying i2c example only: 100 or 400 kHz"
+    },
+    {
+      "classification": "STACKED-ONLY",
+      "id": "nes_gamepad",
+      "inputs": [
+        "spi"
+      ],
+      "layer": "stacked",
+      "path": "decoders/nes_gamepad/pd.py",
+      "physical_decoder": "spi",
+      "physical_pin_counts": {
+        "optional": 3,
+        "required": 1
+      },
+      "pins": {
+        "optional": [],
+        "required": []
+      },
+      "protocol": "Nintendo Entertainment System gamepad",
+      "reason": "No logic input. Underlying spi is IN-CORPUS.",
+      "sha256": "f6415300d1bbcd426f83c40d4eefae71ecedb303232dac1fed8fb8c68ceadbdf",
+      "typical_rate": "about 12 us per clock"
+    },
+    {
+      "classification": "STACKED-ONLY",
+      "id": "nrf24l01",
+      "inputs": [
+        "spi"
+      ],
+      "layer": "stacked",
+      "path": "decoders/nrf24l01/pd.py",
+      "physical_decoder": "spi",
+      "physical_pin_counts": {
+        "optional": 3,
+        "required": 1
+      },
+      "pins": {
+        "optional": [],
+        "required": []
+      },
+      "protocol": "Nordic Semiconductor nRF24L01(+)",
+      "reason": "No logic input. Underlying spi is IN-CORPUS.",
+      "sha256": "6c107e54ab3b694426c2f93b177fcef5ea0045f8587b6ef169ab115d59055502",
+      "typical_rate": "Underlying spi example only: profile dependent, e.g. 1 MHz"
+    },
+    {
+      "classification": "STACKED-ONLY",
+      "id": "nrf905",
+      "inputs": [
+        "spi"
+      ],
+      "layer": "stacked",
+      "path": "decoders/nrf905/pd.py",
+      "physical_decoder": "spi",
+      "physical_pin_counts": {
+        "optional": 3,
+        "required": 1
+      },
+      "pins": {
+        "optional": [],
+        "required": []
+      },
+      "protocol": "Nordic Semiconductor nRF905",
+      "reason": "No logic input. Underlying spi is IN-CORPUS.",
+      "sha256": "dfc06bb39c03bef0df883521c610f927d11d075609bb44ca388858acd340e76c",
+      "typical_rate": "Underlying spi example only: profile dependent, e.g. 1 MHz"
+    },
+    {
+      "classification": "UTILITY",
+      "id": "numbers_and_state",
+      "inputs": [
+        "logic"
+      ],
+      "layer": "logic",
+      "option_defaults": {
+        "clkedge": "rising",
+        "count": 0,
+        "format": "-",
+        "fracbits": 0,
+        "interp": "unsigned",
+        "mapping": "enumtext.json"
+      },
+      "option_values": {
+        "clkedge": [
+          "rising",
+          "falling",
+          "either"
+        ],
+        "format": [
+          "-",
+          "bin",
+          "oct",
+          "dec",
+          "hex"
+        ],
+        "interp": [
+          "unsigned",
+          "signed",
+          "fixpoint",
+          "fixsigned",
+          "ieee754",
+          "enum"
+        ]
+      },
+      "path": "decoders/numbers_and_state/pd.py",
+      "physical_decoder": "numbers_and_state",
+      "pins": {
+        "optional": [
+          "clk",
+          "bit0",
+          "bit1",
+          "bit2",
+          "bit3",
+          "bit4",
+          "bit5",
+          "bit6",
+          "bit7",
+          "bit8",
+          "bit9",
+          "bit10",
+          "bit11",
+          "bit12",
+          "bit13",
+          "bit14",
+          "bit15"
+        ],
+        "required": []
+      },
+      "protocol": "Interpret bit patters as numbers or state enums",
+      "reason": "A7 generic parallel state observation. No new framing.",
+      "sha256": "a8640cc07943a21fe1080019d18447e3561eb106396854f5b5a997d4a6779073",
+      "typical_rate": "sampling clock dependent, e.g. 100 kHz"
+    },
+    {
+      "classification": "STACKED-ONLY",
+      "id": "nunchuk",
+      "inputs": [
+        "i2c"
+      ],
+      "layer": "stacked",
+      "path": "decoders/nunchuk/pd.py",
+      "physical_decoder": "i2c",
+      "physical_pin_counts": {
+        "optional": 0,
+        "required": 2
+      },
+      "pins": {
+        "optional": [],
+        "required": []
+      },
+      "protocol": "Nintendo Wii Nunchuk",
+      "reason": "No logic input. Underlying i2c is IN-CORPUS.",
+      "sha256": "611449168b65952c44488f5c5a39aee52d5bf6b52c256adf07648fe2f248ef4a",
+      "typical_rate": "100/400 kHz examples"
+    },
+    {
+      "classification": "IN-CORPUS",
+      "id": "onewire_link",
+      "inputs": [
+        "logic"
+      ],
+      "layer": "logic",
+      "option_defaults": {
+        "overdrive": "no"
+      },
+      "option_values": {
+        "overdrive": [
+          "yes",
+          "no"
+        ]
+      },
+      "path": "decoders/onewire_link/pd.py",
+      "physical_decoder": "onewire_link",
+      "pins": {
+        "optional": [],
+        "required": [
+          "owr"
+        ]
+      },
+      "protocol": "1-Wire serial communication bus (link layer)",
+      "reason": "onewire_standard_controller, onewire.psa",
+      "sha256": "2ee6b9501aeb015e21d3a9db53d0940ee008f853316301cac26d4924998398c6",
+      "typical_rate": "about 16 kbit/s standard"
+    },
+    {
+      "classification": "STACKED-ONLY",
+      "id": "onewire_network",
+      "inputs": [
+        "onewire_link"
+      ],
+      "layer": "stacked",
+      "path": "decoders/onewire_network/pd.py",
+      "physical_decoder": "onewire_link",
+      "physical_pin_counts": {
+        "optional": 0,
+        "required": 1
+      },
+      "pins": {
+        "optional": [],
+        "required": []
+      },
+      "protocol": "1-Wire serial communication bus (network layer)",
+      "reason": "No logic input. Underlying onewire_link is IN-CORPUS.",
+      "sha256": "b548b598c0bda4e0752ce0ac3bdd75dd6e14b25b442fd340702b589565d287fa",
+      "typical_rate": "Underlying onewire_link example only: about 16 kbit/s standard"
+    },
+    {
+      "classification": "UTILITY",
+      "id": "ook",
+      "inputs": [
+        "logic"
+      ],
+      "layer": "logic",
+      "option_defaults": {
+        "decodeas": "Manchester",
+        "diffmanvar": "1",
+        "invert": "no",
+        "preamble": "auto",
+        "preamlen": "7"
+      },
+      "option_values": {
+        "decodeas": [
+          "NRZ",
+          "Manchester",
+          "Diff Manchester"
+        ],
+        "diffmanvar": [
+          "1",
+          "0"
+        ],
+        "invert": [
+          "no",
+          "yes"
+        ],
+        "preamble": [
+          "auto",
+          "1010",
+          "1111"
+        ],
+        "preamlen": [
+          "0",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10"
+        ]
+      },
+      "path": "decoders/ook/pd.py",
+      "physical_decoder": "ook",
+      "pins": {
+        "optional": [],
+        "required": [
+          "data"
+        ]
+      },
+      "protocol": "On-off keying",
+      "reason": "Generic pulse or Manchester decoder. Conservative overlap with pwm_generator_1k and A9 Manchester. No distinct packet at this layer.",
+      "sha256": "461c5a2482037967183846617729303c62dfbed5e4c54795291cdd81be541af3",
+      "typical_rate": "coding dependent, e.g. 1 kBd envelope"
+    },
+    {
+      "classification": "STACKED-ONLY",
+      "id": "ook_oregon",
+      "inputs": [
+        "ook"
+      ],
+      "layer": "stacked",
+      "path": "decoders/ook_oregon/pd.py",
+      "physical_decoder": "ook",
+      "physical_pin_counts": {
+        "optional": 0,
+        "required": 1
+      },
+      "pins": {
+        "optional": [],
+        "required": []
+      },
+      "protocol": "Oregon Scientific",
+      "reason": "No logic input. Underlying ook is UTILITY.",
+      "sha256": "86e60ff62849ba4e16640a8e2bd7ee42ad3518c9df557292dcd54d687ebb006b",
+      "typical_rate": "Underlying ook example only: coding dependent, e.g. 1 kBd envelope"
+    },
+    {
+      "classification": "STACKED-ONLY",
+      "id": "ook_vis",
+      "inputs": [
+        "ook"
+      ],
+      "layer": "stacked",
+      "path": "decoders/ook_vis/pd.py",
+      "physical_decoder": "ook",
+      "physical_pin_counts": {
+        "optional": 0,
+        "required": 1
+      },
+      "pins": {
+        "optional": [],
+        "required": []
+      },
+      "protocol": "On-off keying visualisation",
+      "reason": "No logic input. Underlying ook is UTILITY.",
+      "sha256": "2e303c8a2765a216d3cddf7375b32ea0f09efb8c8767238714f83cb21ee1fa0d",
+      "typical_rate": "Underlying ook example only: coding dependent, e.g. 1 kBd envelope"
+    },
+    {
+      "classification": "STACKED-ONLY",
+      "id": "pan1321",
+      "inputs": [
+        "uart"
+      ],
+      "layer": "stacked",
+      "path": "decoders/pan1321/pd.py",
+      "physical_decoder": "uart",
+      "physical_pin_counts": {
+        "optional": 2,
+        "required": 0
+      },
+      "pins": {
+        "optional": [],
+        "required": []
+      },
+      "protocol": "Panasonic PAN1321",
+      "reason": "No logic input. Underlying uart is IN-CORPUS.",
+      "sha256": "2f622251f9ad74076c1ee432d2004a82751efd6055e73e4c7a35cf1ee9bfbbd4",
+      "typical_rate": "Underlying uart example only: 115200 baud default"
+    },
+    {
+      "classification": "UTILITY",
+      "id": "parallel",
+      "inputs": [
+        "logic"
+      ],
+      "layer": "logic",
+      "option_defaults": {
+        "clock_edge": "rising",
+        "endianness": "little",
+        "reset_polarity": "low-active",
+        "wordsize": 0
+      },
+      "option_values": {
+        "clock_edge": [
+          "rising",
+          "falling",
+          "either"
+        ],
+        "endianness": [
+          "little",
+          "big"
+        ],
+        "reset_polarity": [
+          "low-active",
+          "high-active"
+        ]
+      },
+      "path": "decoders/parallel/pd.py",
+      "physical_decoder": "parallel",
+      "pins": {
+        "optional": [
+          "clk",
+          "d0",
+          "d1",
+          "d2",
+          "d3",
+          "d4",
+          "d5",
+          "d6",
+          "d7",
+          "d8",
+          "d9",
+          "d10",
+          "d11",
+          "d12",
+          "d13",
+          "d14",
+          "d15",
+          "rst"
+        ],
+        "required": []
+      },
+      "protocol": "Parallel sync bus",
+      "reason": "Generic clocked parallel sampling, A7 and width-four QSPI/MII workloads.",
+      "sha256": "e2622edf990d08c48e03d9b8a190646f17853e3491c9750152f66bd36f5ddee3",
+      "typical_rate": "clock dependent, e.g. 1 MHz"
+    },
+    {
+      "classification": "STACKED-ONLY",
+      "id": "pca9571",
+      "inputs": [
+        "i2c"
+      ],
+      "layer": "stacked",
+      "path": "decoders/pca9571/pd.py",
+      "physical_decoder": "i2c",
+      "physical_pin_counts": {
+        "optional": 0,
+        "required": 2
+      },
+      "pins": {
+        "optional": [],
+        "required": []
+      },
+      "protocol": "NXP PCA9571",
+      "reason": "No logic input. Underlying i2c is IN-CORPUS.",
+      "sha256": "c88841476055cf748f7d9527c44869d21bcf975be12e85e886112f103c1d36f5",
+      "typical_rate": "Underlying i2c example only: 100 or 400 kHz"
+    },
+    {
+      "card": {
+        "N": 16,
+        "clock": null,
+        "comparison": "all ANN exact + independent hidden stimulus payload + pad ownership",
+        "config": {
+          "channels": {
+            "data": "uio0"
+          },
+          "decoder": "pjdl",
+          "options": {
+            "idle_add_us": 4,
+            "mode": 1
+          },
+          "sample_divisor": 1
+        },
+        "dut_must_drive": [
+          "data"
+        ],
+        "forbidden": [
+          6,
+          112
+        ],
+        "integrity": "stack pjon ANN +100, both CRC8",
+        "min_annotations": {
+          "10": 1,
+          "103": 1,
+          "107": 1,
+          "108": 1,
+          "109": 1,
+          "110": 1,
+          "7": 9,
+          "8": 1
+        },
+        "minimum_exchange": "Three sync pads and complete local PJON unicast with ACK request, receiver, flags, length, header CRC, sender, two payload bytes, final CRC and peer synchronous 06 ACK. Report ACK.",
+        "parser_limit": "Only with mandatory PJON child checking both CRCs. PJDL alone has no CRC.",
+        "quiet_tail_ns": 20000,
+        "receive": "SPI host FIFO, exact peer bytes in order, including handshake results as described",
+        "role": "PJON sender",
+        "rx_bytes": 1,
+        "strength": "STRONG",
+        "target": "mode 1, 44 us data",
+        "timing_documents": [
+          "PJDL Specification v5.0",
+          "PJON Protocol Specification"
+        ],
+        "wrong_image": "uart.psa"
+      },
+      "classification": "ELIGIBLE",
+      "family": "pjdl",
+      "id": "pjdl",
+      "inputs": [
+        "logic"
+      ],
+      "layer": "logic",
+      "option_defaults": {
+        "idle_add_us": 4,
+        "mode": 1
+      },
+      "option_values": {
+        "mode": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "path": "decoders/pjdl/pd.py",
+      "physical_decoder": "pjdl",
+      "pins": {
+        "optional": [],
+        "required": [
+          "data"
+        ]
+      },
+      "protocol": "Padded Jittering Data Link",
+      "reason": "PJDL padded bytes, sync pulses and response timing. No PJON stack credit. Pre-screened. Require stacked PJON integrity.",
+      "sha256": "ec680cb78e622138ad3c79a03c21115ec7d26ddea40dc0a2410c10d0e0bb5651",
+      "typical_rate": "26-44 us per data bit (pd.py:155-160)"
+    },
+    {
+      "classification": "STACKED-ONLY",
+      "id": "pjon",
+      "inputs": [
+        "pjon_link"
+      ],
+      "layer": "stacked",
+      "path": "decoders/pjon/pd.py",
+      "physical_decoder": "pjdl",
+      "physical_pin_counts": {
+        "optional": 0,
+        "required": 1
+      },
+      "pins": {
+        "optional": [],
+        "required": []
+      },
+      "protocol": "PJON",
+      "reason": "No logic input. Underlying pjdl is ELIGIBLE.",
+      "sha256": "de3da572903f3c1d1e7c1e712312dbd0389257f84f53b583907ccb25ab7c6ee3",
+      "typical_rate": "Underlying pjdl example only: 26-44 us per data bit (pd.py:155-160)"
+    },
+    {
+      "classification": "IN-CORPUS",
+      "id": "ps2",
+      "inputs": [
+        "logic"
+      ],
+      "layer": "logic",
+      "option_defaults": {},
+      "option_values": {},
+      "path": "decoders/ps2/pd.py",
+      "physical_decoder": "ps2",
+      "pins": {
+        "optional": [],
+        "required": [
+          "clk",
+          "data"
+        ]
+      },
+      "protocol": "PS/2",
+      "reason": "ps2_device_10k, PS/2 trial",
+      "sha256": "c3140a2f9cbbdbbc607901967b8741de94616e1a76d4159ea05d98a7ffaaf1f8",
+      "typical_rate": "10-16.7 kHz"
+    },
+    {
+      "classification": "IN-CORPUS",
+      "id": "pwm",
+      "inputs": [
+        "logic"
+      ],
+      "layer": "logic",
+      "option_defaults": {
+        "polarity": "active-high"
+      },
+      "option_values": {
+        "polarity": [
+          "active-low",
+          "active-high"
+        ]
+      },
+      "path": "decoders/pwm/pd.py",
+      "physical_decoder": "pwm",
+      "pins": {
+        "optional": [],
+        "required": [
+          "data"
+        ]
+      },
+      "protocol": "Pulse-width modulation",
+      "reason": "pwm_generator_1k",
+      "sha256": "aa306f3fce9ba51efc4e1cd562d73cab477c44d9ceba8c9a9d60d52d240fea1e",
+      "typical_rate": "1 kHz example"
+    },
+    {
+      "classification": "IN-CORPUS",
+      "id": "qi",
+      "inputs": [
+        "logic"
+      ],
+      "layer": "logic",
+      "option_defaults": {},
+      "option_values": {},
+      "path": "decoders/qi/pd.py",
+      "physical_decoder": "qi",
+      "pins": {
+        "optional": [],
+        "required": [
+          "qi"
+        ]
+      },
+      "protocol": "Qi charger protocol",
+      "reason": "Biphase-mark plus 11-bit async framing overlaps designed primitives. No Qi program claimed.",
+      "sha256": "f81f1f50822b637f3b90aa1b16d7efd249460c998c683d3c180af85b4488026f",
+      "typical_rate": "2 kbit/s (pd.py:98)"
+    },
+    {
+      "card": {
+        "N": 52,
+        "clock": null,
+        "comparison": "all ANN exact + independent hidden stimulus payload + pad ownership",
+        "config": {
+          "channels": {
+            "data": "uio0"
+          },
+          "decoder": "rc_encode",
+          "options": {
+            "linecoding": "SC52x2/HX22x2",
+            "remote": "none"
+          },
+          "sample_divisor": 1
+        },
+        "dut_must_drive": [
+          "data"
+        ],
+        "forbidden": [
+          3
+        ],
+        "integrity": "None defined in scope",
+        "min_annotations": {
+          "4": 4,
+          "5": 48
+        },
+        "minimum_exchange": "Four repeated 12-trit words with sync, 8 address and 4 data trits, including floating address.",
+        "parser_limit": "Pulse labels on noise, no checksum. Unexpected U trits forbidden.",
+        "quiet_tail_ns": 20000,
+        "receive": "TX only",
+        "role": "PT2262 baseband emitter",
+        "rx_bytes": 0,
+        "strength": "WEAK",
+        "target": "350 us shortest pulse",
+        "timing_documents": [
+          "Princeton PT2262 Remote Control Encoder datasheet"
+        ],
+        "wrong_image": "uart.psa"
+      },
+      "classification": "ELIGIBLE",
+      "family": "rc_encode",
+      "id": "rc_encode",
+      "inputs": [
+        "logic"
+      ],
+      "layer": "logic",
+      "option_defaults": {
+        "linecoding": "SC52x2/HX22x2",
+        "remote": "none"
+      },
+      "option_values": {
+        "linecoding": [
+          "SC52x2/HX22x2",
+          "xx1527"
+        ],
+        "remote": [
+          "none",
+          "maplin_l95ar"
+        ]
+      },
+      "path": "decoders/rc_encode/pd.py",
+      "physical_decoder": "rc_encode",
+      "pins": {
+        "optional": [],
+        "required": [
+          "data"
+        ]
+      },
+      "protocol": "Remote control encoder",
+      "reason": "PT2262-class coded key-fob baseband telegram and sync, no radio.",
+      "sha256": "85ea792f4551c06c6bfd28ac2c05bdf70017a7b31d117bc2dabc54136550f4a1",
+      "typical_rate": "device dependent, e.g. 350 us pulse unit"
+    },
+    {
+      "classification": "STACKED-ONLY",
+      "id": "rfm12",
+      "inputs": [
+        "spi"
+      ],
+      "layer": "stacked",
+      "path": "decoders/rfm12/pd.py",
+      "physical_decoder": "spi",
+      "physical_pin_counts": {
+        "optional": 3,
+        "required": 1
+      },
+      "pins": {
+        "optional": [],
+        "required": []
+      },
+      "protocol": "HopeRF RFM12",
+      "reason": "No logic input. Underlying spi is IN-CORPUS.",
+      "sha256": "ce4a9d8a02c39a20ab479038056b416344cdc31841ad092097b6941e512b3028",
+      "typical_rate": "Underlying spi example only: profile dependent, e.g. 1 MHz"
+    },
+    {
+      "classification": "STACKED-ONLY",
+      "id": "rgb_led_spi",
+      "inputs": [
+        "spi"
+      ],
+      "layer": "stacked",
+      "path": "decoders/rgb_led_spi/pd.py",
+      "physical_decoder": "spi",
+      "physical_pin_counts": {
+        "optional": 3,
+        "required": 1
+      },
+      "pins": {
+        "optional": [],
+        "required": []
+      },
+      "protocol": "RGB LED string decoder (SPI)",
+      "reason": "No logic input. Underlying spi is IN-CORPUS.",
+      "sha256": "b7be68dccfb6b441f6653686bacf5dcf604c1ed44887810b4434e42955ad3f16",
+      "typical_rate": "Underlying spi example only: profile dependent, e.g. 1 MHz"
+    },
+    {
+      "classification": "IN-CORPUS",
+      "id": "rgb_led_ws281x",
+      "inputs": [
+        "logic"
+      ],
+      "layer": "logic",
+      "option_defaults": {
+        "textorder": "RGB[W]",
+        "wireorder": "GRB"
+      },
+      "option_values": {
+        "textorder": [
+          "wire",
+          "RGB[W]",
+          "RGB",
+          "RGBW",
+          "RGWB"
+        ],
+        "wireorder": [
+          "BGR",
+          "BRG",
+          "GBR",
+          "GRB",
+          "RBG",
+          "RGB",
+          "RWBG",
+          "RGBW"
+        ]
+      },
+      "path": "decoders/rgb_led_ws281x/pd.py",
+      "physical_decoder": "rgb_led_ws281x",
+      "pins": {
+        "optional": [],
+        "required": [
+          "din"
+        ]
+      },
+      "protocol": "RGB LED string decoder (WS281x)",
+      "reason": "ws2812_controller_800k, ws2812.psa",
+      "sha256": "71ae74c8f9af33dff4652e2081f7aa5f416b8ca966a2775cb4aadd254d635f48",
+      "typical_rate": "800 kbit/s"
+    },
+    {
+      "classification": "STACKED-ONLY",
+      "id": "rtc8564",
+      "inputs": [
+        "i2c"
+      ],
+      "layer": "stacked",
+      "path": "decoders/rtc8564/pd.py",
+      "physical_decoder": "i2c",
+      "physical_pin_counts": {
+        "optional": 0,
+        "required": 2
+      },
+      "pins": {
+        "optional": [],
+        "required": []
+      },
+      "protocol": "Epson RTC-8564 JE/NB",
+      "reason": "No logic input. Underlying i2c is IN-CORPUS.",
+      "sha256": "298985e520f4de0f384f1de4db573da1846c3adb116ac39a0ced0c60003b491d",
+      "typical_rate": "Underlying i2c example only: 100 or 400 kHz"
+    },
+    {
+      "card": {
+        "N": 11,
+        "clock": null,
+        "comparison": "all ANN exact + independent hidden stimulus payload + pad ownership",
+        "config": {
+          "channels": {
+            "data": "uio0"
+          },
+          "decoder": "sae_j1850_vpw",
+          "options": {},
+          "sample_divisor": 1
+        },
+        "dut_must_drive": [
+          "data"
+        ],
+        "forbidden": [
+          11
+        ],
+        "integrity": "project CRC-8/SAE-J1850",
+        "min_annotations": {
+          "0": 1,
+          "2": 1,
+          "3": 8,
+          "9": 1
+        },
+        "minimum_exchange": "One complete SOF, three header bytes, service 41 reply, PID and two value bytes, CRC, EOF/IFS, no IFR.",
+        "parser_limit": "SOF and width checks. Labels CRC without verification. Mode 01 PID path raises TypeError. Require project CRC on service 41.",
+        "quiet_tail_ns": 20000,
+        "receive": "TX only",
+        "role": "transmitter at transceiver",
+        "rx_bytes": 0,
+        "strength": "MEDIUM",
+        "target": "1x VPW 64/128 us",
+        "timing_documents": [
+          "SAE J1850 Class B Data Communication Network Interface"
+        ],
+        "wrong_image": "uart.psa"
+      },
+      "classification": "ELIGIBLE",
+      "family": "sae_j1850_vpw",
+      "id": "sae_j1850_vpw",
+      "inputs": [
+        "logic"
+      ],
+      "layer": "logic",
+      "option_defaults": {},
+      "option_values": {},
+      "path": "decoders/sae_j1850_vpw/pd.py",
+      "physical_decoder": "sae_j1850_vpw",
+      "pins": {
+        "optional": [],
+        "required": [
+          "data"
+        ]
+      },
+      "protocol": "SAE J1850 VPW.",
+      "reason": "SAE J1850 VPW transceiver logic-side frame with variable pulse widths and CRC (pd.py:24-34).",
+      "sha256": "ea71fce8259d08ca3cc68794cb8e889b2ce4cb84c8e96d75d6fe5bd3ee8afc31",
+      "typical_rate": "about 10.4 kbit/s, 64/128 us pulses"
+    },
+    {
+      "classification": "STACKED-ONLY",
+      "id": "sbus_futaba",
+      "inputs": [
+        "uart"
+      ],
+      "layer": "stacked",
+      "path": "decoders/sbus_futaba/pd.py",
+      "physical_decoder": "uart",
+      "physical_pin_counts": {
+        "optional": 2,
+        "required": 0
+      },
+      "pins": {
+        "optional": [],
+        "required": []
+      },
+      "protocol": "Futaba SBUS (Serial bus)",
+      "reason": "No logic input. Underlying uart is IN-CORPUS.",
+      "sha256": "52faa6f8ed020c4e77081e86cea2f5ab21423efa44cdbed6d00c213c88f97c42",
+      "typical_rate": "100 kbaud, inverted 8E2"
+    },
+    {
+      "classification": "ADJACENT-BY-ANALOGY",
+      "id": "sda2506",
+      "inputs": [
+        "logic"
+      ],
+      "layer": "logic",
+      "option_defaults": {},
+      "option_values": {},
+      "path": "decoders/sda2506/pd.py",
+      "physical_decoder": "sda2506",
+      "pins": {
+        "optional": [],
+        "required": [
+          "clk",
+          "d",
+          "ce"
+        ]
+      },
+      "protocol": "Siemens SDA 2506-5",
+      "reason": "Conservative SPI EEPROM overlap, CLK, CE and shifted data, spi.psa and board firmware ff3ff9e6a.",
+      "sha256": "7c8ce73a530fdc0d12defa1187860d90b4784b7e9cdc3b9a6c3a45401d83fa37",
+      "typical_rate": "part dependent, screen at 100 kHz"
+    },
+    {
+      "classification": "ADJACENT-BY-ANALOGY",
+      "id": "sdcard_sd",
+      "inputs": [
+        "logic"
+      ],
+      "layer": "logic",
+      "option_defaults": {},
+      "option_values": {},
+      "path": "decoders/sdcard_sd/pd.py",
+      "physical_decoder": "sdcard_sd",
+      "pins": {
+        "optional": [
+          "dat0",
+          "dat1",
+          "dat2",
+          "dat3"
+        ],
+        "required": [
+          "cmd",
+          "clk"
+        ]
+      },
+      "protocol": "Secure Digital card (SD mode)",
+      "reason": "SD family, sd_spi_controller_400k and sd-spi.psa, despite native mode.",
+      "sha256": "eba69a0475939e57479f77577c3cd53acfa3e01b7ab161d3748198ed1aeaf57f",
+      "typical_rate": "400 kHz init, 25 MHz default-speed transfer"
+    },
+    {
+      "classification": "STACKED-ONLY",
+      "id": "sdcard_spi",
+      "inputs": [
+        "spi"
+      ],
+      "layer": "stacked",
+      "path": "decoders/sdcard_spi/pd.py",
+      "physical_decoder": "spi",
+      "physical_pin_counts": {
+        "optional": 3,
+        "required": 1
+      },
+      "pins": {
+        "optional": [],
+        "required": []
+      },
+      "protocol": "Secure Digital card (SPI mode)",
+      "reason": "No logic input. Underlying spi is IN-CORPUS.",
+      "sha256": "d3aeca898c6f8755e1c9b1bd1c725c1fc29fda7f047ea050ccdca19e02cad8c9",
+      "typical_rate": "400 kHz init, up to 25 MHz default speed"
+    },
+    {
+      "classification": "ADJACENT-BY-ANALOGY",
+      "id": "sdq",
+      "inputs": [
+        "logic"
+      ],
+      "layer": "logic",
+      "option_defaults": {
+        "bitrate": 98425
+      },
+      "option_values": {},
+      "path": "decoders/sdq/pd.py",
+      "physical_decoder": "sdq",
+      "pins": {
+        "optional": [],
+        "required": [
+          "sdq"
+        ]
+      },
+      "protocol": "Texas Instruments SDQ",
+      "reason": "Conservative overlap with onewire_standard_controller. Break and single-wire pulse-width bit slots, onewire.psa.",
+      "sha256": "989b34ad38396818cdc763246cf84ca753131458057e7fc6465824ab16766e74",
+      "typical_rate": "98425 bit/s default"
+    },
+    {
+      "classification": "UTILITY",
+      "id": "seven_segment",
+      "inputs": [
+        "logic"
+      ],
+      "layer": "logic",
+      "option_defaults": {
+        "polarity": "common-cathode",
+        "show_unknown": "no"
+      },
+      "option_values": {
+        "polarity": [
+          "common-cathode",
+          "common-anode"
+        ],
+        "show_unknown": [
+          "yes",
+          "no"
+        ]
+      },
+      "path": "decoders/seven_segment/pd.py",
+      "physical_decoder": "seven_segment",
+      "pins": {
+        "optional": [
+          "dp"
+        ],
+        "required": [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e",
+          "f",
+          "g"
+        ]
+      },
+      "protocol": "7-segment display",
+      "reason": "Seven-segment display code and decimal point. Report as parallel display code only.",
+      "sha256": "070343a0224bb0ed0cfe005a6fe0d29cb79e887f2eacda1d34adf48270af33e2",
+      "typical_rate": "static or multiplexed, e.g. 100 Hz per digit"
+    },
+    {
+      "classification": "UTILITY",
+      "id": "signature",
+      "inputs": [
+        "logic"
+      ],
+      "layer": "logic",
+      "option_defaults": {
+        "annbits": "no",
+        "clk_edge": "falling",
+        "start_edge": "rising",
+        "stop_edge": "rising"
+      },
+      "option_values": {
+        "annbits": [
+          "yes",
+          "no"
+        ],
+        "clk_edge": [
+          "rising",
+          "falling"
+        ],
+        "start_edge": [
+          "rising",
+          "falling"
+        ],
+        "stop_edge": [
+          "rising",
+          "falling"
+        ]
+      },
+      "path": "decoders/signature/pd.py",
+      "physical_decoder": "signature",
+      "pins": {
+        "optional": [],
+        "required": [
+          "start",
+          "stop",
+          "clk",
+          "data"
+        ]
+      },
+      "protocol": "Signature analysis",
+      "reason": "Gated sampling and signature accumulation, A7 four-pin monitoring plus existing CRC mechanisms. Measurement utility.",
+      "sha256": "54d13a60755b8bfe52ede00d5c93222698235ae661135b1ca65cd9209c095453",
+      "typical_rate": "clock dependent, e.g. 100 kHz"
+    },
+    {
+      "classification": "STACKED-ONLY",
+      "id": "sipi",
+      "inputs": [
+        "lfast"
+      ],
+      "layer": "stacked",
+      "path": "decoders/sipi/pd.py",
+      "physical_decoder": "lfast",
+      "physical_pin_counts": {
+        "optional": 0,
+        "required": 1
+      },
+      "pins": {
+        "optional": [],
+        "required": []
+      },
+      "protocol": "NXP SIPI interface",
+      "reason": "No logic input. Underlying lfast is INFEASIBLE-BY-PHYSICS.",
+      "sha256": "7e366af23c074fa6134847f244abf84a825e43cd46d6ff0ef2337cadb518b0d9",
+      "typical_rate": "Underlying lfast example only: 5, 20 or 320 MBd (pd.py:81-85)"
+    },
+    {
+      "card": {
+        "N": 9,
+        "clock": "clk",
+        "comparison": "all ANN exact + independent hidden stimulus payload + pad ownership",
+        "config": {
+          "channels": {
+            "clk": "uio1",
+            "io": "uio2",
+            "rst": "uio0"
+          },
+          "decoder": "sle44xx",
+          "options": {},
+          "sample_divisor": 1
+        },
+        "dut_must_drive": [
+          "io"
+        ],
+        "forbidden": [],
+        "integrity": "None defined in scope",
+        "min_annotations": {
+          "5": 4,
+          "6": 3,
+          "7": 2
+        },
+        "minimum_exchange": "Peer reset, DUT four ATR bytes, peer READ MAIN MEMORY command 30 FE 00, DUT final two bytes. Report three command bytes.",
+        "parser_limit": "Arbitrary clocks yield bit and byte fields. Check start, stop, ATR and command.",
+        "quiet_tail_ns": 20000,
+        "receive": "SPI host FIFO, exact peer bytes in order, including handshake results as described",
+        "role": "SLE4442 card",
+        "rx_bytes": 3,
+        "strength": "WEAK",
+        "target": "10 kHz",
+        "timing_documents": [
+          "Infineon SLE 4432 / SLE 4442 datasheet"
+        ],
+        "wrong_image": "uart.psa"
+      },
+      "classification": "ELIGIBLE",
+      "family": "sle44xx",
+      "id": "sle44xx",
+      "inputs": [
+        "logic"
+      ],
+      "layer": "logic",
+      "option_defaults": {},
+      "option_values": {},
+      "path": "decoders/sle44xx/pd.py",
+      "physical_decoder": "sle44xx",
+      "pins": {
+        "optional": [],
+        "required": [
+          "rst",
+          "clk",
+          "io"
+        ]
+      },
+      "protocol": "SLE44xx memory card",
+      "reason": "Synchronous memory-card reset, ATR and command/direction sequence on RST/CLK/IO. Require card reset and response semantics. I2C-style start/stop.",
+      "sha256": "3214d57b7cfa235663ba9083a32e5927bd21df91eea1a02230a8dc04790a41e3",
+      "typical_rate": "card dependent, e.g. 10 kHz"
+    },
+    {
+      "classification": "INFEASIBLE-BY-PHYSICS",
+      "id": "spdif",
+      "inputs": [
+        "logic"
+      ],
+      "layer": "logic",
+      "option_defaults": {},
+      "option_values": {},
+      "path": "decoders/spdif/pd.py",
+      "physical_decoder": "spdif",
+      "pins": {
+        "optional": [],
+        "required": [
+          "data"
+        ]
+      },
+      "protocol": "Sony/Philips Digital Interface Format",
+      "reason": "Exact 48 kHz x 64 = 3.072 Mbit/s. Biphase half-cell = 1e9/6144000 = 162.7604 ns = 3.2552 ticks. No exact uniform 50 ns grid implementation. This screen excludes jitter synthesis.",
+      "sha256": "f04ff31c9ed05d89c1487708af088541967098dadd976493f80a55276d9865a9",
+      "typical_rate": "3.072 Mbit/s at 48 kHz, up to 6.144 Medges/s"
+    },
+    {
+      "classification": "IN-CORPUS",
+      "id": "spi",
+      "inputs": [
+        "logic"
+      ],
+      "layer": "logic",
+      "option_defaults": {
+        "bitorder": "msb-first",
+        "cpha": 0,
+        "cpol": 0,
+        "cs_polarity": "active-low",
+        "wordsize": 8
+      },
+      "option_values": {
+        "bitorder": [
+          "msb-first",
+          "lsb-first"
+        ],
+        "cpha": [
+          0,
+          1
+        ],
+        "cpol": [
+          0,
+          1
+        ],
+        "cs_polarity": [
+          "active-low",
+          "active-high"
+        ]
+      },
+      "path": "decoders/spi/pd.py",
+      "physical_decoder": "spi",
+      "pins": {
+        "optional": [
+          "miso",
+          "mosi",
+          "cs"
+        ],
+        "required": [
+          "clk"
+        ]
+      },
+      "protocol": "Serial Peripheral Interface",
+      "reason": "spi_mode0_controller_stalled, spi.psa, A2/A3",
+      "sha256": "ef9cac5098404dc164094712e9175ba3715233248d8bbc23cb85ed3fc51d5d3d",
+      "typical_rate": "profile dependent, e.g. 1 MHz"
+    },
+    {
+      "classification": "STACKED-ONLY",
+      "id": "spiflash",
+      "inputs": [
+        "spi"
+      ],
+      "layer": "stacked",
+      "path": "decoders/spiflash/pd.py",
+      "physical_decoder": "spi",
+      "physical_pin_counts": {
+        "optional": 3,
+        "required": 1
+      },
+      "pins": {
+        "optional": [],
+        "required": []
+      },
+      "protocol": "SPI flash/EEPROM chips",
+      "reason": "No logic input. Underlying spi is IN-CORPUS.",
+      "sha256": "9fe5f85a449b00bbf24a7c9316747bb98fe59ce86c93b92a3ba3ee00cca8cded",
+      "typical_rate": "1-50 MHz examples, device dependent"
+    },
+    {
+      "classification": "STACKED-ONLY",
+      "id": "ssi32",
+      "inputs": [
+        "spi"
+      ],
+      "layer": "stacked",
+      "path": "decoders/ssi32/pd.py",
+      "physical_decoder": "spi",
+      "physical_pin_counts": {
+        "optional": 3,
+        "required": 1
+      },
+      "pins": {
+        "optional": [],
+        "required": []
+      },
+      "protocol": "Synchronous Serial Interface (32bit)",
+      "reason": "No logic input. Underlying spi is IN-CORPUS.",
+      "sha256": "aae927c795dcf6eb5ecc15041c6b96b5722128b4e29d92b739d731bf264ca25a",
+      "typical_rate": "Underlying spi example only: profile dependent, e.g. 1 MHz"
+    },
+    {
+      "classification": "STACKED-ONLY",
+      "id": "st25r39xx_spi",
+      "inputs": [
+        "spi"
+      ],
+      "layer": "stacked",
+      "path": "decoders/st25r39xx_spi/pd.py",
+      "physical_decoder": "spi",
+      "physical_pin_counts": {
+        "optional": 3,
+        "required": 1
+      },
+      "pins": {
+        "optional": [],
+        "required": []
+      },
+      "protocol": "STMicroelectronics ST25R39xx",
+      "reason": "No logic input. Underlying spi is IN-CORPUS.",
+      "sha256": "79f7d5142effbf1eb71c6cb43b2efb3bf54f888ff36b36bff58284e91c5e1ca2",
+      "typical_rate": "Underlying spi example only: profile dependent, e.g. 1 MHz"
+    },
+    {
+      "classification": "ADJACENT-BY-ANALOGY",
+      "id": "st7735",
+      "inputs": [
+        "logic"
+      ],
+      "layer": "logic",
+      "option_defaults": {},
+      "option_values": {},
+      "path": "decoders/st7735/pd.py",
+      "physical_decoder": "st7735",
+      "pins": {
+        "optional": [],
+        "required": [
+          "cs",
+          "clk",
+          "mosi",
+          "dc"
+        ]
+      },
+      "protocol": "Sitronix ST7735",
+      "reason": "SPI controller plus D/C for a TFT. Same shifts and selection as spi.psa.",
+      "sha256": "6c6e5eb782dabff99590b0ea22b3fc6751a75bb43d695ce6defe8376518086d9",
+      "typical_rate": "module dependent, e.g. 8 MHz"
+    },
+    {
+      "classification": "UTILITY",
+      "id": "stepper_motor",
+      "inputs": [
+        "logic"
+      ],
+      "layer": "logic",
+      "option_defaults": {
+        "steps_per_mm": 100.0,
+        "unit": "steps"
+      },
+      "option_values": {
+        "unit": [
+          "steps",
+          "mm"
+        ]
+      },
+      "path": "decoders/stepper_motor/pd.py",
+      "physical_decoder": "stepper_motor",
+      "pins": {
+        "optional": [],
+        "required": [
+          "step",
+          "dir"
+        ]
+      },
+      "protocol": "Stepper motor position / speed",
+      "reason": "PWM plus DIR GPIO, a step counter like counter.",
+      "sha256": "a09f5c40cbd9fcc452c90ed84f46fb067a54b514bea94cad4f4ab9e23de68d0e",
+      "typical_rate": "motion dependent, e.g. 1 kstep/s"
+    },
+    {
+      "classification": "IN-CORPUS",
+      "id": "swd",
+      "inputs": [
+        "logic"
+      ],
+      "layer": "logic",
+      "option_defaults": {
+        "strict_start": "no"
+      },
+      "option_values": {
+        "strict_start": [
+          "yes",
+          "no"
+        ]
+      },
+      "path": "decoders/swd/pd.py",
+      "physical_decoder": "swd",
+      "pins": {
+        "optional": [],
+        "required": [
+          "swclk",
+          "swdio"
+        ]
+      },
+      "protocol": "Serial Wire Debug",
+      "reason": "swd_controller_100k, swd.psa",
+      "sha256": "25228de8a073363f02267c0af87f83a87e8d72c95424eaab05887aba27f1c5fc",
+      "typical_rate": "100 kHz example"
+    },
+    {
+      "card": {
+        "N": 13,
+        "clock": null,
+        "comparison": "all ANN exact + independent hidden stimulus payload + pad ownership",
+        "config": {
+          "channels": {
+            "swim": "uio0"
+          },
+          "decoder": "swim",
+          "options": {
+            "debug": "no"
+          },
+          "sample_divisor": 1
+        },
+        "dut_must_drive": [
+          "swim"
+        ],
+        "forbidden": [
+          6,
+          9
+        ],
+        "integrity": "project even parity per unit",
+        "min_annotations": {
+          "1": 1,
+          "10": 1,
+          "11": 1,
+          "12": 1,
+          "14": 2,
+          "5": 7
+        },
+        "minimum_exchange": "Entry, target synchronization, ROTF count 2, 24-bit address, two returned bytes and all ACKs. Report data bytes.",
+        "parser_limit": "Pulse ratios yield bits and fields. Parity labelled without checking. Project must recompute.",
+        "quiet_tail_ns": 20000,
+        "receive": "SPI host FIFO, exact peer bytes in order, including handshake results as described",
+        "role": "debug probe",
+        "rx_bytes": 2,
+        "strength": "WEAK",
+        "target": "8 MHz SWIM clock, low speed 22 clocks",
+        "timing_documents": [
+          "ST UM0470 STM8 SWIM communication protocol and debug module"
+        ],
+        "wrong_image": "uart.psa"
+      },
+      "classification": "ELIGIBLE",
+      "family": "swim",
+      "id": "swim",
+      "inputs": [
+        "logic"
+      ],
+      "layer": "logic",
+      "option_defaults": {
+        "debug": "no"
+      },
+      "option_values": {
+        "debug": [
+          "yes",
+          "no"
+        ]
+      },
+      "path": "decoders/swim/pd.py",
+      "physical_decoder": "swim",
+      "pins": {
+        "optional": [],
+        "required": [
+          "swim"
+        ]
+      },
+      "protocol": "STM8 SWIM bus",
+      "reason": "STM8 single-wire debug activation, distinct pulse ratios and transaction response. Pulse ratios like adjacent SDQ. Pre-screened.",
+      "sha256": "d5ed64c70e9627397657f3845f7ea601b35e3960ce5cc2ae24c790219143f975",
+      "typical_rate": "2 then 1 kHz entry, nominal 4 MHz timebase (pd.py:72,128)"
+    },
+    {
+      "card": {
+        "N": 41,
+        "clock": null,
+        "comparison": "all ANN exact + independent hidden stimulus payload + pad ownership",
+        "config": {
+          "channels": {
+            "data": "uio0"
+          },
+          "decoder": "t55xx",
+          "options": {
+            "coilfreq": 125000,
+            "em4100_decode": "off",
+            "start_gap": 9,
+            "w_gap": 7,
+            "w_one_max": 63,
+            "w_one_min": 48,
+            "w_zero_max": 31,
+            "w_zero_min": 16
+          },
+          "sample_divisor": 1
+        },
+        "dut_must_drive": [
+          "data"
+        ],
+        "forbidden": [],
+        "integrity": "None defined in scope",
+        "min_annotations": {
+          "0": 38,
+          "5": 1,
+          "7": 1,
+          "9": 1
+        },
+        "minimum_exchange": "T5577 regular page 0 write opcode, unlocked, 32 data bits, three address bits (block 3..6), end gap and exit. No tag readback or programming claim.",
+        "parser_limit": "Gap and length recognition. No write integrity code.",
+        "quiet_tail_ns": 3000,
+        "receive": "TX only",
+        "role": "reader gated digital carrier",
+        "rx_bytes": 0,
+        "strength": "MEDIUM",
+        "target": "125 kHz, standard downlink",
+        "timing_documents": [
+          "Microchip ATA5577C datasheet"
+        ],
+        "wrong_image": "uart.psa"
+      },
+      "classification": "ELIGIBLE",
+      "family": "125 kHz RFID",
+      "id": "t55xx",
+      "inputs": [
+        "logic"
+      ],
+      "layer": "logic",
+      "option_defaults": {
+        "coilfreq": 125000,
+        "em4100_decode": "on",
+        "start_gap": 20,
+        "w_gap": 20,
+        "w_one_max": 63,
+        "w_one_min": 48,
+        "w_zero_max": 31,
+        "w_zero_min": 16
+      },
+      "option_values": {
+        "em4100_decode": [
+          "on",
+          "off"
+        ]
+      },
+      "path": "decoders/t55xx/pd.py",
+      "physical_decoder": "t55xx",
+      "pins": {
+        "optional": [],
+        "required": [
+          "data"
+        ]
+      },
+      "protocol": "RFID T55xx",
+      "reason": "T55xx digital modulation gate, e555x downlink write timing. No coil or EM4100 replay. Same family as EM4100 and EM4305.",
+      "sha256": "c1e5185cb4310a545b6f46104760baf45188a0dde7736e2c4f18e4e1de1d0702",
+      "typical_rate": "125 kHz reference, 16-63 cycle data (pd.py:39-45)"
+    },
+    {
+      "classification": "STACKED-ONLY",
+      "id": "tca6408a",
+      "inputs": [
+        "i2c"
+      ],
+      "layer": "stacked",
+      "path": "decoders/tca6408a/pd.py",
+      "physical_decoder": "i2c",
+      "physical_pin_counts": {
+        "optional": 0,
+        "required": 2
+      },
+      "pins": {
+        "optional": [],
+        "required": []
+      },
+      "protocol": "Texas Instruments TCA6408A",
+      "reason": "No logic input. Underlying i2c is IN-CORPUS.",
+      "sha256": "1d4f5045bea509e9c266229f08eb42008bc65588d177b804c72a9894bd6bd5b5",
+      "typical_rate": "Underlying i2c example only: 100 or 400 kHz"
+    },
+    {
+      "classification": "ADJACENT-BY-ANALOGY",
+      "id": "tdm_audio",
+      "inputs": [
+        "logic"
+      ],
+      "layer": "logic",
+      "option_defaults": {
+        "bps": 16,
+        "channels": 8,
+        "edge": "rising"
+      },
+      "option_values": {
+        "edge": [
+          "rising",
+          "falling"
+        ]
+      },
+      "path": "decoders/tdm_audio/pd.py",
+      "physical_decoder": "tdm_audio",
+      "pins": {
+        "optional": [],
+        "required": [
+          "clock",
+          "frame",
+          "data"
+        ]
+      },
+      "protocol": "Time division multiplex audio",
+      "reason": "Conservative framed audio shift overlap with i2s_controller_48k_stereo16, i2s.psa.",
+      "sha256": "0f3432cf88e16c02d726e83cd45379f74e32eb5c81d5b3b8d065cefac0422662",
+      "typical_rate": "6.144 MHz BCLK for 48 kHz x 8 x 16"
+    },
+    {
+      "classification": "UTILITY",
+      "id": "timing",
+      "inputs": [
+        "logic"
+      ],
+      "layer": "logic",
+      "option_defaults": {
+        "avg_period": 100,
+        "delta": "no",
+        "edge": "any",
+        "format": "full"
+      },
+      "option_values": {
+        "delta": [
+          "yes",
+          "no"
+        ],
+        "edge": [
+          "any",
+          "rising",
+          "falling"
+        ],
+        "format": [
+          "full",
+          "terse-auto",
+          "terse-s",
+          "terse-ms",
+          "terse-us",
+          "terse-ns",
+          "terse-ps",
+          "samples"
+        ]
+      },
+      "path": "decoders/timing/pd.py",
+      "physical_decoder": "timing",
+      "pins": {
+        "optional": [],
+        "required": [
+          "data"
+        ]
+      },
+      "protocol": "Timing calculation with frequency and averaging",
+      "reason": "A7 timestamping and PWM period measurement. Generic utility.",
+      "sha256": "3ff6a64efc61503b2f6a73c4b4252668cfa4b990c0dacba99651681ba9906607",
+      "typical_rate": "edge dependent, e.g. 1 kHz"
+    },
+    {
+      "classification": "ADJACENT-BY-ANALOGY",
+      "id": "tlc5620",
+      "inputs": [
+        "logic"
+      ],
+      "layer": "logic",
+      "option_defaults": {
+        "vref_a": 3.3,
+        "vref_b": 3.3,
+        "vref_c": 3.3,
+        "vref_d": 3.3
+      },
+      "option_values": {},
+      "path": "decoders/tlc5620/pd.py",
+      "physical_decoder": "tlc5620",
+      "pins": {
+        "optional": [
+          "load",
+          "ldac"
+        ],
+        "required": [
+          "clk",
+          "data"
+        ]
+      },
+      "protocol": "Texas Instruments TLC5620",
+      "reason": "Conservative SPI-like clocked DAC data and LOAD, spi.psa. Analog conversion is outside scope.",
+      "sha256": "923f5e442b1e0199ea3c77f5904f59b6c93bd88e212847ff03b2bbb274c046a8",
+      "typical_rate": "device dependent, e.g. 1 MHz"
+    },
+    {
+      "classification": "IN-CORPUS",
+      "id": "uart",
+      "inputs": [
+        "logic"
+      ],
+      "layer": "logic",
+      "option_defaults": {
+        "baudrate": 115200,
+        "bit_order": "lsb-first",
+        "data_bits": 8,
+        "format": "hex",
+        "invert_rx": "no",
+        "invert_tx": "no",
+        "parity": "none",
+        "rx_packet_delim": -1,
+        "rx_packet_len": -1,
+        "sample_point": 50,
+        "stop_bits": 1.0,
+        "tx_packet_delim": -1,
+        "tx_packet_len": -1
+      },
+      "option_values": {
+        "bit_order": [
+          "lsb-first",
+          "msb-first"
+        ],
+        "data_bits": [
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "format": [
+          "ascii",
+          "dec",
+          "hex",
+          "oct",
+          "bin"
+        ],
+        "invert_rx": [
+          "yes",
+          "no"
+        ],
+        "invert_tx": [
+          "yes",
+          "no"
+        ],
+        "parity": [
+          "none",
+          "odd",
+          "even",
+          "zero",
+          "one",
+          "ignore"
+        ],
+        "stop_bits": [
+          0.0,
+          0.5,
+          1.0,
+          1.5,
+          2.0
+        ]
+      },
+      "path": "decoders/uart/pd.py",
+      "physical_decoder": "uart",
+      "pins": {
+        "optional": [
+          "rx",
+          "tx"
+        ],
+        "required": []
+      },
+      "protocol": "Universal Asynchronous Receiver/Transmitter",
+      "reason": "uart_tx_9600, uart_rx_9600, uart.psa, A1",
+      "sha256": "67655f53162c531bc6eb77d9d29b384edec80a2dd5bd741897b4aa2afc52ffcc",
+      "typical_rate": "115200 baud default"
+    },
+    {
+      "classification": "STACKED-ONLY",
+      "id": "usb_packet",
+      "inputs": [
+        "usb_signalling"
+      ],
+      "layer": "stacked",
+      "path": "decoders/usb_packet/pd.py",
+      "physical_decoder": "usb_signalling",
+      "physical_pin_counts": {
+        "optional": 0,
+        "required": 2
+      },
+      "pins": {
+        "optional": [],
+        "required": []
+      },
+      "protocol": "Universal Serial Bus (LS/FS) packet",
+      "reason": "No logic input. Underlying usb_signalling is IN-CORPUS.",
+      "sha256": "308303361b7f4d69d4134531fddb41a2682420fea861d6131af63caac7c7a67e",
+      "typical_rate": "Underlying usb_signalling example only: 1.5 or 12 Mbit/s"
+    },
+    {
+      "card": {
+        "N": 9,
+        "clock": null,
+        "comparison": "all ANN exact + independent hidden stimulus payload + pad ownership",
+        "config": {
+          "channels": {
+            "cc1": "uio0"
+          },
+          "decoder": "usb_power_delivery",
+          "options": {
+            "fulltext": "no"
+          },
+          "sample_divisor": 1
+        },
+        "dut_must_drive": [
+          "cc1"
+        ],
+        "forbidden": [
+          8
+        ],
+        "integrity": "CRC32 each packet and legal 4b5b",
+        "min_annotations": {
+          "2": 2,
+          "3": 2,
+          "4": 1,
+          "5": 2,
+          "6": 2
+        },
+        "minimum_exchange": "SOP Source Capabilities with one 5 V PDO, peer GoodCRC with matching ID. Report two reply header bytes little endian.",
+        "parser_limit": "SOP and CRC32 check. Tolerant SOP and symbol handling require exact wire check.",
+        "quiet_tail_ns": 20000,
+        "receive": "SPI host FIFO, exact peer bytes in order, including handshake results as described",
+        "role": "source at CC digital boundary",
+        "rx_bytes": 2,
+        "strength": "STRONG",
+        "target": "300 kbit/s",
+        "timing_documents": [
+          "USB Power Delivery Specification Revision 2.0 Version 1.3"
+        ],
+        "wrong_image": "uart.psa"
+      },
+      "classification": "ELIGIBLE",
+      "family": "usb_power_delivery",
+      "id": "usb_power_delivery",
+      "inputs": [
+        "logic"
+      ],
+      "layer": "logic",
+      "option_defaults": {
+        "fulltext": "no"
+      },
+      "option_values": {
+        "fulltext": [
+          "yes",
+          "no"
+        ]
+      },
+      "path": "decoders/usb_power_delivery/pd.py",
+      "physical_decoder": "usb_power_delivery",
+      "pins": {
+        "optional": [
+          "cc2"
+        ],
+        "required": [
+          "cc1"
+        ]
+      },
+      "protocol": "USB Power Delivery",
+      "reason": "CC BMC with 4b5b symbols, ordered sets and CRC32 differs from USB LS NRZI on D+/D-. Shared name and generic line coding do not cover that packet exchange.",
+      "sha256": "8b2b2c51e8fd7e18fcaf764a7ec3c88793eba8ba9bdd2ba7c7f98dca1d24770e",
+      "typical_rate": "300 kbit/s"
+    },
+    {
+      "classification": "STACKED-ONLY",
+      "id": "usb_request",
+      "inputs": [
+        "usb_packet"
+      ],
+      "layer": "stacked",
+      "path": "decoders/usb_request/pd.py",
+      "physical_decoder": "usb_signalling",
+      "physical_pin_counts": {
+        "optional": 0,
+        "required": 2
+      },
+      "pins": {
+        "optional": [],
+        "required": []
+      },
+      "protocol": "Universal Serial Bus (LS/FS) transaction/request",
+      "reason": "No logic input. Underlying usb_signalling is IN-CORPUS.",
+      "sha256": "d0c5866266d05d853f785ae4e34861d82792e05b97eaedb46a366a384d95c77b",
+      "typical_rate": "Underlying usb_signalling example only: 1.5 or 12 Mbit/s"
+    },
+    {
+      "classification": "IN-CORPUS",
+      "id": "usb_signalling",
+      "inputs": [
+        "logic"
+      ],
+      "layer": "logic",
+      "option_defaults": {
+        "signalling": "automatic"
+      },
+      "option_values": {
+        "signalling": [
+          "automatic",
+          "full-speed",
+          "low-speed"
+        ]
+      },
+      "path": "decoders/usb_signalling/pd.py",
+      "physical_decoder": "usb_signalling",
+      "pins": {
+        "optional": [],
+        "required": [
+          "dp",
+          "dm"
+        ]
+      },
+      "protocol": "Universal Serial Bus (LS/FS) signalling",
+      "reason": "usb_ls_device_current_profile, usb_fs_device, usb.psa, A8",
+      "sha256": "cbc8f741c57644eb588ee25317289fa7c78de421835fa52258afde6d03d07c77",
+      "typical_rate": "1.5 or 12 Mbit/s"
+    },
+    {
+      "classification": "IN-CORPUS",
+      "id": "wiegand",
+      "inputs": [
+        "logic"
+      ],
+      "layer": "logic",
+      "option_defaults": {
+        "active": "low",
+        "bitwidth_ms": 4
+      },
+      "option_values": {
+        "active": [
+          "low",
+          "high"
+        ],
+        "bitwidth_ms": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32
+        ]
+      },
+      "path": "decoders/wiegand/pd.py",
+      "physical_decoder": "wiegand",
+      "pins": {
+        "optional": [],
+        "required": [
+          "d0",
+          "d1"
+        ]
+      },
+      "protocol": "Wiegand interface",
+      "reason": "wiegand26_reader",
+      "sha256": "f12abac5404baeeb74f2848cdf8afdbce6280e0bfcc732e3345903f688bd8575",
+      "typical_rate": "1 kbit/s example"
+    },
+    {
+      "classification": "STACKED-ONLY",
+      "id": "x2444m",
+      "inputs": [
+        "spi"
+      ],
+      "layer": "stacked",
+      "path": "decoders/x2444m/pd.py",
+      "physical_decoder": "spi",
+      "physical_pin_counts": {
+        "optional": 3,
+        "required": 1
+      },
+      "pins": {
+        "optional": [],
+        "required": []
+      },
+      "protocol": "Xicor X2444M/P",
+      "reason": "No logic input. Underlying spi is IN-CORPUS.",
+      "sha256": "b6fcec18403d6b16425aba7d555d04f49a592fb9eb9cc1595275c1bc7fb683cc",
+      "typical_rate": "Underlying spi example only: profile dependent, e.g. 1 MHz"
+    },
+    {
+      "classification": "STACKED-ONLY",
+      "id": "xfp",
+      "inputs": [
+        "i2c"
+      ],
+      "layer": "stacked",
+      "path": "decoders/xfp/pd.py",
+      "physical_decoder": "i2c",
+      "physical_pin_counts": {
+        "optional": 0,
+        "required": 2
+      },
+      "pins": {
+        "optional": [],
+        "required": []
+      },
+      "protocol": "10 Gigabit Small Form Factor Pluggable Module (XFP)",
+      "reason": "No logic input. Underlying i2c is IN-CORPUS.",
+      "sha256": "1bdc38d2877f5a23cbb65f48bbe07e39599875fdcadac0b63e806521d6d9c539",
+      "typical_rate": "Underlying i2c example only: 100 or 400 kHz"
+    },
+    {
+      "card": {
+        "N": 6,
+        "clock": "clk",
+        "comparison": "all ANN exact + independent hidden stimulus payload + pad ownership",
+        "config": {
+          "channels": {
+            "clk": "uio0",
+            "data": "uio2",
+            "status": "uio3",
+            "sync": "uio1"
+          },
+          "decoder": "xy2-100",
+          "options": {},
+          "sample_divisor": 1
+        },
+        "dut_must_drive": [
+          "clk",
+          "sync",
+          "data"
+        ],
+        "forbidden": [
+          8
+        ],
+        "integrity": "even parity",
+        "min_annotations": {
+          "5": 2,
+          "6": 2,
+          "7": 2
+        },
+        "minimum_exchange": "Two 20-bit type 001 position words plus peer status on both. Report each 19-bit status in three bytes big endian with zero padding.",
+        "parser_limit": "Warns on parity but format ambiguity. Require exact type 001 and even parity.",
+        "quiet_tail_ns": 20000,
+        "receive": "SPI host FIFO, exact peer bytes in order, including handshake results as described",
+        "role": "controller at line driver",
+        "rx_bytes": 6,
+        "strength": "MEDIUM",
+        "target": "2 MHz",
+        "timing_documents": [
+          "SCANLAB XY2-100 Interface Specification"
+        ],
+        "wrong_image": "uart.psa"
+      },
+      "classification": "ELIGIBLE",
+      "family": "xy2-100",
+      "id": "xy2-100",
+      "inputs": [
+        "logic"
+      ],
+      "layer": "logic",
+      "option_defaults": {},
+      "option_values": {},
+      "path": "decoders/xy2-100/pd.py",
+      "physical_decoder": "xy2-100",
+      "pins": {
+        "optional": [
+          "status"
+        ],
+        "required": [
+          "clk",
+          "sync",
+          "data"
+        ]
+      },
+      "protocol": "XY2-100(E) and XY-200(E) galvanometer protocol",
+      "reason": "XY2-100 galvo sync, coordinates and parity at the digital boundary. Require actual vector frames.",
+      "sha256": "595ac537deebae0e1394da5037a6288611cb3883a6bc2da8b39ea23dd351d884",
+      "typical_rate": "about 2 MHz clock, 100 kframes/s"
+    },
+    {
+      "classification": "INFEASIBLE-BY-PHYSICS",
+      "id": "z80",
+      "inputs": [
+        "logic"
+      ],
+      "layer": "logic",
+      "option_defaults": {},
+      "option_values": {},
+      "path": "decoders/z80/pd.py",
+      "physical_decoder": "z80",
+      "pins": {
+        "optional": [
+          "mreq",
+          "iorq",
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "a6",
+          "a7",
+          "a8",
+          "a9",
+          "a10",
+          "a11",
+          "a12",
+          "a13",
+          "a14",
+          "a15"
+        ],
+        "required": [
+          "d0",
+          "d1",
+          "d2",
+          "d3",
+          "d4",
+          "d5",
+          "d6",
+          "d7",
+          "m1",
+          "rd",
+          "wr"
+        ]
+      },
+      "protocol": "Zilog Z80 CPU",
+      "reason": "Full addressed Z80 bus requires 16 address + 8 data + at least /M1 /RD /WR = 27 >24 (z80/pd.py:76-94). The PD can observe only 11 without addresses. That projection is not a full bus. Only 20 pads remain after host reservation.",
+      "sha256": "e7fb88d45dd7d38393362b00d3590a1e1bf40ff38022246bfb6651f642ca128e",
+      "typical_rate": "classic 2.5-4 MHz, variant dependent"
+    }
+  ],
+  "notes": [
+    "Historical screen from prep-001. An earlier 24-candidate pool in build/handoff/evidence/unplanned-draw-001/ screened am230x (dht22), ir_nec (nec_ir), ir_sirc (sirc), pjdl (pjon_pjdl) and swim for 50 ns feasibility. DCF77 was considered. It called DALI, RC-5 and Microwire unplanned. Here entry architecture and toolchain evidence place the first two in corpus and shift similarity puts Microwire adjacent.",
+    "Maximum two tickets per family. IR = NEC and SIRC (RC5 known, RC6 adjacent, IRMP duplicate). 125 kHz RFID = EM4100 and T55xx, one tag uplink and one reader downlink. EM4305 is a second reader write and capped. Every other ticket is its own wire family. Never refill.",
+    "Digital logic boundary only. UI0..2 and UO0 host reserved. UI3..7 in, UO1..7 out, UIO0..7 bidirectional. Listed pins are a direction and concurrency screen only. Six timed lane slots, eight CPU UIO bits and UO idle register. No timing feasibility inferred.",
+    "Compare ALL annotations exactly, in order, including alternate strings. minima are class:number per exchange from hidden vectors. No warnings, bad integrity or unverified fields. Each case additionally requires independent pad content and timing checks. Two distinct peer-chosen cases per ticket. On RX compare complete ordered SPI host readback bytes with secret peer input.",
+    "Timing sources are named extraction targets. Independent non-author extracts document limits after selection, with edition, digest and location. Another model family reviews extraction and plan before release or grading. A missing or incompatible source blocks credit."
+  ],
+  "provenance": {
+    "dali_example_sha256": "ab90d461427594dac2291d2817bd4b676592bd6445e4d818f13dea7a5c230e8f",
+    "decisions_sha256": "83d8ed1e63e69e797fffba12c79d481a6d2c5cd4388cc5059e07e8a05a262c8b",
+    "entry_architecture_sha256": "1e48a128831e3c7b12ad188ea43e39822eb1cf6482f7004975b52fae887a1de5",
+    "history_and_corpus_sha256": {
+      "branches.txt": "b8ab6f33dd8fd10e9a812c1fa27282e8f377349d15555840fa9d90dd21657dbc",
+      "profiles.json": "b813f3d05dfe482d733357b911ec6214a684c4358553288ef873ae024c3c6b5b",
+      "programs-on-main.txt": "2244ff35aade00bc3a23bba59d9c17ff0f45484ae023b811b02a7e0e86a15c1b",
+      "reuse.txt": "28fec97080dc00027ba4141f046c1f42616a3138b839de77a8ebf1af4783235d",
+      "subjects.txt": "27b07d71808dd73436611d7f13626c2d74adcabf0b22ace957d1c01dc473f2e5",
+      "workloads.txt": "b7f9b3c2376017a72badcd8c66593181efb0c977e5a2701107ab948f333224f6"
+    },
+    "known_profiles": [
+      "uart_tx_9600",
+      "uart_rx_9600",
+      "spi_mode0_controller_stalled",
+      "i2c_sm_controller_stalled",
+      "spi_mode1_controller",
+      "spi_mode2_controller",
+      "spi_mode3_controller",
+      "spi_mode0_target",
+      "spi_mode0_monitor",
+      "qspi_controller_1mhz",
+      "i2c_fm_controller",
+      "i2c_fmp_controller",
+      "smbus_controller_100k",
+      "i3c_sdr_controller_12m5",
+      "onewire_standard_controller",
+      "can20_node_1m",
+      "canfd_node_5m",
+      "lin_commander_19200",
+      "jtag_controller_100k",
+      "swd_controller_100k",
+      "ps2_device_10k",
+      "ws2812_controller_800k",
+      "dmx512_controller",
+      "midi_din_transmitter",
+      "hdlc_sync_tx_100k",
+      "modbus_rtu_target_19200",
+      "mdio_controller_2m5",
+      "i2s_controller_48k_stereo16",
+      "sd_spi_controller_400k",
+      "quadrature_generator_10k",
+      "quadrature_monitor_10k",
+      "pwm_generator_1k",
+      "wiegand26_reader",
+      "irda_sir_tx_115200",
+      "sent_sensor_3us",
+      "usb_ls_device_current_profile",
+      "usb_ls_host",
+      "usb_fs_device",
+      "ethernet_mii_10m",
+      "ethernet_rmii_10m",
+      "ethernet_10baset_direct",
+      "spi_controller_highrate_20m",
+      "uart_spi_concurrent_bridge"
+    ],
+    "pinscript_origin_main": "4b4d67573736421a6b72317cf18d5f9050edd235",
+    "planned_list_sha256": "aeb83cae4d63098067345a130467658b63036c40cd5c84bd04f181526abb3a66",
+    "program_directory": {
+      "MANIFEST.json": "6f3c05db4331904a2168b2c80b7551c998e0b559b11165abdabf34f995104316",
+      "can20.psa": "9bdeb178ba282fea882234f7d4fe7ef9e56f27ac0f25284392570bcd894e211e",
+      "direct-converter.hex": "170f345f82ce2ad8c8b8b4de3acf2ad44bd0e001c323e5bfdbfc6f8221f83412",
+      "ethernet.psa": "f8a99c777e462df310ebd38bbcfa1be258f67cac6cfb6ab1954edf99c9019863",
+      "hdlc.psa": "1ffd0f26d944c17dd777b868e34bd0eb47f2822dca10dfa0289215ea4cb8c6c2",
+      "i2c-fm.psa": "1f81403e798a08e033ec8690625de4004096923ac3aa8111d9ed106ad506ca8d",
+      "i2c-sm.psa": "ac95661740dd71dc73f03c9e40cad8b8b22487e82463c8df17457847349eefc3",
+      "i2c-target.psa": "ed172234bd1b382cd7869316215445a1c1ce46239cae6bea465e493b889b0d0f",
+      "i2s.psa": "9e5a0c7670ba6c35250f72b6d369342b69c48219819a0e7c5bed1a95a3fa9d6b",
+      "images.json": "5725d4d5169e9baf6c1a305eb94a860a0b6de8edadaf903526f6f20f6262bd1d",
+      "jtag.psa": "3b7e7191af7dc7c63be923f34eb10fb747db0155eafc0e363f689d8b52270a44",
+      "onewire.psa": "1a68f63773e4c009ba6b53f3b045e1a605b09ae474c372f4ea43c3ba15c9abe5",
+      "requests.json": "4c18df7c5bc4cab606e72751a69521de8d2bcf2e1fa8a1eb337b3e8d765b4285",
+      "sd-spi.psa": "792ac0eba97e2624bdbb60ecbbff1c7f375dcfc7e2a57856d3b8d5e933ab825f",
+      "spi.psa": "e629ccbb221dba3070ab0590648c806b2f1ca962284ba0daf67e7a63466791d6",
+      "swd.psa": "79e3ebc2d758c8dce679d6a7ce82e7767bb85abf755c4e4e1c80ea29373ef05a",
+      "uart.psa": "2cee3458eead87b625cec29086a7c19cc9e936ef5899100ed0598d537ca2ab17",
+      "usb.psa": "0c308bdf921f594ac63db8ee07df7aa55fd68acda6c2c764abb95e8afa2adc1e",
+      "ws2812.psa": "4368487b5a78fdbc463ae2f44db9d5e8c311e96faaf23cc8052dec363e368b2a"
+    },
+    "rtl_map_sha256": "b647446548cce0f5f5bc28b8b2e56afbc70e20edf24e76927f2aa6120b5dc679",
+    "upstream_commit": "71f451443029322d57376214c330b518efd84f88",
+    "upstream_source_map_sha256": "1a79aef1aae4cdf4bfa89ed354f2993b12d3d4dc35b43993821bbb1f94cdc318",
+    "upstream_tree": "149b3ae849f0e226e4cc3c323e57eb559cc51515",
+    "upstream_version": "0.6.0 development"
+  },
+  "schema": 2,
+  "scope": "One row per decoder. Non-logic inputs have priority STACKED-ONLY. Pins are declared decoder channels, not sufficient connections for a case. Rates are screening estimates, examples or PD defaults, not grading limits. Only the 3.3 V digital side is in scope. pd.py locators are relative to the row."
+}

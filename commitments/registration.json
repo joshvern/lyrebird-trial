@@ -1,0 +1,52 @@
+{
+  "artifacts": [
+    {
+      "bytes": 11056,
+      "name": "PREREG.md",
+      "sha256": "248bd3e5ca96cc8e5d598c61334cef3a96319847f6d3c5d7df6678c2c263c0b1"
+    },
+    {
+      "bytes": 874,
+      "name": "RECEIPT.json",
+      "sha256": "b4333ae9d106f5795d305a6261319f76c622c56e9aaac8884b81d028a5dbe421"
+    },
+    {
+      "bytes": 7468,
+      "name": "DRAW.json",
+      "sha256": "dbee8e721948b3f233e12dd38343ce5ed216b38db560d0a97f0c234884866e2a"
+    },
+    {
+      "bytes": 83,
+      "name": "SEALED.sha256",
+      "sha256": "619d484a6982a092d9a9213175961775e240458cd2e7e6a14621be982a435b42"
+    },
+    {
+      "bytes": 481910,
+      "name": "REVISION.sha256",
+      "sha256": "5f9d53b84b824ed674233c06ddbddf866ff2aa41e0baa0e0ab571549ff72e71c"
+    },
+    {
+      "bytes": 134700,
+      "name": "ELIGIBILITY.json",
+      "sha256": "7050df7f5b366541d81a15708d8eefd1ac88ed4c576eed934949ade016923eff"
+    },
+    {
+      "bytes": 2819,
+      "name": "draw.py",
+      "sha256": "97988118ae6b0ddf768d249c8184ce6a343b94c7f8f8e9d1d2ef20825a83fd9e"
+    },
+    {
+      "bytes": 11758,
+      "name": "RUNNER.md",
+      "sha256": "1fa7de971904d2ae2e03a307464bd743d4e66875da4547464861d33a0d34ffe4"
+    },
+    {
+      "bytes": 8848,
+      "name": "BINDING.json",
+      "sha256": "7c22b57e275f6340e8c7124c1dc385cdddce98dc8d6250b464eba23048818b3a"
+    }
+  ],
+  "frozen_rtl_map_sha256": "b647446548cce0f5f5bc28b8b2e56afbc70e20edf24e76927f2aa6120b5dc679",
+  "hash_algorithm": "SHA-256 of exact file bytes",
+  "schema": 1
+}

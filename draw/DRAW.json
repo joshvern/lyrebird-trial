@@ -1,0 +1,196 @@
+{
+  "pulse": {
+    "certificateId": "5b6386e6ac8a993bac8d99d6549deda44af82f2fa4a0e9c0025b6474ab0cbfcab67bfff264fda41aac003b0c9ee7fb77d2938dc0f286fb73cc8fa79864ec0c18",
+    "chainIndex": 2,
+    "cipherSuite": 0,
+    "external": {
+      "sourceId": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "statusCode": 0,
+      "value": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "listValues": [
+      {
+        "type": "previous",
+        "uri": "https://beacon.nist.gov/beacon/2.0/chain/2/pulse/2062401",
+        "value": "CC5505FE49A38F101FF8993B50440AF81C4BAFB869C7AA61B9EDB0DA6017B5DFA7A0651CC70B999E0705182D795CB6EB91EFB15EF9E812174AAB49300B1C1924"
+      },
+      {
+        "type": "hour",
+        "uri": "https://beacon.nist.gov/beacon/2.0/chain/2/pulse/2062342",
+        "value": "27246DB6DC8EFE549EC0736E46299C073EF5F8966B97D539D095D579C0775B573A643623224FF7B48625B89C096E1BD59968FAA14DED9384B4A8E63875B56388"
+      },
+      {
+        "type": "day",
+        "uri": "https://beacon.nist.gov/beacon/2.0/chain/2/pulse/2061025",
+        "value": "03556A1A959F060F1ED1251FCB003E46621C62E23175A4CAC165334F282C6A90C8A3F4DA352165D1070A3C93136CA40E60AD0332DAA04BAB94A8CEDCB5099F90"
+      },
+      {
+        "type": "month",
+        "uri": "https://beacon.nist.gov/beacon/2.0/chain/2/pulse/2044990",
+        "value": "1343E308F85DB6BD4B054F324F772363013A386BE97537218C109A9F4C57B9C2179673F94BEBE19429851E42BBA10D497C538710A87465DD1F64B1490809894E"
+      },
+      {
+        "type": "year",
+        "uri": "https://beacon.nist.gov/beacon/2.0/chain/2/pulse/1595005",
+        "value": "A5FD82C3D2D3BD40D828416E16786CB12040BE747E0558CB834430D356760749B4DE671A660D6A4F16BBEBF1219A4376C14030F3D6A15CF26884B3244675159C"
+      }
+    ],
+    "localRandomValue": "E65A22FBC0E795196427BD97118D5BE104A2530CBECF9B443C8EA5631251303D942283DA4E654CCB0466EA52DAC18478D38B0FE78C7C2E1E06BDE543B6CD75CF",
+    "outputValue": "E600EAC9CCFA2F1CE01CB27FC791B8D2679AA3E1D1C1D63276D7A9E05A2133AABF3C1BADCECBDEC4E44BCB2F86F95A9E467ABDD71EBC799DEC7FFDA4C3332EC0",
+    "period": 60000,
+    "precommitmentValue": "C4F551893A60277BE7A9FEFAAA9217081AAF1BFB9102117186D4115EDE1C9A1F4A5E0EB3747B1E7449A962C58F68FB3C1C6B626FC9A8E1A480738D6ACB41A466",
+    "pulseIndex": 2062402,
+    "signatureValue": "4ECFD3637B7916965AF39D33AC2BABAA8D846E88A4773A96DAC5CBD5CDA07EF85497E39AED349FC01866CBA0EA986C895CD601B0F17BA4AB8C274C69104D6FD1302676AD77EDA50508333FF30FE2B4C2A89428BBDECD707C83AB94E20A7C1F9E94F30E6BC3FE5D4835232E9DD79C89B867B3310C754242B3AC915E47F1D991D97F8C46FA23EB552EAD7ABD308A1AA0034238956CA1B6E3AAD5C33EBEF13782BDF5705AD5E40FFB55EC670F8548DFCC34DCA916815CC19FE243D8905F5D98CDA083854EFB48EB07352D0B59BD8B941BB14747FA8F552FA749467EEC6F61B24E73818B8745E1C8564222F0806763E00D8EBA95FECBDF31DA860CA995E76828843C25F98BEEF90789AADBB628E07628E73C1377CFC6B60DEDC2167C91ED475081CF251AAEF72344B5B83B7DCFC95C791BAA70E45A34376FA13DFA41D7290FCF3F660842BDE278B9A8F77AADED2CCF44BF1D1EC3ED656697889D8F8B16D99A683C53498638C1A7C919AECFB15538F474221F284C509428CD0F06A078DF6D531C16F750065A6C24C839ED90C86A6BD45A782138BF73E807DABF850EA683154336589A99FA06A5A3CA4B12EA64C369C80B5DEB09FA62274F5AC2B660A2306DF815824BD3FE87F002858BA78241698C73A8547093CDC518ADF449D906BC01745658D3FE4603CD9C99674531EBD486D84F461E14B87E68B798642C71AF62CE3482B5086B",
+    "statusCode": 0,
+    "timeStamp": "2026-12-14T00:00:00.000Z",
+    "uri": "https://beacon.nist.gov/beacon/2.0/chain/2/pulse/2062402",
+    "version": "2.0"
+  },
+  "receipt": {
+    "beacon": "NIST Randomness Beacon 2.0",
+    "committed": "2026-12-13T09:56:59Z",
+    "domain": "PinScript-outside-002",
+    "draw_sha256": "97988118ae6b0ddf768d249c8184ce6a343b94c7f8f8e9d1d2ef20825a83fd9e",
+    "eligible_ids": [
+      "am230x",
+      "aud",
+      "avr_pdi",
+      "cec",
+      "cjtag",
+      "dcf77",
+      "em4100",
+      "flexray",
+      "ieee488",
+      "ir_nec",
+      "ir_sirc",
+      "maple_bus",
+      "mcs48",
+      "pjdl",
+      "rc_encode",
+      "sae_j1850_vpw",
+      "sle44xx",
+      "swim",
+      "t55xx",
+      "usb_power_delivery",
+      "xy2-100"
+    ],
+    "pulse": "2026-12-14T00:00:00Z",
+    "revision_sha256": "5f9d53b84b824ed674233c06ddbddf866ff2aa41e0baa0e0ab571549ff72e71c",
+    "round_sizes": [
+      20,
+      1
+    ],
+    "statement": "first and only receipt",
+    "table_bytes": 134700,
+    "table_sha256": "7050df7f5b366541d81a15708d8eefd1ac88ed4c576eed934949ade016923eff"
+  },
+  "round1": [
+    {
+      "i": 6,
+      "id": "em4100",
+      "key": "05b2e9f488a93b5b8e9cdfc5148d55a58d7b2754bfb6678ffdd12857be4cdcbd"
+    },
+    {
+      "i": 0,
+      "id": "am230x",
+      "key": "0a21975076e12390cb285664f5cdd62f3e06a71b5543fa1a62b1c3e557ba99fe"
+    },
+    {
+      "i": 12,
+      "id": "mcs48",
+      "key": "26e3cb1f73b917528cc04b5739e5b3065b2c1bba69098f4b7c15d0026185e6ed"
+    },
+    {
+      "i": 16,
+      "id": "sle44xx",
+      "key": "278b429343dac6c62aa713bffcf75aee1e4d18919cf84e51d1bc27e9f9babfcb"
+    },
+    {
+      "i": 20,
+      "id": "xy2-100",
+      "key": "2c7358cc791241ef12a662112256dbba3bb38fa1c4da1e69c739757f593c2ec2"
+    },
+    {
+      "i": 5,
+      "id": "dcf77",
+      "key": "33417669e943aff40129b911766a21f90fa69563e2b4ce5f4323ede1011bf552"
+    },
+    {
+      "i": 18,
+      "id": "t55xx",
+      "key": "33d78c77df1d4f596e301f5ce80b3fb57b6d2c35db272f9b2b27534bbd5ac259"
+    },
+    {
+      "i": 10,
+      "id": "ir_sirc",
+      "key": "374a349bd0a23061a8ab51a8ec6a3e80f4b265a6250b37c6fd89f586f05e655c"
+    },
+    {
+      "i": 4,
+      "id": "cjtag",
+      "key": "4d1633a3c8f60ecc3a465330effcf4c0eb2b43da0666756b1d19b3524158e8e0"
+    },
+    {
+      "i": 11,
+      "id": "maple_bus",
+      "key": "70865f510b89efd5645b5c6759386de3168cabccaacb08af21db1c3d54ca5baa"
+    },
+    {
+      "i": 8,
+      "id": "ieee488",
+      "key": "765b7d54d5a072d19ff7f039b0811cc42d9b94afec8153aa954756ddefce153b"
+    },
+    {
+      "i": 2,
+      "id": "avr_pdi",
+      "key": "7dc323e4b491c167862ac4ebc5b65f8b3133bb53954eca33f00b86864d679cc0"
+    },
+    {
+      "i": 7,
+      "id": "flexray",
+      "key": "a1c73feed51d0769051d01cc5c8b48868a0920d182b906c50596701cd2449aa4"
+    },
+    {
+      "i": 19,
+      "id": "usb_power_delivery",
+      "key": "a9c3f579dcfc63ce676757c2bef13c60f40fc10204b6f4ed3faefa3c42ca1bf6"
+    },
+    {
+      "i": 1,
+      "id": "aud",
+      "key": "ac8e297247c7edc11fe40e9fec6dc17e220db0baf9883cf83ac534f06668832c"
+    },
+    {
+      "i": 15,
+      "id": "sae_j1850_vpw",
+      "key": "d20a65f7e7d70c8167fe740ac98b85e4c379a6c99e0e13ced4f48463db34aafc"
+    },
+    {
+      "i": 3,
+      "id": "cec",
+      "key": "d704a8afb246f147c8b675402ae13adad1ec5bd35a661e8aebacfbf745b5d19f"
+    },
+    {
+      "i": 9,
+      "id": "ir_nec",
+      "key": "d78dbec77b08d2d24c6157b8224be6f749634b964e26570c05ee776a210c1dd6"
+    },
+    {
+      "i": 14,
+      "id": "rc_encode",
+      "key": "de324725a96b1f31fd8091341375ecad5b5b9ffb170e05c67e96c126140b0a00"
+    },
+    {
+      "i": 17,
+      "id": "swim",
+      "key": "e90a1b44259168799a599b8e3e4e03d50960694034bf47c0852dfd6b1fbe6338"
+    }
+  ],
+  "round2": [
+    {
+      "i": 13,
+      "id": "pjdl",
+      "key": "f3af1289377ae6fa300925af93a1b8b4c1f0c96df26a364450e0658f3c990643"
+    }
+  ]
+}
