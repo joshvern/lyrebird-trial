@@ -36,3 +36,8 @@ failures and NOT ATTEMPTED. It is an initial snapshot: ticket 1 is NOT ATTEMPTED
 because its isolation audit failed; later outcome cells are blank until recorded.
 Blank means pending, never PASS. Preserve earlier records when adding results;
 close every remaining row as NOT ATTEMPTED with a reason if the trial ends early.
+
+[Amendments](amendments/) record rule changes adopted after the draw:
+[author confinement](amendments/AMENDMENT-confine.md) from ticket 2 and
+[visible checks](amendments/AMENDMENT-visible-checks.md) from ticket 3. Neither
+changes the draw, the commitments, the grading code or an earlier result.
