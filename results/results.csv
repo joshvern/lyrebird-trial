@@ -1,10 +1,10 @@
 ticket,round,id,status,reason,recorded_utc
 1,1,em4100,NOT ATTEMPTED,"audit failed: {'controls': True, 'isolation-scan-author': False, 'isolation': True, 'blindness': True, 'source': True}",2026-12-14T08:05:34Z
 2,1,am230x,FAIL,"best hand-in 1 (earliest breaks ties); cases {'A': 'FAIL', 'B': 'FAIL'}. The outside decoder read the expected payload and checksum in both cases; both failed the pin-ownership check: the chip released the data line for each high phase (pull-up) where the sealed plan required it to drive the line high. Source audit PASS. No regrade.",2026-12-15T05:09:00Z
-3,1,mcs48,,,
-4,1,sle44xx,,,
-5,1,xy2-100,,,
-6,1,dcf77,,,
+3,1,mcs48,FAIL,"best hand-in 1 (earliest breaks ties); cases {'A': 'FAIL', 'B': 'FAIL'}. The outside decoder read the expected address and ROM-byte exchange in both cases, and the idle and wrong-image controls failed as required. Both cases failed the timing check: tAFC (address float to /PSEN) measured 150 ns against the sealed plan's window of 127 to 140 ns (about ±5 % around the public schedule's 133.33 ns), and tRD/tDR measured 141.7 ns against 159 to 175 ns (around 166.67 ns); 51 failing windows in case A, 37 in case B. Both values are inside the datasheet's own limits (tAFC at least 0 ns, tRD at most 500 ns, tDR 0 to 200 ns); the trial grades against the registered schedule windows. Before grading, the author reported that the chip's output update step made the required /PSEN offsets unreachable and that it used the nearest reachable ones. Source audit PASS. No regrade.",2026-12-16T01:44:59Z
+4,1,sle44xx,NOT ATTEMPTED,"pre-start block: review rejected after its one rework (ledger 145 and 154; both cases FAIL extraction, plan and visibility in the second review, documents PASS); content rejection, so the harness-rerun rule of the third trial note does not apply",2026-12-16T01:45:48Z
+5,1,xy2-100,NOT ATTEMPTED,"pre-start block (rule 14, non-public document): the card's SCANLAB XY2-100 Interface Specification is behind the publisher's customer-portal login; public pages carry connector pin-outs only, and the title also fits two interface variants. Declared before its turn in the third trial note, part 3; no further search, no substitute document",2026-12-16T01:45:48Z
+6,1,dcf77,NOT ATTEMPTED,"Pre-registered 48-wall-hour-per-arm cap (PREREG.md, Counting and fixed scope; RUNNER.md, Transport and limits). A full 65 s simulated DCF77 capture was measured at 3.96 ms simulated in 32.5 s wall, projecting 533,460 wall seconds (about 6.2 days) per arm, six arms per hand-in. Native decoder division does not accelerate the RTL and no full-clock path inside the cap is demonstrated. No shorter exchange, clock scaling or substitution. Position and denominator retained.",2026-12-16T01:45:48Z
 7,1,t55xx,,,
 8,1,ir_sirc,,,
 9,1,cjtag,,,
