@@ -32,10 +32,14 @@ timestamps and hashes alone do not establish when a file existed; chronology
 and isolation remain subject to audit.
 
 [The results table](results/results.csv) retains all 21 positions, including
-failures and NOT ATTEMPTED. It is an initial snapshot: ticket 1 is NOT ATTEMPTED
-because its isolation audit failed; later outcome cells are blank until recorded.
-Blank means pending, never PASS. Preserve earlier records when adding results;
-close every remaining row as NOT ATTEMPTED with a reason if the trial ends early.
+failures and NOT ATTEMPTED. All 21 are recorded; the last three on 2026-12-16.
+The final count is 5 PASS, 3 FAIL and 13 NOT ATTEMPTED. Of the 13, seven named
+documents are sold, behind a login or no longer served by their publisher; three
+are harness defects of ours (ticket 1's automatic log audit, ticket 20's parity
+rule and ticket 21's pair check); one reached the pre-registered wall-time cap
+(dcf77); one sheet review was rejected after its one rework (sle44xx); and one
+named document gives no wire timing (maple_bus). Each row gives its reason.
+Earlier records were preserved as results were added.
 
 [Amendments](amendments/) record rule changes adopted after the draw:
 [author confinement](amendments/AMENDMENT-confine.md) from ticket 2,
