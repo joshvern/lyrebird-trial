@@ -38,6 +38,10 @@ Blank means pending, never PASS. Preserve earlier records when adding results;
 close every remaining row as NOT ATTEMPTED with a reason if the trial ends early.
 
 [Amendments](amendments/) record rule changes adopted after the draw:
-[author confinement](amendments/AMENDMENT-confine.md) from ticket 2 and
-[visible checks](amendments/AMENDMENT-visible-checks.md) from ticket 3. Neither
-changes the draw, the commitments, the grading code or an earlier result.
+[author confinement](amendments/AMENDMENT-confine.md) from ticket 2,
+[visible checks](amendments/AMENDMENT-visible-checks.md) from ticket 3, and
+[review reruns, peer checklist, document availability and editions](amendments/AMENDMENT-reviews-and-sources.md)
+from tickets 3 and 7. None changes the draw, the commitments, the grading code
+or an earlier result. The third was written after ticket 3's second review was
+rejected, and declares in advance five tickets whose named documents are sold
+or behind a login as NOT ATTEMPTED.
