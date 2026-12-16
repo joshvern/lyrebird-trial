@@ -51,4 +51,8 @@ eight sigrok decoder IDs, to be drawn from a fixed pool of 26 by drand round
 6732926 (2026-12-16 11:00 UTC). The ten-file registration is commit `9110780`.
 [Its receipts](census-001/receipt/README.md) show that the registration was public
 more than four hours before that round, and record two operators' confirmations.
+[DEVIATION-001](census-001/deviations/DEVIATION-001/DEVIATION-001.md) replaces the
+registered census judge before the draw, because it had a fixed deadline that had
+already passed; pass conditions are unchanged, and the change, its checks and two
+reviews are timestamped there.
 Census results are never combined with this trial's.

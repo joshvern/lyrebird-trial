@@ -1,0 +1,200 @@
+--- judge-002.py
++++ judge-003.py
+@@ -20,8 +20,10 @@
+ import time
+ from fractions import Fraction
+ 
+-ROOT = Path(__file__).resolve().parents[2]
+-DRAFTS = ROOT.parent
++ROOT = Path(__file__).resolve().parents[1]
++DRAFTS = ROOT.parents[1]/'drafts'
++QUEUE = DRAFTS/'sigrok-queue'
++QUEUE_INPUTS = QUEUE/'census-inputs'
+ REPO = ROOT.parents[3]
+ DEFAULT_PUBLIC = DRAFTS/'public-tree-012/tree'
+ ALLOWED = re.compile(r'[A-Za-z0-9_.:=,/+-]+\Z')
+@@ -35,16 +37,21 @@
+     Path(path).write_text(json.dumps(obj, indent=2, sort_keys=True)+'\n')
+ 
+ 
+-def within(path, base=ROOT/'calibration-002'):
++def within(path, base=ROOT):
+     path = Path(path).resolve()
+     if not path.is_relative_to(base.resolve()):
+         raise ValueError(f'output outside permitted root: {path}')
+     return path
+ 
+ 
++class EmptyCapture(ValueError):
++    """There is no observed digital interval to decode."""
++
++
+ def read_vcd(path):
+     """Strict scalar digital VCD; fs/ps/ns/us/ms/s units, equal times settle."""
+     text = Path(path).read_text()
++    if not text.strip():raise EmptyCapture('empty VCD')
+     match = re.search(r'\$timescale\s+(1|10|100)\s*(fs|ps|ns|us|ms|s)\s+\$end', text)
+     if not match:
+         raise ValueError('VCD needs explicit supported timescale')
+@@ -67,6 +74,7 @@
+             values[keys[line[1:]]][now] = int(line[0])
+         elif line.startswith('b'):
+             raise ValueError('vector VCD unsupported: export scalar pads')
++    if not any(values.values()) or end <= 0:raise EmptyCapture('no observed VCD interval')
+     if not values or end <= 0 or any(not v or min(v) != 0 for v in values.values()):
+         raise ValueError('capture must initialize every signal at zero and have duration')
+     clean = {}
+@@ -90,6 +98,7 @@
+     scale=f'{quantum_ns}ns' if quantum_ns<1000 else (f'{quantum_ns//1000}us' if quantum_ns<1000000 else '1ms')
+     with Path(src).open() as f:
+         reader = csv.DictReader(f, delimiter='\t'); fields = set(reader.fieldnames or [])
++        if not fields:raise EmptyCapture('empty pad capture')
+         persona = {'t3','uio_in','uio_out','uio_oe'} <= fields
+         compact = {'time_fs','uio','oe'} <= fields
+         if not (persona or compact):
+@@ -120,7 +129,7 @@
+                         for bit in range(n): levels[port+str(bit)] = (v >> bit)&1
+             events[stamp-first] = levels
+     if len(events) < 2 or max(events) == 0:
+-        raise ValueError('empty or zero-duration trace')
++        raise EmptyCapture('empty or zero-duration trace')
+     names = list(next(iter(events.values())))
+     keys = {name:f'w{i}' for i,name in enumerate(names)}
+     with Path(dst).open('x') as f:
+@@ -231,6 +240,9 @@
+         if any(n not in signals for n in names):
+             results.append({'kind':kind,'source':source,'status':'NOT RUN','reason':'capture lacks raw drive/OE data'});continue
+         if check.get('scope') == 'uart_message':
++            if wire not in scopes and len(signals[wire]) == 1 and any(
++                    t['kind']=='uart_8n1' and t['wire']==wire for t in task.get('timing_checks',[])):
++                results.append({'kind':kind,'source':source,'status':'NOT RUN','reason':'no UART message interval to check'});continue
+             if wire not in scopes:raise ValueError('no UART interval for drive scope')
+             start,finish = scopes[wire]
+         else:
+@@ -254,15 +266,14 @@
+ 
+ 
+ STOP_PATH = REPO/'build/handoff/STOP-FOR-RESTART'
+-TASK_DEADLINE = datetime.datetime.fromisoformat('2026-12-16T00:07:13+00:00').timestamp()
+ 
+-def check_stop():
++def check_stop(wall_deadline):
+     if STOP_PATH.exists():raise RuntimeError('STOP-FOR-RESTART requested')
+-    if time.time() >= TASK_DEADLINE:raise RuntimeError('task wall deadline reached')
++    if time.time() >= wall_deadline:raise RuntimeError('task wall deadline reached')
+ 
+ 
+-def run_command(argv, cwd, out, label, env):
+-    check_stop()
++def run_command(argv, cwd, out, label, env, wall_deadline):
++    check_stop(wall_deadline)
+     start = time.time();code=None;reason=None;last_sample=0;sampled_peak_kib=0
+     tool_bound=1800 if label=='simulate' else 120
+     actual=list(argv)
+@@ -271,7 +282,7 @@
+         proc=subprocess.Popen(actual,cwd=cwd,env=env,stdout=stdout,stderr=stderr,start_new_session=True)
+         try:
+             while proc.poll() is None:
+-                check_stop()
++                check_stop(wall_deadline)
+                 if time.time()-start>tool_bound:raise TimeoutError(f'{label} exceeded {tool_bound} s calibration tool bound')
+                 if label=='simulate' and time.time()-last_sample>=5:
+                     last_sample=time.time();pending=[proc.pid];items=[]
+@@ -330,13 +341,16 @@
+     ap.add_argument('--dry-run',action='store_true');ap.add_argument('--plan-only',action='store_true')
+     ap.add_argument('--submit-only',action='store_true');ap.add_argument('--queue-result',type=Path)
+     ap.add_argument('--request-name');ap.add_argument('--wait-seconds',type=int,default=180)
++    ap.add_argument('--wall-deadline-utc',required=True,type=datetime.datetime.fromisoformat)
+     args=ap.parse_args(argv)
+-    check_stop()
++    if args.wall_deadline_utc.utcoffset() != datetime.timedelta(0):ap.error('wall deadline requires an explicit UTC offset')
++    wall_deadline=args.wall_deadline_utc.timestamp()
+     out=within(args.out);out.mkdir(parents=True,exist_ok=False)
+     verdict={'status':'HARNESS FAULT','claim':'DRAFT transmit direction; retained capture or RTL only',
+-             'checks':{},'commands_not_run':[],'harness_sha256':digest(__file__)}
++             'checks':{},'commands_not_run':[],'harness_sha256':digest(__file__),'wall_deadline_utc':args.wall_deadline_utc.isoformat()}
+     code=2
+     try:
++        check_stop(wall_deadline)
+         public=args.public_tree.resolve();task=json.loads(args.task.read_text());write_json(out/'task.json',task)
+         verdict['input_task_sha256']=digest(args.task);verdict['source_hashes']=task_sources(task,public)
+         verdict['host_help']=task.get('host_help','UNCLASSIFIED')
+@@ -373,8 +387,8 @@
+         if not args.pads and not args.vcd:
+             (out/'assembly').mkdir();(out/'tmp').mkdir()
+             env=dict(os.environ,PYTHONDONTWRITEBYTECODE='1',TMPDIR=str(out/'tmp'),IHP_SRAM=str(public/'demos/personas/vendor-models'))
+-            run_command(assemble,public,out,'assemble',env)
+-            run_command(simulate,public,out,'simulate',env)
++            run_command(assemble,public,out,'assemble',env,wall_deadline)
++            run_command(simulate,public,out,'simulate',env,wall_deadline)
+             srcpads=simout/'pads.tsv'
+         else:srcpads=args.pads
+         vcd=out/'pads.vcd'
+@@ -397,39 +411,47 @@
+         verdict['checks'].update(timing=timings,drive=drives)
+         name=args.request_name or ('cprep2-'+out.name+'-'+str(time.time_ns()))
+         if not re.fullmatch(r'cprep2-[A-Za-z0-9_.+-]+',name):raise ValueError('invalid request name')
+-        values={'IN':str(vcd.relative_to(DRAFTS)), 'P':task['decoder_spec']}
++        inbox=within(QUEUE_INPUTS/name,QUEUE_INPUTS)
++        values={'IN':str((inbox/'pads.vcd').relative_to(DRAFTS)), 'P':task['decoder_spec']}
+         if task.get('annotation_filter'):values['A']=task['annotation_filter']
+         if any(not ALLOWED.fullmatch(v) or '..' in v.split('/') for v in values.values()):raise ValueError('request contains disallowed characters/path')
+         request=''.join(k+'='+v+'\n' for k,v in values.items());(out/'request.req').write_text(request)
+         verdict['request_name']=name
+         if args.dry_run:
+             verdict['status']='NOT RUN';verdict['reason']='dry-run; request written locally, not queued';code=0;return code
+-        requests=DRAFTS/'sigrok-queue/requests';done=DRAFTS/'sigrok-queue/done'/name
++        requests=QUEUE/'requests';done=QUEUE/'done'/name
+         if args.queue_result:
+             done=args.queue_result.resolve()
+             if not done.is_relative_to(DRAFTS/'sigrok-queue/done'):raise ValueError('result outside authorized queue')
+             saved=(done/'request').read_text()
+             saved_values=dict(line.split('=',1) for line in saved.splitlines())
+-            original=within(DRAFTS/saved_values['IN'])
++            original=(DRAFTS/saved_values['IN']).resolve()
++            if not (original.is_relative_to(QUEUE_INPUTS) or original.is_relative_to(DRAFTS/'sigrok-census-prep-001/calibration-002')):
++                raise ValueError('cached VCD outside authorized input roots')
+             if saved_values.get('P')!=values['P'] or saved_values.get('A','')!=values.get('A','') or digest(original)!=digest(vcd):raise ValueError('cached request options or VCD digest mismatch')
+             request=saved
+             verdict['queue_result_reused']=str(done)
+             verdict['request_name']=done.name
+         else:
+-            os.link(out/'request.req',requests/(name+'.req'))
++            inbox.mkdir(parents=True,exist_ok=False)
++            shutil.copyfile(vcd,inbox/'pads.vcd')
++            shutil.copyfile(out/'request.req',inbox/'request.req')
++            check_stop(wall_deadline)
++            os.link(inbox/'request.req',requests/(name+'.req'))
+         if args.submit_only:
+             verdict['status']='NOT RUN';verdict['reason']='submitted; result pending';code=0;return code
+         deadline=time.monotonic()+args.wait_seconds
+         while not (done/'exit').is_file():
+-            check_stop()
++            check_stop(wall_deadline)
+             if time.monotonic()>deadline:raise TimeoutError('queue result absent; request may finish later; do not resubmit')
+             time.sleep(0.25)
+         # Queue exit sentinel can appear before the other files; bounded wait.
+         required=['stdout.txt','stderr.txt','exit','versions.txt','request']
+         while not all((done/n).is_file() for n in required):
+-            check_stop()
++            check_stop(wall_deadline)
+             if time.monotonic()>deadline:raise TimeoutError('queue incomplete result')
+             time.sleep(0.1)
++        check_stop(wall_deadline)
+         result=out/'sigrok';result.mkdir()
+         for n in required:shutil.copyfile(done/n,result/n)
+         if (result/'request').read_text()!=request:raise ValueError('queue request binding mismatch')
+@@ -447,6 +469,13 @@
+         if task.get('host_help') not in ['none-after-start','retained-waveform-control']:
+             verdict['status']='NOT RUN';verdict['reason']='host help unclassified or assisted; separate result required'
+         code=0 if verdict['status']=='PASS' else 1
++    except EmptyCapture as exc:
++        verdict['checks']['payload']=annotations('',task['annotation'])
++        for category in ('timing','drive'):
++            verdict['checks'][category]=[{'kind':c['kind'],'source':c['source'],'status':'NOT RUN','reason':str(exc)}
++                                         for c in task.get(category+'_checks',[])]
++        verdict['commands_not_run'].append('sigrok: no observed sample interval')
++        verdict['status']='FAIL';verdict['reason']=str(exc);code=1
+     except Exception as exc:
+         verdict['error']=f'{type(exc).__name__}: {exc}'
+     finally:

@@ -1,0 +1,459 @@
+#!/usr/bin/env python3
+"""Draft census judge. No decoder source is imported by this harness.
+Normal mode assembles and runs the public RTL simulator. --vcd/--pads grades a
+retained capture instead. --dry-run never submits a request. --plan-only runs no
+tools. Each invocation needs a new output directory; all failures are retained.
+"""
+import argparse
+import datetime
+import signal
+import bisect
+import csv
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+import time
+from fractions import Fraction
+
+ROOT = Path(__file__).resolve().parents[2]
+DRAFTS = ROOT.parent
+REPO = ROOT.parents[3]
+DEFAULT_PUBLIC = DRAFTS/'public-tree-012/tree'
+ALLOWED = re.compile(r'[A-Za-z0-9_.:=,/+-]+\Z')
+
+
+def digest(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def write_json(path, obj):
+    Path(path).write_text(json.dumps(obj, indent=2, sort_keys=True)+'\n')
+
+
+def within(path, base=ROOT/'calibration-002'):
+    path = Path(path).resolve()
+    if not path.is_relative_to(base.resolve()):
+        raise ValueError(f'output outside permitted root: {path}')
+    return path
+
+
+def read_vcd(path):
+    """Strict scalar digital VCD; fs/ps/ns/us/ms/s units, equal times settle."""
+    text = Path(path).read_text()
+    match = re.search(r'\$timescale\s+(1|10|100)\s*(fs|ps|ns|us|ms|s)\s+\$end', text)
+    if not match:
+        raise ValueError('VCD needs explicit supported timescale')
+    factor = int(match[1])*{'fs':1, 'ps':1000, 'ns':10**6, 'us':10**9, 'ms':10**12, 's':10**15}[match[2]]
+    keys = {}; values = {}; now = -1; end = -1
+    for line in text.splitlines():
+        line = line.strip(); fields = line.split()
+        if fields[:1] == ['$var']:
+            if len(fields) != 6 or fields[2] != '1' or fields[3] in keys or fields[4] in values:
+                raise ValueError('unique scalar wire declarations required')
+            keys[fields[3]] = fields[4]; values[fields[4]] = {}
+        elif line.startswith('#'):
+            stamp = int(line[1:])*factor
+            if stamp < now or stamp < 0:
+                raise ValueError('VCD times decrease')
+            now = stamp; end = stamp
+        elif line and line[0] in '01xXzZ' and not line.startswith('$'):
+            if line[1:] not in keys or now < 0 or line[0] not in '01':
+                raise ValueError('uninitialized, unknown or undeclared VCD scalar')
+            values[keys[line[1:]]][now] = int(line[0])
+        elif line.startswith('b'):
+            raise ValueError('vector VCD unsupported: export scalar pads')
+    if not values or end <= 0 or any(not v or min(v) != 0 for v in values.values()):
+        raise ValueError('capture must initialize every signal at zero and have duration')
+    clean = {}
+    for name, data in values.items():
+        edges = []
+        for stamp, value in sorted(data.items()):
+            if not edges or value != edges[-1][1]:
+                edges.append((stamp, value))
+        clean[name] = edges
+    return end, clean
+
+
+def pads_to_vcd(src, dst, pins, quantum_ns=1):
+    """Read either public time_fs/uio/oe or persona t3 pad records.
+    Preserve original duration; never append artificial samples for judging.
+    The OUT value of a released pin in the compact public format is unobserved;
+    use resolved UIO there only for the *enabled* drive check.
+    """
+    if quantum_ns not in (1,10,100,1000,10000,100000,1000000):raise ValueError('unsupported sample timebase')
+    quantum_fs=quantum_ns*10**6
+    scale=f'{quantum_ns}ns' if quantum_ns<1000 else (f'{quantum_ns//1000}us' if quantum_ns<1000000 else '1ms')
+    with Path(src).open() as f:
+        reader = csv.DictReader(f, delimiter='\t'); fields = set(reader.fieldnames or [])
+        persona = {'t3','uio_in','uio_out','uio_oe'} <= fields
+        compact = {'time_fs','uio','oe'} <= fields
+        if not (persona or compact):
+            raise ValueError('unsupported pad columns')
+        events = {}; first = None; previous = -1
+        for row in reader:
+            if persona:
+                # t3 is thirds of one ns; rounding to nearest fs costs <=1/3 fs.
+                stamp = (int(row['t3'])*10**6+1)//3
+                value, out, oe = (int(row[k]) for k in ('uio_in','uio_out','uio_oe'))
+            else:
+                stamp = int(row['time_fs']); value = out = int(row['uio'],16); oe = int(row['oe'],16)
+            if stamp < previous or stamp < 0 or any(not 0 <= v < 256 for v in (value,out,oe)):
+                raise ValueError('invalid pad row')
+            previous = stamp
+            if first is None: first = stamp
+            levels = {}
+            for name, pin in pins.items():
+                if not isinstance(pin,int) or not 0 <= pin <= 7 or not re.fullmatch('[A-Za-z_][A-Za-z_0-9]*',name):
+                    raise ValueError('public capture supports unique UIO pin indices 0..7')
+                levels[name] = (value >> pin)&1
+                levels[name+'_OE'] = (oe >> pin)&1
+                levels[name+'_OUT'] = (out >> pin)&1
+            if persona:
+                for port in ['ui_in','uo_out','rst_n','ena','master_low']:
+                    if port in row:
+                        v = int(row[port]); n = 8 if port in ['ui_in','uo_out'] else 1
+                        for bit in range(n): levels[port+str(bit)] = (v >> bit)&1
+            events[stamp-first] = levels
+    if len(events) < 2 or max(events) == 0:
+        raise ValueError('empty or zero-duration trace')
+    names = list(next(iter(events.values())))
+    keys = {name:f'w{i}' for i,name in enumerate(names)}
+    with Path(dst).open('x') as f:
+        f.write(f'$timescale {scale} $end\n$scope module pads $end\n')
+        for name in names: f.write(f'$var wire 1 {keys[name]} {name} $end\n')
+        f.write('$upscope $end\n$enddefinitions $end\n'); prior = {}
+        for stamp, levels in events.items():
+            # Retain end sentinel even when no level changes.
+            f.write(f'#{(stamp+quantum_fs//2)//quantum_fs}\n')
+            for name, v in levels.items():
+                if prior.get(name) != v: f.write(f'{v}{keys[name]}\n')
+            prior = levels
+    return {'format':'persona' if persona else 'public-compact','origin_fs':first,
+            'duration_fs':max(events),'rows':len(events),
+            'released_out_observed':persona,'vcd_quantization_ns':quantum_ns,'rounding_max_error_ns':quantum_ns/2}
+
+
+def at(edges, stamp):
+    i = bisect.bisect_right(edges,(stamp,2))-1
+    if i < 0: raise ValueError('signal not initialized')
+    return edges[i][1]
+
+
+def intervals(edges, end):
+    return [(a,b,v) for (a,v),(b,_) in zip(edges,edges[1:]+[(end,0)]) if b>a]
+
+
+def annotations(stdout, spec):
+    got = []; prefix = spec['prefix']+': '
+    for line in stdout.splitlines():
+        if not line.strip(): continue
+        if not line.startswith(prefix): raise ValueError(f'unexpected annotation: {line!r}')
+        value = line[len(prefix):]
+        if spec['encoding'] == 'hex-byte':
+            if not re.fullmatch('[0-9A-Fa-f]{2}',value): raise ValueError(f'not a byte: {value!r}')
+            got.append(int(value,16))
+        elif spec['encoding'] == 'literal': got.append(value)
+        else: raise ValueError('unknown annotation encoding')
+    if not spec['expected']: raise ValueError('empty expected payload prohibited')
+    return {'status':'PASS' if got == spec['expected'] else 'FAIL',
+            'actual':got, 'expected':spec['expected'], 'annotation_count':len(got)}
+
+
+def timing_checks(end, signals, task):
+    results = []; scopes = {}
+    for check in task.get('timing_checks',[]):
+        source = check['source']; kind = check['kind']; wire = check['wire']; edges = signals[wire]
+        bad = []; measured = []
+        if kind == 'uart_8n1':
+            baud = check['baud']; tol = Fraction(str(check['tolerance_percent']))/100
+            cell = Fraction(10**15,baud); data = task['annotation']['expected']
+            if task['annotation']['encoding'] != 'hex-byte': raise ValueError('UART needs byte payload')
+            bits = [b for n in data for b in [0]+[(n>>i)&1 for i in range(8)]+[1]]
+            # Exact visible run topology and its duration, from the declared message.
+            wanted = []; value = 1
+            for i, b in enumerate(bits):
+                if b != value: wanted.append((i,b)); value = b
+            actual = edges[1:]
+            if edges[0][1] != 1 or not actual or actual[0][1] != 0:
+                bad.append('missing idle-high then start falling edge')
+            if [v for _,v in actual] != [v for _,v in wanted]:
+                bad.append('visible transition topology differs from message')
+            for i in range(min(len(actual),len(wanted))-1):
+                actual_width = actual[i+1][0]-actual[i][0]
+                cells = wanted[i+1][0]-wanted[i][0]; nominal = cell*cells
+                error = abs(Fraction(actual_width)-nominal)/nominal
+                measured.append({'transition':i,'cells':cells,'width_ns':actual_width/10**6,
+                                 'error_percent':float(error*100)})
+                if error > tol: bad.append(f'run {i}: {float(error*100):.6f}% outside {float(tol*100)}%')
+            if actual:
+                start = actual[0][0]; finish = start+cell*len(bits)
+                scopes[wire] = (start,finish)
+                stop_mid = start+cell*(len(bits)-Fraction(1,2))
+                if end < finish: bad.append('capture ends before nominal final stop end')
+                elif at(edges,stop_mid) != 1: bad.append('final stop center is low')
+            if not measured: bad.append('zero measured intervals')
+        elif kind in ('pulse_width','edge_period'):
+            if kind == 'pulse_width':
+                spans = [(a,b) for a,b,v in intervals(edges,end) if v==check['level'] and a>0 and b<end]
+            else:
+                es = [t for t,v in edges[1:] if v==check['edge_level']]
+                spans = list(zip(es,es[1:]))
+            for a,b in spans:
+                width = (b-a)/10**6; measured.append({'start_ns':a/10**6,'width_ns':width})
+                if not check['min_ns'] <= width <= check['max_ns']:bad.append(f'width {width} ns out of bounds')
+            if len(spans)<check.get('minimum_count',1):bad.append('too few measured intervals')
+        elif kind == 'setup_hold':
+            data = signals[check['data_wire']]; ts = [t for t,_ in data[1:]]
+            clocks = [t for t,v in edges[1:] if v==check['edge_level']]
+            for t in clocks:
+                before=bisect.bisect_right(ts,t)-1;after=bisect.bisect_left(ts,t)
+                setup=(t-ts[before])/10**6 if before>=0 else t/10**6
+                hold=(ts[after]-t)/10**6 if after<len(ts) else (end-t)/10**6
+                measured.append({'clock_ns':t/10**6,'setup_ns':setup,'hold_ns':hold})
+                if setup<check['setup_ns'] or hold<check['hold_ns']:bad.append('setup/hold outside bounds')
+            if not clocks:bad.append('zero clock edges')
+        else:raise ValueError(f'unsupported timing check {kind}')
+        results.append({'kind':kind,'source':source,'status':'FAIL' if bad else 'PASS',
+                        'failures':bad,'measurements':measured})
+    return results, scopes
+
+
+def drive_checks(end, signals, task, scopes):
+    results = []
+    for check in task.get('drive_checks',[]):
+        kind = check['kind']; wire = check['wire']; source = check['source']
+        names = [wire,wire+'_OE',wire+'_OUT']
+        if any(n not in signals for n in names):
+            results.append({'kind':kind,'source':source,'status':'NOT RUN','reason':'capture lacks raw drive/OE data'});continue
+        if check.get('scope') == 'uart_message':
+            if wire not in scopes:raise ValueError('no UART interval for drive scope')
+            start,finish = scopes[wire]
+        else:
+            start = check.get('start_ns',0)*10**6;finish = check.get('end_ns',end/10**6)*10**6
+        if not 0 <= start < finish <= end:raise ValueError('drive interval outside capture')
+        stamps = {start,finish}
+        for name in names:stamps.update(t for t,_ in signals[name] if start<=t<finish)
+        bad = [];count = 0
+        for t in sorted(stamps):
+            if t==finish:continue
+            v,oe,out = [at(signals[n],t) for n in names];count+=1
+            if kind=='push_pull':
+                if oe!=1 or out!=v:bad.append({'time_ns':float(t/10**6),'level':v,'oe':oe,'out':out})
+            elif kind=='open_drain':
+                if (oe and out) or (v==0 and not oe) or (v==1 and oe):
+                    bad.append({'time_ns':float(t/10**6),'level':v,'oe':oe,'out':out})
+            else:raise ValueError(f'unsupported drive check {kind}')
+        results.append({'kind':kind,'source':source,'status':'FAIL' if bad or not count else 'PASS',
+                        'observations':count,'failures':bad})
+    return results
+
+
+STOP_PATH = REPO/'build/handoff/STOP-FOR-RESTART'
+TASK_DEADLINE = datetime.datetime.fromisoformat('2026-12-16T00:07:13+00:00').timestamp()
+
+def check_stop():
+    if STOP_PATH.exists():raise RuntimeError('STOP-FOR-RESTART requested')
+    if time.time() >= TASK_DEADLINE:raise RuntimeError('task wall deadline reached')
+
+
+def run_command(argv, cwd, out, label, env):
+    check_stop()
+    start = time.time();code=None;reason=None;last_sample=0;sampled_peak_kib=0
+    tool_bound=1800 if label=='simulate' else 120
+    actual=list(argv)
+    if label=='simulate':actual=['/usr/bin/time','-v','-o',str(out/'simulate.resources.txt')]+actual
+    with (out/(label+'.stdout')).open('x') as stdout, (out/(label+'.stderr')).open('x') as stderr:
+        proc=subprocess.Popen(actual,cwd=cwd,env=env,stdout=stdout,stderr=stderr,start_new_session=True)
+        try:
+            while proc.poll() is None:
+                check_stop()
+                if time.time()-start>tool_bound:raise TimeoutError(f'{label} exceeded {tool_bound} s calibration tool bound')
+                if label=='simulate' and time.time()-last_sample>=5:
+                    last_sample=time.time();pending=[proc.pid];items=[]
+                    while pending:
+                        pid=pending.pop()
+                        try:
+                            base=Path('/proc')/str(pid)
+                            pending.extend(int(x) for x in (base/'task'/str(pid)/'children').read_text().split())
+                            status=(base/'status').read_text();rss=re.search(r'(?m)^VmRSS:\s+(\d+)',status)
+                            stat=(base/'stat').read_text().rsplit(')',1)[1].split()
+                            items.append({'pid':pid,'name':(base/'comm').read_text().strip(),'rss_kib':int(rss[1]) if rss else 0,'cpu_s':(int(stat[11])+int(stat[12]))/os.sysconf('SC_CLK_TCK'),'state':stat[0]})
+                        except (OSError,ValueError,IndexError):pass
+                    aggregate=sum(i['rss_kib'] for i in items);sampled_peak_kib=max(sampled_peak_kib,aggregate)
+                    with (out/'simulate.samples.jsonl').open('a') as samples:
+                        samples.write(json.dumps({'elapsed_s':time.time()-start,'aggregate_rss_kib':aggregate,'processes':items})+'\n')
+                time.sleep(0.25)
+            code=proc.returncode
+        except BaseException as exc:
+            reason=f'{type(exc).__name__}: {exc}'
+            os.killpg(proc.pid,signal.SIGTERM)
+            try:proc.wait(timeout=3)
+            except subprocess.TimeoutExpired:
+                os.killpg(proc.pid,signal.SIGKILL);proc.wait()
+            code=124 if isinstance(exc,TimeoutError) else 130
+        finally:
+            write_json(out/(label+'.command.json'),{'argv':actual,'public_tool_argv':argv,'cwd':str(cwd),'exit':code,'wall_s':time.time()-start,'termination_reason':reason,'tool_bound_s':tool_bound,'sampled_peak_aggregate_rss_kib':sampled_peak_kib})
+    if code:raise RuntimeError(f'{label} exited {code}: {reason or "tool failure"}')
+
+
+def task_sources(task, public):
+    refs = {}
+    for c in task.get('timing_checks',[])+task.get('drive_checks',[]):
+        ref = c['source']; p = Path(ref['path'])
+        if not p.is_absolute():p = public/p
+        p = p.resolve()
+        if not p.is_relative_to(public) and not p.is_relative_to(ROOT):raise ValueError('source outside permitted trees')
+        lines = p.read_text().splitlines(); n = ref['line']
+        if not 1 <= n <= len(lines) or ref['quote'] not in lines[n-1]:raise ValueError(f'source quote/line mismatch: {p}:{n}')
+        h = digest(p)
+        if ref.get('sha256',h)!=h:raise ValueError('source hash mismatch')
+        refs[str(p)] = h
+    return refs
+
+
+def file_hashes(out):
+    return {str(p.relative_to(out)):digest(p) for p in sorted(out.rglob('*')) if p.is_file() and p.name!='verdict.json'}
+
+
+def main(argv=None):
+    ap=argparse.ArgumentParser(description=__doc__)
+    ap.add_argument('handin',type=Path,help='directory, with program.psa; read-only')
+    ap.add_argument('task',type=Path,help='judge-side JSON task sheet')
+    ap.add_argument('--out',type=Path,required=True)
+    ap.add_argument('--public-tree',type=Path,default=DEFAULT_PUBLIC)
+    ap.add_argument('--pads',type=Path);ap.add_argument('--vcd',type=Path)
+    ap.add_argument('--dry-run',action='store_true');ap.add_argument('--plan-only',action='store_true')
+    ap.add_argument('--submit-only',action='store_true');ap.add_argument('--queue-result',type=Path)
+    ap.add_argument('--request-name');ap.add_argument('--wait-seconds',type=int,default=180)
+    args=ap.parse_args(argv)
+    check_stop()
+    out=within(args.out);out.mkdir(parents=True,exist_ok=False)
+    verdict={'status':'HARNESS FAULT','claim':'DRAFT transmit direction; retained capture or RTL only',
+             'checks':{},'commands_not_run':[],'harness_sha256':digest(__file__)}
+    code=2
+    try:
+        public=args.public_tree.resolve();task=json.loads(args.task.read_text());write_json(out/'task.json',task)
+        verdict['input_task_sha256']=digest(args.task);verdict['source_hashes']=task_sources(task,public)
+        verdict['host_help']=task.get('host_help','UNCLASSIFIED')
+        if task.get('schema')!='census-task-v1':raise ValueError('unsupported task schema')
+        coverage=[]
+        for category in ('timing','drive'):
+            info=task.get('requirements',{}).get(category,{})
+            state=info.get('status','UNKNOWN')
+            if state=='APPLICABLE':
+                if not task.get(category+'_checks'):raise ValueError(f'missing applicable {category} checks')
+                coverage.append({'category':category,'status':'PASS','declaration':'APPLICABLE'})
+            elif state=='NO_CITED_REQUIREMENT' and info.get('reason'):
+                coverage.append({'category':category,'status':'PASS','declaration':state,'reason':info['reason']})
+            elif state=='OUT_OF_SCOPE_CONTROL' and task.get('case_kind')=='CONTROL' and info.get('reason'):
+                coverage.append({'category':category,'status':'PASS','declaration':state,'reason':info['reason']})
+            else:coverage.append({'category':category,'status':'NOT RUN','declaration':state,'reason':info.get('reason','requirement unresolved')})
+        verdict['checks']['requirement_coverage']=coverage
+        if args.pads and args.vcd:raise ValueError('choose one retained capture format')
+        handin=args.handin.resolve();source=handin/'program.psa'
+        if any(p.is_symlink() for p in handin.rglob('*')):raise ValueError('hand-in symlinks prohibited')
+        verdict['handin_hashes']={str(p.relative_to(handin)):digest(p) for p in sorted(handin.rglob('*')) if p.is_file()}
+        prefix=out/'assembly/program';simout=out/'simulation'
+        assemble=[sys.executable,str(public/'tools/assemble.py'),str(source),'--build','shuttle_8x4','--clock-hz','20000000','-o',str(prefix)]
+        simulate=[sys.executable,str(public/'tools/simulate.py'),str(source),str(prefix)+'.frames.txt',str(simout),'--chip-clocks',str(task.get('chip_clocks',600000))]
+        if not 1 <= task.get('chip_clocks',600000) <= 10000000:raise ValueError('chip_clocks outside public simulator bounds')
+        plan={'assemble':assemble,'simulate':simulate,'public_tree':str(public),
+              'mode':'retained-capture' if args.pads or args.vcd else 'RTL',
+              'model_simulator':'NOT RUN: no executable model simulator is present in the supplied public tree'}
+        verdict['evidence_mode']=plan['mode']
+        write_json(out/'plan.json',plan)
+        verdict['public_tool_hashes']={str(p.relative_to(public)):digest(p) for p in sorted(public.rglob('*')) if p.is_file() and p.suffix in ('.py','.json','.v','.sv') and '/build/' not in str(p.relative_to(public))}
+        if args.plan_only:
+            verdict['status']='NOT RUN';verdict['reason']='plan-only; no assembly, simulation or sigrok';code=0;return code
+        if not args.pads and not args.vcd:
+            (out/'assembly').mkdir();(out/'tmp').mkdir()
+            env=dict(os.environ,PYTHONDONTWRITEBYTECODE='1',TMPDIR=str(out/'tmp'),IHP_SRAM=str(public/'demos/personas/vendor-models'))
+            run_command(assemble,public,out,'assemble',env)
+            run_command(simulate,public,out,'simulate',env)
+            srcpads=simout/'pads.tsv'
+        else:srcpads=args.pads
+        vcd=out/'pads.vcd'
+        if args.vcd:
+            shutil.copyfile(args.vcd,vcd);verdict['capture_input_sha256']=digest(args.vcd)
+        else:
+            verdict['capture_input_sha256']=digest(srcpads)
+            verdict['conversion']=pads_to_vcd(srcpads,vcd,task['pins'],task.get('sample_timebase_ns',1))
+            shutil.copyfile(srcpads,out/'input-pads.tsv')
+        end,signals=read_vcd(vcd)
+        declared_ns=task.get('sample_timebase_ns',1)
+        unit=re.search(r'\$timescale\s+(1|10|100)\s*(fs|ps|ns|us|ms|s)\s+\$end',vcd.read_text())
+        observed_fs=int(unit[1])*{'fs':1,'ps':1000,'ns':10**6,'us':10**9,'ms':10**12,'s':10**15}[unit[2]]
+        if observed_fs!=declared_ns*10**6:raise ValueError('VCD unit differs from task sample timebase')
+        if end//observed_fs>120000000:raise ValueError('capture exceeds 120 million declared samples; choose preregistered coarser timebase')
+        # Preflight source/check support before submission; final UART timing uses
+        # decoded bytes, so a different valid byte is a payload fault only.
+        timings,scopes=timing_checks(end,signals,task)
+        drives=drive_checks(end,signals,task,scopes)
+        verdict['checks'].update(timing=timings,drive=drives)
+        name=args.request_name or ('cprep2-'+out.name+'-'+str(time.time_ns()))
+        if not re.fullmatch(r'cprep2-[A-Za-z0-9_.+-]+',name):raise ValueError('invalid request name')
+        values={'IN':str(vcd.relative_to(DRAFTS)), 'P':task['decoder_spec']}
+        if task.get('annotation_filter'):values['A']=task['annotation_filter']
+        if any(not ALLOWED.fullmatch(v) or '..' in v.split('/') for v in values.values()):raise ValueError('request contains disallowed characters/path')
+        request=''.join(k+'='+v+'\n' for k,v in values.items());(out/'request.req').write_text(request)
+        verdict['request_name']=name
+        if args.dry_run:
+            verdict['status']='NOT RUN';verdict['reason']='dry-run; request written locally, not queued';code=0;return code
+        requests=DRAFTS/'sigrok-queue/requests';done=DRAFTS/'sigrok-queue/done'/name
+        if args.queue_result:
+            done=args.queue_result.resolve()
+            if not done.is_relative_to(DRAFTS/'sigrok-queue/done'):raise ValueError('result outside authorized queue')
+            saved=(done/'request').read_text()
+            saved_values=dict(line.split('=',1) for line in saved.splitlines())
+            original=within(DRAFTS/saved_values['IN'])
+            if saved_values.get('P')!=values['P'] or saved_values.get('A','')!=values.get('A','') or digest(original)!=digest(vcd):raise ValueError('cached request options or VCD digest mismatch')
+            request=saved
+            verdict['queue_result_reused']=str(done)
+            verdict['request_name']=done.name
+        else:
+            os.link(out/'request.req',requests/(name+'.req'))
+        if args.submit_only:
+            verdict['status']='NOT RUN';verdict['reason']='submitted; result pending';code=0;return code
+        deadline=time.monotonic()+args.wait_seconds
+        while not (done/'exit').is_file():
+            check_stop()
+            if time.monotonic()>deadline:raise TimeoutError('queue result absent; request may finish later; do not resubmit')
+            time.sleep(0.25)
+        # Queue exit sentinel can appear before the other files; bounded wait.
+        required=['stdout.txt','stderr.txt','exit','versions.txt','request']
+        while not all((done/n).is_file() for n in required):
+            check_stop()
+            if time.monotonic()>deadline:raise TimeoutError('queue incomplete result')
+            time.sleep(0.1)
+        result=out/'sigrok';result.mkdir()
+        for n in required:shutil.copyfile(done/n,result/n)
+        if (result/'request').read_text()!=request:raise ValueError('queue request binding mismatch')
+        status=int((result/'exit').read_text().strip());verdict['sigrok_exit']=status
+        if status:raise RuntimeError(f'sigrok exited {status}')
+        versions=(result/'versions.txt').read_text()
+        if not re.search(r'(?m)^sigrok-cli 0\.7\.2(?:$|[- ])',versions) or not re.search(r'(?m)^libsigrokdecode(?:4:amd64)? 0\.5\.3(?:$|[-/])',versions):raise ValueError('judge version mismatch')
+        verdict['checks']['payload']=annotations((result/'stdout.txt').read_text(),task['annotation'])
+        measured_task=dict(task,annotation=dict(task['annotation'],expected=verdict['checks']['payload']['actual']))
+        timings,scopes=timing_checks(end,signals,measured_task)
+        drives=drive_checks(end,signals,task,scopes)
+        verdict['checks'].update(timing=timings,drive=drives)
+        states=[verdict['checks']['payload']['status']]+[c['status'] for c in timings+drives+coverage]
+        verdict['status']='FAIL' if 'FAIL' in states else ('NOT RUN' if 'NOT RUN' in states else 'PASS')
+        if task.get('host_help') not in ['none-after-start','retained-waveform-control']:
+            verdict['status']='NOT RUN';verdict['reason']='host help unclassified or assisted; separate result required'
+        code=0 if verdict['status']=='PASS' else 1
+    except Exception as exc:
+        verdict['error']=f'{type(exc).__name__}: {exc}'
+    finally:
+        verdict['intermediate_sha256']=file_hashes(out)
+        write_json(out/'verdict.json',verdict)
+        print(json.dumps({'status':verdict['status'],'verdict':str(out/'verdict.json'),'exit':code}))
+    return code
+
+
+if __name__=='__main__':sys.exit(main())
