@@ -1,0 +1,18 @@
+{
+  "affected_cases": "all eight future census cases",
+  "after": "a47be7860ae473910702cdbbea1c070635f5b7107304a8b47ab3d79ddbc1f47d",
+  "before": "54e269d5a4d012b9896ca19809f0a1a46759002c3b1a1a3dd74f1131b68ba176",
+  "decision": 184,
+  "diff": "2898e45261f25c27572a46ff7e60a84a64219e79ba33c21ce18fd04ebe24175e",
+  "recorded_utc": "2026-12-16T08:02:12.243524+00:00",
+  "review": {
+    "id": "census-judge-004-review-001",
+    "outcome": "ACCEPT WITH FIXES",
+    "reviewer": "Google Gemini",
+    "sha256": "aed2ad2dec882bf845010a166a56e34723cfd243baa909942a029cfd75314abc"
+  },
+  "revision": "judge-004-r2",
+  "round": 6732926,
+  "scheduled_draw_utc": "2026-12-16T11:00:00Z",
+  "supersedes_r1_sha256": "8ba87fdef44517904cc5f62317981de06b26e7dcd72871ff9a786d8d9d74ca74"
+}

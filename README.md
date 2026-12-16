@@ -55,4 +55,10 @@ more than four hours before that round, and record two operators' confirmations.
 registered census judge before the draw, because it had a fixed deadline that had
 already passed; pass conditions are unchanged, and the change, its checks and two
 reviews are timestamped there.
+[DEVIATION-002](census-001/deviations/DEVIATION-002/DEVIATION-002.md) extends the
+census judge before the draw with optional timing windows, several allowed pulse
+ranges and merged wires, and refuses malformed checks; a profile that uses none of
+them is graded as before. Unlike DEVIATION-001 this can narrow what a check
+measures; the note lists the safeguards, both builds and their reviews, with a
+timestamp before the draw.
 Census results are never combined with this trial's.

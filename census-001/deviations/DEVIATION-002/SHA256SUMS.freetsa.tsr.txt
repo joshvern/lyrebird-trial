@@ -1,0 +1,20 @@
+Using configuration from /usr/lib/ssl/openssl.cnf
+Status info:
+Status: Granted.
+Status description: unspecified
+Failure info: unspecified
+
+TST info:
+Version: 1
+Policy OID: tsa_policy1
+Hash Algorithm: sha256
+Message data:
+    0000 - 4d e1 56 6f 25 df ce 3e-94 aa 53 30 2a 50 21 8b   M.Vo%..>..S0*P!.
+    0010 - 30 c0 58 55 23 cc c9 bf-83 7d fd f1 f7 39 d9 e5   0.XU#....}...9..
+Serial number: 0x0AD6F482
+Time stamp: Dec 16 08:17:48.094 2026 GMT
+Accuracy: unspecified seconds, 0x01F4 millis, unspecified micros
+Ordering: no
+Nonce: 0xC331C1DE5C61C3D3
+TSA: DirName:/O=Free TSA/OU=TSA/description=This certificate digitally signs documents and time stamp requests made using the freetsa.org online services/CN=www.freetsa.org/emailAddress=busilezas@mailbox.org/L=Wuerzburg/C=DE/ST=Bayern
+Extensions:

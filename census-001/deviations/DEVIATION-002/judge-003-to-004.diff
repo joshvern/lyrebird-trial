@@ -1,0 +1,216 @@
+--- judge-003.py
++++ judge-004.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""Draft census judge. No decoder source is imported by this harness.
++"""Draft census judge (judge-004 r2). No decoder source is imported by this harness.
+ Normal mode assembles and runs the public RTL simulator. --vcd/--pads grades a
+ retained capture instead. --dry-run never submits a request. --plan-only runs no
+ tools. Each invocation needs a new output directory; all failures are retained.
+@@ -11,6 +11,7 @@
+ import csv
+ import hashlib
+ import json
++import math
+ import os
+ from pathlib import Path
+ import re
+@@ -34,7 +35,11 @@
+ 
+ 
+ def write_json(path, obj):
+-    Path(path).write_text(json.dumps(obj, indent=2, sort_keys=True)+'\n')
++    Path(path).write_text(json.dumps(obj, indent=2, sort_keys=True, allow_nan=False)+'\n')
++
++
++def reject_constant(token):
++    raise ValueError(f'non-finite JSON constant: {token}')
+ 
+ 
+ def within(path, base=ROOT):
+@@ -173,10 +178,122 @@
+             'actual':got, 'expected':spec['expected'], 'annotation_count':len(got)}
+ 
+ 
++def timing_fs(ns):
++    # Convert finite JSON numbers without rounding a decimal boundary past an edge.
++    if type(ns) is int:return ns*10**6
++    if type(ns) is not float or not math.isfinite(ns):raise ValueError('expected finite nanoseconds')
++    return Fraction(str(ns))*10**6
++
++
++def timing_window(check, end):
++    start = timing_fs(check.get('start_ns',0))
++    finish = timing_fs(check['end_ns']) if 'end_ns' in check else end
++    if not 0 <= start < finish <= end:raise ValueError('timing interval outside capture')
++    return start, finish
++
++
++def width_pair(low, high):
++    lo,hi = timing_fs(low),timing_fs(high)
++    if not 0 <= lo <= hi or hi <= 0:raise ValueError('invalid width bounds')
++    return lo,hi
++
++
++def width_bounds(check):
++    if 'bounds_ns' not in check:
++        width_pair(check.get('min_ns'),check.get('max_ns'))
++        return None  # Keep the original scalar measurement and comparison.
++    pairs = check['bounds_ns']
++    if 'min_ns' in check or 'max_ns' in check or not isinstance(pairs,list) or not pairs:
++        raise ValueError('bounds_ns must be a nonempty list and replaces min_ns and max_ns')
++    bounds = []
++    for pair in pairs:
++        if not isinstance(pair,list) or len(pair)!=2:raise ValueError('expected [lo, hi] in bounds_ns')
++        bounds.append(width_pair(*pair))
++    return bounds
++
++
++def period_wires(check, signals):
++    if ('wire' in check) == ('wires' in check):raise ValueError('choose wire or wires')
++    names = check['wires'] if 'wires' in check else [check['wire']]
++    if (not isinstance(names,list) or ('wires' in check and len(names)<2) or
++            any(not isinstance(n,str) or not n or n not in signals for n in names) or
++            len(set(names)) != len(names)):
++        raise ValueError('edge_period requires distinct captured wire names')
++    return names
++
++
++DESCRIPTIVE = {'kind','source','id','name','label','title','description','note','notes',
++               'comment','comments','reason','rationale','reference','requirement','requirement_id',
++               'metadata','units','citation'}
++WINDOW = {'start_ns','end_ns','minimum_count'}
++TIMING_FIELDS = {
++    'uart_8n1': {'wire','baud','tolerance_percent'},
++    'pulse_width': WINDOW | {'wire','level','min_ns','max_ns','bounds_ns'},
++    'edge_period': WINDOW | {'wire','wires','edge_level','min_ns','max_ns'},
++    'setup_hold': WINDOW | {'wire','data_wire','edge_level','setup_ns','hold_ns'},
++}
++
++
++def validate_timing(check, signals, end):
++    kind = check.get('kind')
++    if kind not in TIMING_FIELDS:raise ValueError(f'unsupported timing check {kind}')
++    unexpected = check.keys() - DESCRIPTIVE - TIMING_FIELDS[kind]
++    if unexpected:raise ValueError(f'unsupported fields for {kind}: {sorted(unexpected)}')
++    count = check.get('minimum_count',1)
++    if type(count) is not int or count < 1:raise ValueError('minimum_count must be a positive integer')
++    if kind == 'edge_period':
++        names = period_wires(check,signals)
++    else:
++        names = [check.get('wire')]
++        if kind == 'setup_hold':names.append(check.get('data_wire'))
++        if any(not isinstance(n,str) or not n or n not in signals for n in names):
++            raise ValueError(f'{kind} requires captured wire names')
++    if kind == 'uart_8n1':return 0,end,None,names
++    level_key = 'level' if kind == 'pulse_width' else 'edge_level'
++    level = check.get(level_key)
++    if type(level) is not int or level not in (0,1):raise ValueError(f'invalid {level_key}')
++    start,finish = timing_window(check,end)
++    bounds = None
++    if kind == 'setup_hold':
++        for key in ('setup_ns','hold_ns'):
++            if timing_fs(check.get(key)) < 0:raise ValueError(f'invalid {key}')
++    else:
++        bounds = width_bounds(check)
++    return start,finish,bounds,names
++
++
++def timing_scope(check, end, excluded):
++    scope = {'start_ns':check.get('start_ns',0), 'end_ns':check.get('end_ns',end/10**6),
++             'minimum_count':check.get('minimum_count',1), 'excluded':excluded}
++    for key in ('wire','wires','data_wire','bounds_ns','min_ns','max_ns','setup_ns','hold_ns'):
++        if key in check:scope[key] = check[key]
++    return scope
++
++
++def period_edges(check, signals, names, start, finish):
++    # Count rejected physical edges first. Collapse only coincident in-window edges.
++    excluded = 0
++    selected = []
++    for name in names:
++        for t,v in signals[name][1:]:
++            if v != check['edge_level']:continue
++            if start<=t<=finish:selected.append(t)
++            else:excluded += 1
++    if 'wire' in check:return selected,excluded,0
++    merged = sorted(set(selected))
++    return merged,excluded,len(selected)-len(merged)
++
++
+ def timing_checks(end, signals, task):
+     results = []; scopes = {}
+-    for check in task.get('timing_checks',[]):
+-        source = check['source']; kind = check['kind']; wire = check['wire']; edges = signals[wire]
++    checks = task.get('timing_checks',[])
++    # Validate the whole list before reading transitions, even on flat captures.
++    prepared = [validate_timing(check,signals,end) for check in checks]
++    for check,(window_start,window_end,bounds,names) in zip(checks,prepared):
++        source = check['source']; kind = check['kind']
++        if kind != 'edge_period':
++            wire = check['wire']; edges = signals[wire]
++        excluded = 0
+         bad = []; measured = []
+         if kind == 'uart_8n1':
+             baud = check['baud']; tol = Fraction(str(check['tolerance_percent']))/100
+@@ -208,17 +325,31 @@
+             if not measured: bad.append('zero measured intervals')
+         elif kind in ('pulse_width','edge_period'):
+             if kind == 'pulse_width':
+-                spans = [(a,b) for a,b,v in intervals(edges,end) if v==check['level'] and a>0 and b<end]
++                spans = []
++                for a,b,v in intervals(edges,end):
++                    if v==check['level'] and a>0 and b<end:
++                        if window_start<=a and b<=window_end:spans.append((a,b))
++                        else:excluded += 1
+             else:
+-                es = [t for t,v in edges[1:] if v==check['edge_level']]
++                es,excluded,collapsed = period_edges(check,signals,names,window_start,window_end)
+                 spans = list(zip(es,es[1:]))
+             for a,b in spans:
+                 width = (b-a)/10**6; measured.append({'start_ns':a/10**6,'width_ns':width})
+-                if not check['min_ns'] <= width <= check['max_ns']:bad.append(f'width {width} ns out of bounds')
++                if bounds is None:
++                    ok = check['min_ns'] <= width <= check['max_ns']
++                else:
++                    match = next((i for i,(lo,hi) in enumerate(bounds) if lo<=b-a<=hi),None)
++                    measured[-1]['matched_pair_index'] = match
++                    ok = match is not None
++                if not ok:bad.append(f'width {width} ns out of bounds')
+             if len(spans)<check.get('minimum_count',1):bad.append('too few measured intervals')
+         elif kind == 'setup_hold':
+             data = signals[check['data_wire']]; ts = [t for t,_ in data[1:]]
+-            clocks = [t for t,v in edges[1:] if v==check['edge_level']]
++            clocks = []
++            for t,v in edges[1:]:
++                if v==check['edge_level']:
++                    if window_start<=t<=window_end:clocks.append(t)
++                    else:excluded += 1
+             for t in clocks:
+                 before=bisect.bisect_right(ts,t)-1;after=bisect.bisect_left(ts,t)
+                 setup=(t-ts[before])/10**6 if before>=0 else t/10**6
+@@ -226,9 +357,15 @@
+                 measured.append({'clock_ns':t/10**6,'setup_ns':setup,'hold_ns':hold})
+                 if setup<check['setup_ns'] or hold<check['hold_ns']:bad.append('setup/hold outside bounds')
+             if not clocks:bad.append('zero clock edges')
++            elif len(clocks)<check.get('minimum_count',1):bad.append('too few clock edges')
+         else:raise ValueError(f'unsupported timing check {kind}')
+         results.append({'kind':kind,'source':source,'status':'FAIL' if bad else 'PASS',
+                         'failures':bad,'measurements':measured})
++        if (check.keys() & {'start_ns','end_ns','bounds_ns','wires'} or
++                (kind == 'setup_hold' and 'minimum_count' in check)):
++            scope = timing_scope(check,end,excluded)
++            if 'wires' in check:scope['merged_simultaneous'] = collapsed
++            results[-1]['scope'] = scope
+     return results, scopes
+ 
+ 
+@@ -351,7 +488,7 @@
+     code=2
+     try:
+         check_stop(wall_deadline)
+-        public=args.public_tree.resolve();task=json.loads(args.task.read_text());write_json(out/'task.json',task)
++        public=args.public_tree.resolve();task=json.loads(args.task.read_text(),parse_constant=reject_constant);write_json(out/'task.json',task)
+         verdict['input_task_sha256']=digest(args.task);verdict['source_hashes']=task_sources(task,public)
+         verdict['host_help']=task.get('host_help','UNCLASSIFIED')
+         if task.get('schema')!='census-task-v1':raise ValueError('unsupported task schema')
