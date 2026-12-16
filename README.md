@@ -71,4 +71,17 @@ permutation. The eight decoders, in report order, are graycode, ir_rc5, lpc, iec
 st7735, dmx512, spdif and parallel. In the published records, local paths are
 replaced by repository paths; each changed file is listed with both hashes.
 RFC 3161 tokens cover the original draw record and the folder.
+[DEVIATION-003](census-001/deviations/DEVIATION-003/DEVIATION-003.md) adds
+two interval checks to the census judge after the draw and before any affected
+case was released: a message-span check for ir_rc5 and an edge-delay check for
+lpc. No existing check or pass condition changed. lpc then became UNGRADABLE, so
+ir_rc5 is the only case judged with the revision. The note gives both builds, a
+cross-family review, the installation record and the control results under the
+installed judge, with a run whose prediction missed.
+[The dispositions](census-001/dispositions/DISPOSITIONS.md) record why spdif, iec
+and lpc are UNGRADABLE before release, with two cross-family reviews and our
+appended replies. The lpc decision came after the draw, so the census report will
+also give the counts as they would be with lpc counted FAIL. Three UNGRADABLE
+meets a registered trigger: the census is not expanded until the profile and
+capture pipeline is fixed. Each folder's SHA256SUMS carries an RFC 3161 token.
 Census results are never combined with this trial's.

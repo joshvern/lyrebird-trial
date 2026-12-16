@@ -1,0 +1,13 @@
+{
+  "affected_cases": [
+    "ir_rc5",
+    "lpc"
+  ],
+  "after": "bf75f2c13f8eac69a2fe66dfe833111d5147e637756d8e0e9aeb920f9ec80689",
+  "before": "a47be7860ae473910702cdbbea1c070635f5b7107304a8b47ab3d79ddbc1f47d",
+  "decision": 184,
+  "diff": "d9f736902f9e6bbb5d0d903a60a08c8502a678dbcc08e9b590f1499d5d9576e0",
+  "recorded_utc": "2026-12-16T11:56:41+00:00",
+  "revision": "judge-005-r2",
+  "round": 6732926
+}

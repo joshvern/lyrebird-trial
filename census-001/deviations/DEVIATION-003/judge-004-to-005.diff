@@ -1,0 +1,149 @@
+--- judge-004.py
++++ judge-005.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""Draft census judge (judge-004 r2). No decoder source is imported by this harness.
++"""Draft census judge (judge-005 r2). No decoder source is imported by this harness.
+ Normal mode assembles and runs the public RTL simulator. --vcd/--pads grades a
+ retained capture instead. --dry-run never submits a request. --plan-only runs no
+ tools. Each invocation needs a new output directory; all failures are retained.
+@@ -232,10 +232,45 @@
+     'edge_period': WINDOW | {'wire','wires','edge_level','min_ns','max_ns'},
+     'setup_hold': WINDOW | {'wire','data_wire','edge_level','setup_ns','hold_ns'},
+ }
++DELAY_FIELDS = {'from_wire','from_level','to_wire','to_level'}
++INTERVAL_COMMON = {'start_ns','end_ns','min_ns','max_ns','exact_count'}
++INTERVAL_FIELDS = {
++    'edge_delay': INTERVAL_COMMON | DELAY_FIELDS,
++    'span': INTERVAL_COMMON | {'wires'},
++}
++
++
++def validate_interval(check, signals, end):
++    kind = check['kind']
++    required = INTERVAL_FIELDS[kind]
++    missing = required - check.keys()
++    unexpected = check.keys() - required - {'kind','source','note','reference'}
++    if missing or unexpected:
++        raise ValueError(f'{kind}: missing {sorted(missing)}, unsupported {sorted(unexpected)}')
++    count = check['exact_count']
++    if type(count) is not int or count < (2 if kind == 'span' else 1):
++        raise ValueError(f'invalid exact_count for {kind}')
++    if kind == 'span':
++        names = check['wires']
++        if not isinstance(names,list) or not names:raise ValueError('span requires a nonempty wire list')
++    else:
++        names = [check['from_wire'],check['to_wire']]
++        a,b = check['from_level'],check['to_level']
++        if type(a) is not int or a not in (0,1):raise ValueError('invalid from_level')
++        if b != 'any' and (type(b) is not int or b not in (0,1)):raise ValueError('invalid to_level')
++        # "any" includes the reference edge itself, so cannot specify the opposite level.
++        if names[0] == names[1] and b in (a,'any'):raise ValueError('same wire requires opposite levels')
++    if any(not isinstance(n,str) or not n or n not in signals for n in names):
++        raise ValueError(f'{kind} requires captured wire names')
++    if kind == 'span' and len(set(names)) != len(names):raise ValueError('duplicate span wire')
++    start,finish = timing_window(check,end)
++    return start,finish,width_pair(check['min_ns'],check['max_ns']),names
+ 
+ 
+ def validate_timing(check, signals, end):
+     kind = check.get('kind')
++    if not isinstance(kind,str):raise ValueError('expected timing kind')
++    if kind in INTERVAL_FIELDS:return validate_interval(check,signals,end)
+     if kind not in TIMING_FIELDS:raise ValueError(f'unsupported timing check {kind}')
+     unexpected = check.keys() - DESCRIPTIVE - TIMING_FIELDS[kind]
+     if unexpected:raise ValueError(f'unsupported fields for {kind}: {sorted(unexpected)}')
+@@ -284,12 +319,68 @@
+     return merged,excluded,len(selected)-len(merged)
+ 
+ 
++def measure_interval(check, signals, start, finish, bounds, names):
++    kind = check['kind']
++    lo,hi = bounds
++    selected = []
++    excluded = 0
++    # Skip initial values. Only the measured transitions are windowed.
++    level = check.get('to_level','any')
++    for name in (names if kind == 'span' else names[1:]):
++        for t,v in signals[name][1:]:
++            if level != 'any' and v != level:continue
++            if start <= t < finish:selected.append(t)
++            else:excluded += 1
++    scope = {k:check[k] for k in sorted(INTERVAL_FIELDS[kind])}
++    scope.update(measured_count=len(selected),excluded=excluded)
++    bad = []
++    measured = []
++    if len(selected) != check['exact_count']:
++        bad.append(f"expected {check['exact_count']} edges, observed {len(selected)}")
++    if kind == 'span':
++        # Keep multiplicity across wires, including a zero span on coincident edges.
++        if len(selected) >= 2:
++            first,last = min(selected),max(selected)
++            span = last-first
++            measured.append({'first_ns':first/10**6,'last_ns':last/10**6,'span_ns':span/10**6})
++            if not lo <= span <= hi:bad.append(f'span {span/10**6} ns out of bounds')
++    else:
++        # References can predate the window. A simultaneous reference wins.
++        refs = [t for t,v in signals[names[0]][1:] if v == check['from_level']]
++        delays = []
++        for t in selected:
++            i = bisect.bisect_right(refs,t) - 1
++            row = {'from_ns':None,'to_ns':t/10**6,'delay_ns':None}
++            measured.append(row)
++            if i < 0:
++                bad.append(f"no preceding reference edge for {row['to_ns']} ns")
++                continue
++            delay = t-refs[i]
++            row.update(from_ns=refs[i]/10**6,delay_ns=delay/10**6)
++            delays.append((delay,row))
++            if not lo <= delay <= hi:
++                bad.append(f"delay {row['delay_ns']} ns from {row['from_ns']} ns out of bounds")
++        scope['min_delay'] = min(delays,key=lambda x:x[0])[1] if delays else None
++        scope['max_delay'] = max(delays,key=lambda x:x[0])[1] if delays else None
++    return {'kind':kind,'source':check.get('source'),'status':'FAIL' if bad else 'PASS',
++            'failures':bad,'measurements':measured,'scope':scope}
++
++
++def validate_drive_fields(task):
++    if any((DELAY_FIELDS | {'exact_count'}) & c.keys() for c in task.get('drive_checks',[])):
++        raise ValueError('interval fields on a drive check')
++
++
+ def timing_checks(end, signals, task):
+     results = []; scopes = {}
+     checks = task.get('timing_checks',[])
+     # Validate the whole list before reading transitions, even on flat captures.
++    validate_drive_fields(task)
+     prepared = [validate_timing(check,signals,end) for check in checks]
+     for check,(window_start,window_end,bounds,names) in zip(checks,prepared):
++        if check['kind'] in INTERVAL_FIELDS:
++            results.append(measure_interval(check,signals,window_start,window_end,bounds,names))
++            continue
+         source = check['source']; kind = check['kind']
+         if kind != 'edge_period':
+             wire = check['wire']; edges = signals[wire]
+@@ -370,6 +461,7 @@
+ 
+ 
+ def drive_checks(end, signals, task, scopes):
++    validate_drive_fields(task)
+     results = []
+     for check in task.get('drive_checks',[]):
+         kind = check['kind']; wire = check['wire']; source = check['source']
+@@ -452,6 +544,7 @@
+ def task_sources(task, public):
+     refs = {}
+     for c in task.get('timing_checks',[])+task.get('drive_checks',[]):
++        if c.get('kind') in INTERVAL_FIELDS and 'source' not in c:continue
+         ref = c['source']; p = Path(ref['path'])
+         if not p.is_absolute():p = public/p
+         p = p.resolve()
+@@ -609,7 +702,7 @@
+     except EmptyCapture as exc:
+         verdict['checks']['payload']=annotations('',task['annotation'])
+         for category in ('timing','drive'):
+-            verdict['checks'][category]=[{'kind':c['kind'],'source':c['source'],'status':'NOT RUN','reason':str(exc)}
++            verdict['checks'][category]=[{'kind':c['kind'],'source':c.get('source'),'status':'NOT RUN','reason':str(exc)}
+                                          for c in task.get(category+'_checks',[])]
+         verdict['commands_not_run'].append('sigrok: no observed sample interval')
+         verdict['status']='FAIL';verdict['reason']=str(exc);code=1
