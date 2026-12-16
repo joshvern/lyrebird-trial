@@ -39,6 +39,14 @@ are harness defects of ours (ticket 1's automatic log audit, ticket 20's parity
 rule and ticket 21's pair check); one reached the pre-registered wall-time cap
 (dcf77); one sheet review was rejected after its one rework (sle44xx); and one
 named document gives no wire timing (maple_bus). Each row gives its reason.
+By rule period, as two amendments commit: tickets 1 and 2, under the original
+checklist, gave 0 PASS, 1 FAIL and 1 NOT ATTEMPTED; tickets 3 to 21, under the
+[visible checks](amendments/AMENDMENT-visible-checks.md), gave 5 PASS, 2 FAIL and
+12 NOT ATTEMPTED. Within those, tickets 3 to 6 gave 0 PASS, 1 FAIL and 3 NOT
+ATTEMPTED, and tickets 7 to 21, where the peer also saw the reviewer's checklist
+([part 2](amendments/AMENDMENT-reviews-and-sources.md)) and part 4's edition
+reading applied, gave 5 PASS, 1 FAIL and 9 NOT ATTEMPTED. Part 4 was applied
+before its adoption, to tickets 7 and 8. Both passed.
 Earlier records were preserved as results were added.
 
 [Amendments](amendments/) record rule changes adopted after the draw:
