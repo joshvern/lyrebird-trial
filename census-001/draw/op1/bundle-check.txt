@@ -1,0 +1,10 @@
+EXCLUSIONS.tsv: OK
+INVENTORY.tsv: OK
+POOL-FINAL.tsv: OK
+PREREG.md: OK
+RATES.md: OK
+RATES.tsv: OK
+TASK-SHEET-TEMPLATE.md: OK
+drand_verify.py: OK
+draw.py: OK
+bundle check exit 0

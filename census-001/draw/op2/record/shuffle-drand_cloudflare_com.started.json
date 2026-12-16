@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "-B",
+    "census-001/draw/op2/shuffle.py",
+    "--randomness",
+    "c73e87f42787f2c9f21a273f838b8ed8284e1f426afee5f76be53263dc853095",
+    "--pool",
+    "census-001/POOL-FINAL.tsv",
+    "--registered-pool-digest",
+    "0c97429c0bfc8a37ef47e5d6f13a12b3c95b97a273ee7cd487f4e7a5d746d038"
+  ],
+  "cwd": "census-001/draw/op2",
+  "environment": {},
+  "utc_start": "2026-12-16T11:02:11.690014+00:00"
+}

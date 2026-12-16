@@ -1,0 +1,30 @@
+[
+ {
+  "url": "https://api.drand.sh/info",
+  "fetch_start_utc": "2026-12-16T11:01:01.892Z",
+  "fetch_end_utc": "2026-12-16T11:01:02.434Z",
+  "sha256": "fcf35be5d74f73c785df566af0914881d18a5c5c9c875d530407295620cbd927",
+  "bytes": 372
+ },
+ {
+  "url": "https://api.drand.sh/public/6732926",
+  "fetch_start_utc": "2026-12-16T11:01:02.447Z",
+  "fetch_end_utc": "2026-12-16T11:01:02.886Z",
+  "sha256": "210ddc5d78f159292b40cfe55652e10b282fe9773822d250b5656aa3fef43b1a",
+  "bytes": 520
+ },
+ {
+  "url": "https://drand.cloudflare.com/info",
+  "fetch_start_utc": "2026-12-16T11:01:02.891Z",
+  "fetch_end_utc": "2026-12-16T11:01:02.985Z",
+  "sha256": "e82b548c8ccfe4173cbb82c5241734348fee2b8d9b2f7e5190aa40a984be5ff1",
+  "bytes": 373
+ },
+ {
+  "url": "https://drand.cloudflare.com/public/6732926",
+  "fetch_start_utc": "2026-12-16T11:01:02.991Z",
+  "fetch_end_utc": "2026-12-16T11:01:03.179Z",
+  "sha256": "57f3d4d1dc9ba26ad8783743a2631ca25c1675fce9105274892a93ece8aa8180",
+  "bytes": 520
+ }
+]

@@ -1,0 +1,40 @@
+{
+  "round": 6732926,
+  "chain_info_sha256": "fcf35be5d74f73c785df566af0914881d18a5c5c9c875d530407295620cbd927",
+  "round_response_sha256": "210ddc5d78f159292b40cfe55652e10b282fe9773822d250b5656aa3fef43b1a",
+  "official_draw_input": "api.drand.sh raw files (PROCEDURE.md step 4); drand.cloudflare.com verified separately with identical randomness",
+  "randomness": "c73e87f42787f2c9f21a273f838b8ed8284e1f426afee5f76be53263dc853095",
+  "independent_operator_verifications": [
+    "census-operator-1-anthropic-claude",
+    "census-operator-2-openai-codex"
+  ],
+  "evidence": {
+    "operator_1": {
+      "raw_sha256sums": "census-001/draw/raw/SHA256SUMS",
+      "raw_sha256sums_sha256": "09f27d983bb22f046de3948d5d82841efcc08da3ad5649512d73a35b97f6cf93",
+      "verify_stdout": {
+        "api_drand_sh": {
+          "path": "census-001/draw/op1/verify-api_drand_sh.stdout.json",
+          "sha256": "d8f6065692eb3de1fc0a6389df930d5fe15f22307acfcf27f97c1e5f5ef8112f"
+        },
+        "drand_cloudflare_com": {
+          "path": "census-001/draw/op1/verify-drand_cloudflare_com.stdout.json",
+          "sha256": "a898b3ee05611d09d9fee194561f54e7b7bed79e1e9f1a6057ccfa21a35d957e"
+        }
+      }
+    },
+    "operator_2": {
+      "record": "census-001/draw/op2/record/OPERATOR-2.json",
+      "record_sha256": "9eb5bc6126ead3d1e1356ca3d0e84cdddde7d69615a328db8a5328741adbea55",
+      "model": {
+        "backend_build": "not exposed by this session; confirm actual draw-session identity",
+        "family": "OpenAI Codex",
+        "version": "GPT-6"
+      },
+      "verdict_per_endpoint": {
+        "api_drand_sh": "PASS",
+        "drand_cloudflare_com": "PASS"
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "cwd": "census-001/draw/op2",
+  "model": {
+    "backend_build": "not exposed by this session; confirm actual draw-session identity",
+    "family": "OpenAI Codex",
+    "version": "GPT-6"
+  },
+  "operator_identity": "census-operator-2-openai-codex",
+  "qualified_manifest_sha256": "3beb810cfe9e8936f0c0d48f4d359d5f1e23e6d4a425437cf1388864561084da",
+  "source_sha256": {
+    "LIBRARY-LOCK.json": "ce755fb86bfb075e938c043fc6f0425e812a97b68988b8f82b0289a2b3e83a82",
+    "qualify.py": "d99a1a5d3e8d78887524cfa1b225efbddc52b6254dbef699dac1425a6325927c",
+    "shuffle.py": "e4acd600563a53d760b12e625e28582be5906ee2c4b659899c42e0d0b82dab39",
+    "verify_round.mjs": "b39dc891fb571c461902c13c23db7f5869f304e9584cf263f9fdb96ee275f6e6"
+  },
+  "utc": "2026-12-16T11:02:10.869351+00:00"
+}

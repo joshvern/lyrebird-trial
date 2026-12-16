@@ -1,0 +1,21 @@
+{
+  "argv": [
+    "/bin/bash"
+  ],
+  "cwd": "census-001/draw/op2",
+  "exit_code": 0,
+  "implementation": "exact runbook fenced bash command, unchanged",
+  "manifest_sha256": "3beb810cfe9e8936f0c0d48f4d359d5f1e23e6d4a425437cf1388864561084da",
+  "model": {
+    "backend_build": "not exposed by this session",
+    "change_from_runbook_identity": false,
+    "family": "OpenAI Codex",
+    "source": "current session developer context",
+    "version": "GPT-6"
+  },
+  "stdin_file": "census-001/draw/op2/DRAW-RUN-COMMAND.sh",
+  "stdin_sha256": "479e249107398c3bcc5ee1896d9ba2163778e367133d9778f752e365aea8ed02",
+  "utc_end": "2026-12-16T11:02:11.797812+00:00",
+  "utc_start": "2026-12-16T11:02:10.426618+00:00",
+  "wall_seconds": 1.3712881179963006
+}

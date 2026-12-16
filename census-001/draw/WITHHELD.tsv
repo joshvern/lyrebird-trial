@@ -1,0 +1,6 @@
+path	sha256	bytes	reason
+raw/api_drand_sh__info.headers.txt	f57548ca23de5b4d6952e365d9adc2f50ac2178d5ca4dc3f448226f3ddf8224d	173	HTTP response headers: not required by the registration; they include a content-delivery edge location
+raw/api_drand_sh__public_6732926.headers.txt	107a755c76e26267c39b18ca8a40e51cb52372aa4b414cb5dd9f1e73554a38ad	223	HTTP response headers: not required by the registration; they include a content-delivery edge location
+raw/drand_cloudflare_com__info.headers.txt	7cd7b0e28b2966ae4d962c88ffe82e995ae277f58308077bc8dc1ee05018c928	354	HTTP response headers: not required by the registration; they include a content-delivery edge location
+raw/drand_cloudflare_com__public_6732926.headers.txt	e89ca1655440a27fdf0841976294f2258d1d27e0199cd1e78a8a139de3010021	342	HTTP response headers: not required by the registration; they include a content-delivery edge location
+op2/DRAW-AUDIT.json	9cfdfb4766aee1be4b1c26086920e215bb7862f854548d5121a50afd381778c7	122117	operator 2's internal file audit (335 local path strings); its result is stated in op2/DRAW-REPORT.md

@@ -61,4 +61,10 @@ ranges and merged wires, and refuses malformed checks; a profile that uses none 
 them is graded as before. Unlike DEVIATION-001 this can narrow what a check
 measures; the note lists the safeguards, both builds and their reviews, with a
 timestamp before the draw.
+[The draw](census-001/draw/README.md) used round 6732926 as registered. Two
+operators verified the round independently and produced the same 26-ID
+permutation. The eight decoders, in report order, are graycode, ir_rc5, lpc, iec,
+st7735, dmx512, spdif and parallel. In the published records, local paths are
+replaced by repository paths; each changed file is listed with both hashes.
+RFC 3161 tokens cover the original draw record and the folder.
 Census results are never combined with this trial's.
