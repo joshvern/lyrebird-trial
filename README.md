@@ -45,3 +45,10 @@ from tickets 3 and 7. None changes the draw, the commitments, the grading code
 or an earlier result. The third was written after ticket 3's second review was
 rejected, and declares in advance five tickets whose named documents are sold
 or behind a login as NOT ATTEMPTED.
+
+[Census round 1](census-001/PREREG.md) is a separate, pre-registered census:
+eight sigrok decoder IDs, to be drawn from a fixed pool of 26 by drand round
+6732926 (2026-12-16 11:00 UTC). The ten-file registration is commit `9110780`.
+[Its receipts](census-001/receipt/README.md) show that the registration was public
+more than four hours before that round, and record two operators' confirmations.
+Census results are never combined with this trial's.

@@ -1,0 +1,40 @@
+{
+ "record": "census-001 pre-round confirmation, operator 1",
+ "operator_identity": "operator 1: the organizer's orchestration agent",
+ "model": "Anthropic Claude Opus 5.5 (claude-opus-5-5), running in Claude Code",
+ "human": false,
+ "repository": "https://github.com/joshvern/lyrebird-trial",
+ "branch": "master",
+ "commit_sha": "9110780c45b210ce7b6c5216d1aa607494d94d38",
+ "sha256sums_path": "census-001/SHA256SUMS",
+ "sha256sums_digest": "9324e5c4ec5f04b3e2cd482d01fc28ca8915e8de7b5d7af4fb8c470a762a1211",
+ "github_push_event": {
+  "timestamp": "2026-12-16T02:27:19Z",
+  "before": "2ef234f7dd6e45c69bbeeb1234845238c3d66402",
+  "after": "9110780c45b210ce7b6c5216d1aa607494d94d38",
+  "ref": "refs/heads/master",
+  "source": "GET /repos/joshvern/lyrebird-trial/activity (github-activity.http.txt, HTTP Date Wed, 16 Dec 2026 02:27:27 GMT)"
+ },
+ "timestamp_token": {
+  "authority": "FreeTSA (https://freetsa.org/tsr)",
+  "gen_time": "2026-12-16T02:27:27.171Z",
+  "message_imprint": "sha256 of census-001/SHA256SUMS",
+  "token_file": "SHA256SUMS.freetsa.tsr",
+  "token_sha256": "506d076bb3f414ee1d69c837c7bd2e2ad1edbdc593ce6decc7bd174c03e0e56e",
+  "verification": "openssl ts -verify -in SHA256SUMS.freetsa.tsr -data census-001/SHA256SUMS -CAfile cacert.pem -untrusted tsa.crt -> Verification: OK (OpenSSL 1.1.1f)"
+ },
+ "T_receipt": "2026-12-16T02:27:27.171Z (later of push time and token time)",
+ "T_receipt_unix": 1797388047.171,
+ "round": 6732926,
+ "T_round": "2026-12-16T11:00:00Z",
+ "T_round_unix": 1797418800,
+ "inequality": "1797418800 >= 1797388047.171 + 14400 -> true (margin 8.54 h)",
+ "checks": [
+  "fresh git clone of the public repository: HEAD 9110780c45b210ce7b6c5216d1aa607494d94d38, git fsck --full clean",
+  "sha256sum -c census-001/SHA256SUMS in the fresh clone: 9 of 9 OK; SHA256SUMS digest as above; byte-identical to the timestamped file",
+  "RFC 3161 token signature and message imprint verified against the fresh clone's SHA256SUMS",
+  "GitHub activity API push event names exactly this commit",
+  "registered round in census-001/PREREG.md and census-001/draw.py is 6732926; no randomness of that round was or could be inspected (it is in the future)"
+ ],
+ "confirmation_utc": "2026-12-16T02:27:54Z"
+}
